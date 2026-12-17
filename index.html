@@ -35,7 +35,7 @@ aside{background:var(--pn);padding:14px;overflow:auto;border-right:1px solid var
 #nebw{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:#070d26}#neb{position:absolute;left:50%;top:50%;width:var(--ns);height:var(--ns);margin:calc(var(--ns)/-2) 0 0 calc(var(--ns)/-2)}#bgmb{position:fixed;top:12px;right:12px;z-index:5;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(7,13,38,.8);color:var(--acc);font:600 14px/1 inherit;cursor:pointer}#bgmb i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}#bgmb i b{width:3px;height:4px;background:var(--acc);border-radius:1px}#bgmb.on i b{animation:eq .9s ease-in-out infinite alternate}#bgmb.on i b:nth-child(2){animation-delay:-.3s}#bgmb.on i b:nth-child(3){animation-delay:-.6s}@keyframes eq{to{height:14px}}
 @media(max-width:900px){#bgmb{top:auto;bottom:14px;right:14px}}
 body.vtip-on .vis-tooltip{display:none!important}a.gap{display:inline-block;margin-left:6px;padding:2px 10px;border:1px dashed #ff9f1c;border-radius:99px;color:#ff9f1c!important;font-weight:700;cursor:pointer;text-decoration:none}.gapbox{border:1px dashed #ff9f1c!important}.gapbox li{margin-bottom:8px}#vtip{position:fixed;z-index:6;max-width:290px;padding:12px 14px;border-radius:14px;border:1px solid var(--acc);background:rgba(8,15,42,.96);color:#e8eefc;font-size:13px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.45)}#vtip b{font-size:16px;color:var(--acc);margin-right:6px}#vtip small{color:#9fb3d9}#vtip ul{margin:6px 0 8px;padding-left:18px}#vtip button{min-height:36px;padding:4px 12px;border-radius:99px;border:0;background:var(--acc);color:#0b1433;font-weight:700;cursor:pointer}#vtip em{display:block;margin-top:6px;font-size:11px;color:#8fa3c8;font-style:normal}
-#sky{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}header,main{position:relative;z-index:1}html{background:#070d26}body{background:transparent!important}aside{background:rgba(17,28,68,.78)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#vn{position:absolute;inset:0;z-index:1}#tree{position:absolute;left:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid #6fe08a;background:rgba(11,40,24,.8);color:#bff5c9;font-size:14px;cursor:pointer}#spin{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(11,20,51,.75);color:var(--acc);font-size:14px;cursor:pointer}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}header,main{position:relative;z-index:1}html{background:#070d26}body{background:transparent!important}aside{background:rgba(17,28,68,.78)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#vn{position:absolute;inset:0;z-index:1}#shapeSel{position:absolute;left:10px;bottom:58px;z-index:2;min-height:36px;max-width:60%;padding:4px 10px;border-radius:99px;border:1px solid #6fe08a;background:rgba(11,40,24,.85);color:#bff5c9;font-size:13px;cursor:pointer}#tree{position:absolute;left:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid #6fe08a;background:rgba(11,40,24,.8);color:#bff5c9;font-size:14px;cursor:pointer}#spin{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(11,20,51,.75);color:var(--acc);font-size:14px;cursor:pointer}
 
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
 label.c{display:flex;align-items:center;gap:8px;min-height:32px;font-size:15px;cursor:pointer}
@@ -87,16 +87,16 @@ input[type=range]{width:100%}
 <input type="range" id="min" min="0" max="85" step="5" value="0" aria-label="최소 점수">
 <div class="row" style="margin-top:12px"><button class="btn" id="all">전체 보기</button></div>
 </aside>
-<div id="net"><div id="wait">그래프 불러오는 중…</div><div id="vn"></div><button id="spin" type="button" hidden>회전 멈춤</button><button id="tree" type="button" hidden>크리스마스 트리</button></div>
+<div id="net"><div id="wait">그래프 불러오는 중…</div><div id="vn"></div><button id="spin" type="button" hidden>회전 멈춤</button><button id="tree" type="button" hidden>크리스마스 트리</button><select id="shapeSel" hidden aria-label="모양 고르기" title="모양 고르기"></select></div>
 <aside id="det"><p class="m">질문 버튼을 누르거나 그래프의 점을 눌러 봐.</p>
 <p class="m">색: <span id="leg"></span></p>
 <p class="m" style="margin-top:14px">2026. 12. 17.~18. 제작한 100선 15종(구조·구급·화재진압·예방·홍보·행정·상황관리·긴급구조종합훈련·감사·정책기획·교육훈련(소방학교)·위험물·화재조사·항공드론·소방산업)과 소방업무분류체계·단위업무 169개(소방청 직제 분장사무·소방학교 운영 규칙 기준) 기준. 지역특성·AI기술·선행기관 연결은 낱말 일치로 자동 생성해 검수가 필요해.</p></aside>
-</main><dialog id="lib"><h2 style="margin-top:0;color:var(--ink)">자료실</h2><h3 class="lh">차에서 듣기 (분야별 상위 10)</h3><div class="au"><span>통합상위10</span><audio controls preload="none" src="files/AI특수시책_00_통합상위10_v1_20261217.mp3"></audio></div><div class="au"><span>구조</span><audio controls preload="none" src="files/AI특수시책_01_구조_v1_20261217.mp3"></audio></div><div class="au"><span>구급</span><audio controls preload="none" src="files/AI특수시책_02_구급_v1_20261217.mp3"></audio></div><div class="au"><span>화재진압</span><audio controls preload="none" src="files/AI특수시책_03_화재진압_v1_20261217.mp3"></audio></div><div class="au"><span>화재예방</span><audio controls preload="none" src="files/AI특수시책_04_화재예방_v1_20261217.mp3"></audio></div><div class="au"><span>소방홍보</span><audio controls preload="none" src="files/AI특수시책_05_소방홍보_v1_20261217.mp3"></audio></div><div class="au"><span>소방행정</span><audio controls preload="none" src="files/AI특수시책_06_소방행정_v1_20261217.mp3"></audio></div><div class="au"><span>119상황관리</span><audio controls preload="none" src="files/AI특수시책_07_119상황관리_v1_20261217.mp3"></audio></div><h3 class="lh">분야별 100선 PDF (각 25쪽)</h3><div class="row"><button class="q pv" data-f="files/AI특수시책한장보고서모음v1_20261217.pdf">한 장 보고서 140건 모음</button><button class="q pv" data-f="files/AI119상황관리특수시책100선v1_20261217.pdf">AI119상황관리특수시책100선</button><button class="q pv" data-f="files/AI구급특수시책100선v2_20261217.pdf">AI구급특수시책100선</button><button class="q pv" data-f="files/AI구조특수시책100선v3_20261217.pdf">AI구조특수시책100선</button><button class="q pv" data-f="files/AI소방행정특수시책100선v1_20261217.pdf">AI소방행정특수시책100선</button><button class="q pv" data-f="files/AI소방홍보특수시책100선v1_20261217.pdf">AI소방홍보특수시책100선</button><button class="q pv" data-f="files/AI화재예방특수시책100선v1_20261217.pdf">AI화재예방특수시책100선</button><button class="q pv" data-f="files/AI화재진압특수시책100선v1_20261217.pdf">AI화재진압특수시책100선</button><button class="q pv" data-f="files/AI긴급구조종합훈련특수시책100선v1_20261218.pdf">긴급구조종합훈련 100선</button><button class="q pv" data-f="files/AI소방감사특수시책100선v1_20261218.pdf">소방감사 100선</button><button class="q pv" data-f="files/AI소방정책기획특수시책100선v1_20261218.pdf">정책·기획 100선</button><button class="q pv" data-f="files/AI소방교육훈련소방학교특수시책100선v1_20261218.pdf">교육훈련·소방학교 100선</button><button class="q pv" data-f="files/AI위험물안전특수시책100선v1_20261218.pdf">위험물 100선</button><button class="q pv" data-f="files/AI화재조사특수시책100선v1_20261218.pdf">화재조사 100선</button><button class="q pv" data-f="files/AI소방항공드론첨단장비특수시책100선v1_20261218.pdf">항공·드론·첨단장비 100선</button><button class="q pv" data-f="files/AI소방산업연구개발특수시책100선v1_20261218.pdf">소방산업·R&D 100선</button><button class="q pv" data-f="files/첨단기술소방접목100선v1_20261218.pdf">첨단기술·기업 접목 100선</button></div><iframe id="pdfv" title="PDF 보기" style="display:none;width:100%;height:70vh;border:1px solid var(--ln);border-radius:8px;margin-top:10px;background:#fff"></iframe><h3 class="lh">내려받기</h3><ul><li><a href="files/AI특수시책한장보고서모음v1_20261217.pdf" download style="color:var(--acc)"><b>AI특수시책한장보고서모음v1_20261217.pdf (140건, 145쪽)</b></a></li><li><a href="files/AI119상황관리특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI119상황관리특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI구급특수시책100선v2_20261217.pdf" download style="color:var(--ink)">AI구급특수시책100선v2_20261217.pdf</a></li><li><a href="files/AI구조특수시책100선v3_20261217.pdf" download style="color:var(--ink)">AI구조특수시책100선v3_20261217.pdf</a></li><li><a href="files/AI소방특수시책통합상위50선보고v1_20261217.hwpx" download style="color:var(--ink)">AI소방특수시책통합상위50선보고v1_20261217.hwpx</a></li><li><a href="files/AI소방행정특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI소방행정특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI소방홍보특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI소방홍보특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI특수시책_00_통합상위10_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_00_통합상위10_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_01_구조_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_01_구조_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_02_구급_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_02_구급_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_03_화재진압_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_03_화재진압_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_04_화재예방_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_04_화재예방_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_05_소방홍보_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_05_소방홍보_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_06_소방행정_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_06_소방행정_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_07_119상황관리_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_07_119상황관리_v1_20261217.mp3</a></li><li><a href="files/AI화재예방특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI화재예방특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI화재진압특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI화재진압특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI긴급구조종합훈련특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI긴급구조종합훈련특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방감사특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방감사특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방정책기획특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방정책기획특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방교육훈련소방학교특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방교육훈련소방학교특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI위험물안전특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI위험물안전특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI화재조사특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI화재조사특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방항공드론첨단장비특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방항공드론첨단장비특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방산업연구개발특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방산업연구개발특수시책100선v1_20261218.pdf</a></li><li><a href="files/첨단기술소방접목100선v1_20261218.pdf" download style="color:var(--ink)">첨단기술소방접목100선v1_20261218.pdf</a></li><li><a href="files/소방지식그래프v4_20261218.ttl" download style="color:var(--ink)">소방지식그래프v4_20261218.ttl</a></li><li><a href="files/소방지식그래프v4_20261218.zip" download style="color:var(--ink)">소방지식그래프v4_20261218.zip</a></li><li><a href="graph.json" download style="color:var(--ink)">graph.json</a></li></ul><p class="m">hwpx는 한글, zip은 풀어서 옵시디언 볼트에 넣으면 돼.</p><button class="btn" id="libx">닫기</button></dialog>
-<script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</main><dialog id="lib"><h2 style="margin-top:0;color:var(--ink)">자료실</h2><h3 class="lh">차에서 듣기 (분야별 상위 10)</h3><div class="au"><span>통합상위10</span><audio controls preload="none" src="files/AI특수시책_00_통합상위10_v1_20261217.mp3"></audio></div><div class="au"><span>구조</span><audio controls preload="none" src="files/AI특수시책_01_구조_v1_20261217.mp3"></audio></div><div class="au"><span>구급</span><audio controls preload="none" src="files/AI특수시책_02_구급_v1_20261217.mp3"></audio></div><div class="au"><span>화재진압</span><audio controls preload="none" src="files/AI특수시책_03_화재진압_v1_20261217.mp3"></audio></div><div class="au"><span>화재예방</span><audio controls preload="none" src="files/AI특수시책_04_화재예방_v1_20261217.mp3"></audio></div><div class="au"><span>소방홍보</span><audio controls preload="none" src="files/AI특수시책_05_소방홍보_v1_20261217.mp3"></audio></div><div class="au"><span>소방행정</span><audio controls preload="none" src="files/AI특수시책_06_소방행정_v1_20261217.mp3"></audio></div><div class="au"><span>119상황관리</span><audio controls preload="none" src="files/AI특수시책_07_119상황관리_v1_20261217.mp3"></audio></div><h3 class="lh">분야별 100선 PDF (각 25쪽)</h3><div class="row"><button class="q pv" data-f="files/AI특수시책한장보고서모음v1_20261217.pdf">한 장 보고서 140건 모음</button><button class="q pv" data-f="files/AI119상황관리특수시책100선v1_20261217.pdf">AI119상황관리특수시책100선</button><button class="q pv" data-f="files/AI구급특수시책100선v2_20261217.pdf">AI구급특수시책100선</button><button class="q pv" data-f="files/AI구조특수시책100선v3_20261217.pdf">AI구조특수시책100선</button><button class="q pv" data-f="files/AI소방행정특수시책100선v1_20261217.pdf">AI소방행정특수시책100선</button><button class="q pv" data-f="files/AI소방홍보특수시책100선v1_20261217.pdf">AI소방홍보특수시책100선</button><button class="q pv" data-f="files/AI화재예방특수시책100선v1_20261217.pdf">AI화재예방특수시책100선</button><button class="q pv" data-f="files/AI화재진압특수시책100선v1_20261217.pdf">AI화재진압특수시책100선</button><button class="q pv" data-f="files/AI긴급구조종합훈련특수시책100선v1_20261218.pdf">긴급구조종합훈련 100선</button><button class="q pv" data-f="files/AI소방감사특수시책100선v1_20261218.pdf">소방감사 100선</button><button class="q pv" data-f="files/AI소방정책기획특수시책100선v1_20261218.pdf">정책·기획 100선</button><button class="q pv" data-f="files/AI소방교육훈련소방학교특수시책100선v1_20261218.pdf">교육훈련·소방학교 100선</button><button class="q pv" data-f="files/AI위험물안전특수시책100선v1_20261218.pdf">위험물 100선</button><button class="q pv" data-f="files/AI화재조사특수시책100선v1_20261218.pdf">화재조사 100선</button><button class="q pv" data-f="files/AI소방항공드론첨단장비특수시책100선v1_20261218.pdf">항공·드론·첨단장비 100선</button><button class="q pv" data-f="files/AI소방산업연구개발특수시책100선v1_20261218.pdf">소방산업·R&D 100선</button><button class="q pv" data-f="files/첨단기술소방접목100선v1_20261218.pdf">첨단기술·기업 접목 100선</button></div><iframe id="pdfv" title="PDF 보기" style="display:none;width:100%;height:70vh;border:1px solid var(--ln);border-radius:8px;margin-top:10px;background:#fff"></iframe><h3 class="lh">내려받기</h3><ul><li><a href="files/AI특수시책한장보고서모음v1_20261217.pdf" download style="color:var(--acc)"><b>AI특수시책한장보고서모음v1_20261217.pdf (140건, 145쪽)</b></a></li><li><a href="files/AI119상황관리특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI119상황관리특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI구급특수시책100선v2_20261217.pdf" download style="color:var(--ink)">AI구급특수시책100선v2_20261217.pdf</a></li><li><a href="files/AI구조특수시책100선v3_20261217.pdf" download style="color:var(--ink)">AI구조특수시책100선v3_20261217.pdf</a></li><li><a href="files/AI소방특수시책통합상위50선보고v1_20261217.hwpx" download style="color:var(--ink)">AI소방특수시책통합상위50선보고v1_20261217.hwpx</a></li><li><a href="files/AI소방행정특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI소방행정특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI소방홍보특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI소방홍보특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI특수시책_00_통합상위10_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_00_통합상위10_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_01_구조_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_01_구조_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_02_구급_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_02_구급_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_03_화재진압_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_03_화재진압_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_04_화재예방_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_04_화재예방_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_05_소방홍보_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_05_소방홍보_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_06_소방행정_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_06_소방행정_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_07_119상황관리_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_07_119상황관리_v1_20261217.mp3</a></li><li><a href="files/AI화재예방특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI화재예방특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI화재진압특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI화재진압특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI긴급구조종합훈련특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI긴급구조종합훈련특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방감사특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방감사특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방정책기획특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방정책기획특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방교육훈련소방학교특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방교육훈련소방학교특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI위험물안전특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI위험물안전특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI화재조사특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI화재조사특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방항공드론첨단장비특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방항공드론첨단장비특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방산업연구개발특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방산업연구개발특수시책100선v1_20261218.pdf</a></li><li><a href="files/첨단기술소방접목100선v1_20261218.pdf" download style="color:var(--ink)">첨단기술소방접목100선v1_20261218.pdf</a></li><li><a href="files/소방지식그래프v5_20261218.ttl" download style="color:var(--ink)">소방지식그래프v5_20261218.ttl</a></li><li><a href="files/소방지식그래프v5_20261218.zip" download style="color:var(--ink)">소방지식그래프v5_20261218.zip</a></li><li><a href="graph.json" download style="color:var(--ink)">graph.json</a></li></ul><p class="m">hwpx는 한글, zip은 풀어서 옵시디언 볼트에 넣으면 돼.</p><button class="btn" id="libx">닫기</button></dialog>
+<script src="vendor/vis-network-10.1.7.min.js" integrity="sha384-40YdNBaID1oQESXn5JAXqXBUETFSGKujyANsRhMUio9m39pwDUFYXeQSK0sTYewo"></script>
 <script>
 {
-const C={"특수시책":"#4fc1c6","업무파트":"#f7e463","대분류":"#ffb020","법령":"#b7a6ff","기관":"#ffffff","시책영역":"#e8452c","시책분야":"#6b7bd8","선행기관":"#ff7aa8","전남광주특성":"#7ee081","AI기술":"#ff9b54","단위업무":"#9be7ff","시책발굴대상":"#ff9f1c"};
-const SIZE={"대분류":30,"시책영역":30,"업무파트":22,"기관":18,"전남광주특성":20,"AI기술":20,"선행기관":12,"법령":12,"시책분야":12,"특수시책":8,"단위업무":10,"시책발굴대상":28};
+const C={"특수시책":"#4fc1c6","업무파트":"#f7e463","대분류":"#ffb020","법령":"#b7a6ff","기관":"#ffffff","시책영역":"#e8452c","시책분야":"#6b7bd8","선행기관":"#ff7aa8","전남광주특성":"#7ee081","AI기술":"#ff9b54","단위업무":"#9be7ff","시책발굴대상":"#ff9f1c","첨단기술":"#c77dff","기업":"#ffd166","접목안":"#06d6a0"};
+const SIZE={"대분류":30,"시책영역":30,"업무파트":22,"기관":18,"전남광주특성":20,"AI기술":20,"선행기관":12,"법령":12,"시책분야":12,"특수시책":8,"단위업무":10,"시책발굴대상":28,"첨단기술":26,"기업":11,"접목안":8};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const $=i=>document.getElementById(i);
 let G,N={},OUT={},IN={},net,nodes,edges,shown=new Set(Object.keys(C)),kinds=new Set(["구조","구급","화재진압","예방","홍보","행정","상황관리","긴급구조훈련","감사","정책기획","교육훈련","위험물","화재조사","항공드론","소방산업"]),focus=null;
@@ -112,6 +112,7 @@ const QS=[
  ["시책 발굴 대상(시책 없는 단위업무) 보기",()=>["Z:시책발굴대상",...G.nodes.filter(n=>n.type==="단위업무"&&n.npol===0).map(n=>n.id)]],
  ["드론과 지역 특성이 겹치는 시책",()=>G.nodes.filter(n=>n.type==="특수시책"&&(OUT[n.id]||[]).some(e=>e.t==="T:드론")&&(OUT[n.id]||[]).some(e=>e.rel==="지역특성")).map(n=>n.id)],
  ["해외 사례를 참고한 시책",()=>G.nodes.filter(n=>n.type==="특수시책"&&(OUT[n.id]||[]).some(e=>N[e.t].scope==="해외")).map(n=>n.id)],
+ ["첨단기술 소방 접목안 중 바로 추진할 것",()=>G.nodes.filter(n=>n.type==="접목안"&&n.v==="바로 추진").sort((a,b)=>b.total-a.total).map(n=>n.id)],
  ["고령·취약 계층 시책 상위 15",()=>nbr("F:고령·취약").map(i=>N[i]).sort((a,b)=>b.total-a.total).slice(0,15).map(n=>n.id)]];
 $("qs").innerHTML=QS.map((q,i)=>`<button class="q" data-q="${i}">${q[0]}</button>`).join("");
 function nbr(id){return (IN[id]||[]).map(e=>e.s)}
@@ -141,6 +142,9 @@ function show(id){
  let h=`<span class="t" style="background:${C[n.type]}">${esc(n.type)}</span><h3>${esc(n.label)}</h3>`;
  if(n.desc)h+=`<p>${esc(n.desc)}</p>`;
  if(n.type==="특수시책")h+=`<p class="m">${esc(n.kind)} 100선 ${n.rank}위 · ${esc(n.cat)}</p><div class="sc">총점<span><i style="width:${n.total}%"></i></span><b>${n.total}</b></div><div class="sc">창의<span><i style="width:${n.creat*4}%"></i></span><b>${n.creat}/25</b></div>${n.r2?`<p class="m">7개 분야 통합 순위 <b style="color:var(--acc)">${n.r2}위</b> (보정 총점 ${n.t2})</p>`:`<p class="m">2026. 12. 18. 추가 분야(통합 순위 미산정)</p>`}${n.pdf?`<p><a class="repbtn" href="files/${encodeURI(n.pdf)}${n.pdfp?"#page="+n.pdfp:""}" target="_blank" rel="noopener">${esc(n.kind)} 100선 PDF${n.pdfp?` ${n.pdfp}쪽`:""}</a></p>`:""}<p><b>국내 현황: ${esc(n.cst)}</b><br>${esc(n.cev)}</p><p class="m">참고: ${esc(n.ref)}</p>`;
+ if(n.type==="접목안")h+=`<p class="m">${esc(n.techn)} 소방 접목 ${n.rank}위 · <b style="color:var(--acc)">${esc(n.v)}</b> · 도입 ${esc(n.when)}</p><div class="sc">총점<span><i style="width:${n.total}%"></i></span><b>${n.total}</b></div><div class="sc">TRL<span><i style="width:${Math.round(n.trl/9*100)}%"></i></span><b>${n.trl}/9</b></div><div class="sc">진척<span><i style="width:${n.prog}%"></i></span><b>${n.prog}%</b></div><p class="m">${esc(n.why)}</p><p><button type="button" class="repbtn" data-tech="${esc(n.tech)}">${esc(n.techn)} 기업·접목 20선 화면</button></p>`;
+ if(n.type==="첨단기술")h+=`<p class="m">관련 기업 ${n.nco}곳 · 소방 접목 상위 20</p><p><button type="button" class="repbtn" data-tech="${esc(n.key)}">기업·접목 20선 화면 열기</button></p>`;
+ if(n.type==="기업")h+=`<p class="m">${esc(n.country)} · 주력 ${esc(n.main)}</p><p class="m">${esc(n.when)} · 출처 ${esc(n.src)}</p>`;
  if(n.rep){const r=n.rep,ul=a=>`<ul>${a.map(x=>`<li>${Array.isArray(x)?`<b>${esc(x[0])}</b> ${esc(x[1])}`:esc(x)}</li>`).join("")}</ul>`;
   h+=`<div class="rep"><p class="m">한 장 보고서</p>`+(n.repp?`<p><a class="repbtn" href="files/AI특수시책한장보고서모음v1_20261217.pdf#page=${n.repp}" target="_blank" rel="noopener">이 보고서 PDF로 보기 (${n.repp}쪽)</a><a class="repbtn" href="files/AI특수시책한장보고서모음v1_20261217.pdf" download>140건 모음 받기</a></p>`:"")+`<p><b>핵심</b> ${esc(r.summary)}</p>`+(r.bg?`<p class="m">추진 배경</p>`+ul(r.bg):"")+(r.cases?`<p class="m">국내외 사례</p>`+ul(r.cases):"")+(r.do?`<p class="m">추진 내용</p>`+ul(r.do):"")+(r.plan?`<p class="m">추진 일정</p>`+ul(r.plan):"")+(r.budget?`<p class="m">소요 예산</p><p>${esc(r.budget)}</p>`:"")+(r.eff?`<p class="m">기대 효과</p>`+ul(r.eff):"")+(r.ask?`<p class="m">건의 사항</p><p>${esc(r.ask)}</p>`:"")+`</div>`}
  if(n.type==="단위업무")h+=`<p class="m">${esc(n.code)} · ${esc(n.part)} · 수행 ${esc(n.who)}</p><p><b>근거</b> ${esc(n.law)}</p><p><b>시기</b> ${esc(n.when)}</p><p><b>관련 AI 시책</b> ${n.npol}건${n.npol===0?' <a class="gap" data-id="Z:시책발굴대상">시책 발굴 대상 →</a>':''}</p><div class="rep"><p class="m">현재 문제점</p><p>${esc(n.prob)}</p><p class="m">AI 적용안</p><p>${esc(n.ai)}</p></div>`;
@@ -256,7 +260,7 @@ function drawFoam(x,t,dir){flame(x,t,-42,4,26,6);body(x,"#d62f2f",80,24,3);winF(
 let tipF=null,tipHoverEl=false,tipHide=0,nextConvoy=9000;
 function vehHit(px,py){for(let i=flyers.length-1;i>=0;i--){const f=flyers[i];if(f.cy==null)continue;if(Math.abs(px-f.x)<50*f.sc&&Math.abs(py-f.cy)<30*f.sc)return f}return null}
 function showTip(f,cxp,cyp){const v=VEH[f.k];if(!v)return;const el=$("vtip");if(tipF!==f){if(tipF)tipF.hold=false;tipF=f;
-  el.innerHTML=`<b>${v.n}</b><small>${v.t}</small><ul>${v.s.map(s=>`<li>${s}</li>`).join("")}</ul>`+(v.tech?`<button type="button" id="vtech">기업·소방 접목 20선 보기</button>`:v.k?`<button type="button" id="vgo">관련 시책 보기</button>`:"")+(v.src?`<em>출처: ${v.src}</em>`:"");
+  el.innerHTML=`<b>${esc(v.n)}</b><small>${esc(v.t)}</small><ul>${v.s.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`+(v.tech?`<button type="button" id="vtech">기업·소방 접목 20선 보기</button>`:v.k?`<button type="button" id="vgo">관련 시책 보기</button>`:"")+(v.src?`<em>출처: ${esc(v.src)}</em>`:"");
   const gt=$("vtech");if(gt)gt.onclick=()=>{hideTip();window.__techOpen&&__techOpen(v.tech)};const g=$("vgo");if(g)g.onclick=()=>{const s=$("s");s.value=v.k;s.dispatchEvent(new Event("input"));hideTip();$("net").scrollIntoView({behavior:"smooth",block:"center"})}}
  f.hold=true;el.hidden=false;document.body.classList.add("vtip-on");const r=el.getBoundingClientRect();let L=cxp+18,T=cyp-r.height-14;if(L+r.width>innerWidth-8)L=cxp-r.width-18;if(L<8)L=8;if(T<8)T=cyp+22;if(T+r.height>innerHeight-8)T=innerHeight-r.height-8;el.style.left=L+"px";el.style.top=T+"px";tipHide=0}
 function hideTip(){if(tipF)tipF.hold=false;tipF=null;$("vtip").hidden=true;document.body.classList.remove("vtip-on")}
@@ -293,89 +297,233 @@ function drawRocket(x,t,dir){flame(x,t,-26,0,34,6);x.fillStyle="#f2f4fa";x.begin
  x.fillStyle="rgba(120,200,255,.9)";x.beginPath();x.arc(4,0,3.5,0,6.283);x.fill();txt(x,"119",-11,0,dir,8,"#d62f2f")}
 function ptrMove(e){const d=SD();ptr.x=e.clientX*d;ptr.y=e.clientY*d;ptr.on=true}
 function pickSparks(){const ids=nodes.getIds();sparks=ids.filter(()=>Math.random()<.18).map(id=>({id,p:Math.random()*6.3,s:.8+Math.random()*1.8}))}
-/* 모양 바꾸기: 지식 공 → 크리스마스 트리 → 2027 새해 양 (선은 항상 연결된 채로) */
+/* 모양 바꾸기 3D·4D: 지식 공 → 트리 → 양 → 불꽃 → 헬멧 → 입체 119 → 소화전 → 지식 나선 → 지식 은하 → 4차원 초입방체 (선은 항상 연결된 채로) */
 let shape="ball",wT=0,wS=0,layoutPos=null,userTouched=false,treeOn=false,treeMix=0,edgesHid=false;
-const SHAPES=["ball","tree","sheep"],NEXTLBL={ball:"크리스마스 트리",tree:"새해 양 (2027)",sheep:"지식 공으로"};
-function setShape(s){shape=s;treeOn=s==="tree";const b=$("tree");if(b)b.textContent=NEXTLBL[s];if(!spin&&s!=="ball")startSpin();else if(!spin)startSpin()}
-function cycleShape(){setShape(SHAPES[(SHAPES.indexOf(shape)+1)%3])}
+const SH={},SHAPES=["ball"],W={ball:1},M={ball:1},SHNAME={ball:"지식 공"};
+function defShape(o){SH[o.id]=o;SHAPES.push(o.id);W[o.id]=0;M[o.id]=0;SHNAME[o.id]=o.name}
+const nextOf=s=>SHAPES[(SHAPES.indexOf(s)+1)%SHAPES.length],lblOf=s=>s==="ball"?"지식 공으로":SHNAME[s];
+function syncShapeUI(){const b=$("tree");if(b)b.textContent=lblOf(nextOf(shape));const sel=$("shapeSel");if(sel&&sel.value!==shape)sel.value=shape}
+function setShape(s){if(!SHNAME[s])s="ball";shape=s;treeOn=s==="tree";syncShapeUI();if(!spin)startSpin()}
+function cycleShape(){setShape(nextOf(shape))}
 const toggleTree=cycleShape;
-function resetTree(){shape="ball";treeOn=false;wT=0;wS=0;treeMix=0;const b=$("tree");if(b)b.textContent=NEXTLBL.ball}
-function treeProj(X,Y,Z){const q=base3[0];if(!q)return[0,0,0];const a=phi+yawP,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
- const x1=X*ca+Z*sa,z1=-X*sa+Z*ca,y2=Y*ct-z1*st,z2=Y*st+z1*ct,D=q.R*3,p=D/(D-z2);return[cx+x1*p,cy+y2*p,z2]}
+function resetTree(){shape="ball";treeOn=false;for(const k in W){W[k]=k==="ball"?1:0;M[k]=W[k]}wT=0;wS=0;treeMix=0;syncShapeUI()}
+function treeProj(X,Y,Z){const q=base3[0];if(!q)return[0,0,0,1];const a=phi+yawP,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const x1=X*ca+Z*sa,z1=-X*sa+Z*ca,y2=Y*ct-z1*st,z2=Y*st+z1*ct,D=q.R*3,p=D/(D-z2);return[cx+x1*p,cy+y2*p,z2,p]}
+const P3=(X,Y,Z)=>treeProj(X,Y,Z);
 function starPath(ctx,x,y,r,rot){ctx.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=rot-Math.PI/2+i*Math.PI/5;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath()}
-/* 모양 안쪽 판정 (R 단위) */
 const treeW=(h,R)=>h*.75*R*(.6+.45*((h*6)%1));
 function inTree(x,y,R){const h=(y+1.1*R)/(1.9*R);return h>=0&&h<=1&&Math.abs(x)<=treeW(h,R)}
-function sheepParts(R){return{body:{x:-.08*R,y:.02*R,rx:.62*R,ry:.40*R},head:{x:.66*R,y:-.2*R,rx:.19*R,ry:.25*R},
- legs:[-.42,-.22,.12,.32].map(v=>({x:v*R,y0:.3*R,y1:.78*R,w:.065*R})),tail:{x:-.74*R,y:-.08*R,r:.1*R},poll:{x:.62*R,y:-.43*R,r:.075*R}}}
-function inSheep(x,y,R){const P=sheepParts(R),b=P.body,dx=(x-b.x)/b.rx,dy=(y-b.y)/b.ry,th=Math.atan2(dy,dx);
- if(dx*dx+dy*dy<=Math.pow(1+.07*Math.sin(9*th),2))return"body";const h=P.head,hx=(x-h.x)/h.rx,hy=(y-h.y)/h.ry;if(hx*hx+hy*hy<=1)return"head";
- for(const L of P.legs)if(Math.abs(x-L.x)<=L.w/2&&y>=L.y0&&y<=L.y1)return"leg";if(Math.hypot(x-P.tail.x,y-P.tail.y)<=P.tail.r)return"body";if(Math.hypot(x-P.poll.x,y-P.poll.y)<=P.poll.r)return"head";return null}
 function samplePts(N,R,inside,bx,by){const out=[];let g=0;while(out.length<N&&g<N*400){g++;const x=(Math.random()*2-1)*bx,y=by[0]+Math.random()*(by[1]-by[0]),k=inside(x,y,R);if(k)out.push({x,y,k})}while(out.length<N)out.push({x:0,y:0,k:"body"});return out}
-/* 가까운 점은 가까이: 원래 배치를 띠(행)로 나눠 모양 속 점과 같은 순서로 짝지음 */
 function assignLocal(src,dst){const N=src.length,B=Math.max(1,Math.round(Math.sqrt(N/1.6))),sy=[...src.keys()].sort((a,b)=>src[a].y-src[b].y),dy=[...dst.keys()].sort((a,b)=>dst[a].y-dst[b].y),res=new Array(N);
  for(let b=0;b<B;b++){const i0=Math.floor(b*N/B),i1=Math.floor((b+1)*N/B),ss=sy.slice(i0,i1).sort((a,c)=>src[a].x-src[c].x),dd=dy.slice(i0,i1).sort((a,c)=>dst[a].x-dst[c].x);ss.forEach((si,j)=>res[si]=dst[dd[j]])}return res}
-function drawTree(ctx){if(wT<.02||!base3.length)return;const R=base3[0].R,m=wT,t=performance.now()/1000,Y=h=>-1.1*R+h*1.9*R,ct=Math.cos(tilt);
- ctx.save();ctx.globalAlpha=m;const [bx,by]=treeProj(0,Y(1),0);ctx.fillStyle="#5a3a22";ctx.fillRect(bx-.07*R,by-.02*R,.14*R,.2*R);
- for(let k=5;k>=0;k--){const h0=k/6,h1=Math.min(1,(k+1)/6+.06),rT=h0*.75*R*.5,rB=h1*.75*R*1.06,yT=cy+Y(h0)*ct,yB=cy+Y(h1)*ct,ry=rB*Math.sin(tilt)*.9;
-  const g=ctx.createLinearGradient(cx,yT,cx,yB);g.addColorStop(0,"rgba(34,120,64,.6)");g.addColorStop(1,"rgba(10,60,34,.7)");ctx.fillStyle=g;
-  ctx.beginPath();ctx.moveTo(cx-rT,yT);ctx.lineTo(cx+rT,yT);ctx.lineTo(cx+rB,yB);ctx.ellipse(cx,yB,rB,Math.max(ry,1),0,0,Math.PI);ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(140,230,160,.25)";ctx.lineWidth=R*.006;ctx.stroke()}
- const cols=["255,214,64","255,80,80","90,170,255","255,255,255"];
- for(let i=0;i<110;i++){const h=.06+.94*i/110,a=h*Math.PI*14,r=h*.75*R*.98,[x,y,z]=treeProj(r*Math.cos(a),Y(h),r*Math.sin(a));const front=z>0;if(Math.sin(t*3+i*1.7)<=-.2)continue;
-  ctx.fillStyle=`rgba(${cols[i%4]},${front?.95:.35})`;ctx.beginPath();ctx.arc(x,y,R*(front?.012:.008),0,6.283);ctx.fill();if(front){ctx.fillStyle=`rgba(${cols[i%4]},.18)`;ctx.beginPath();ctx.arc(x,y,R*.03,0,6.283);ctx.fill()}}
- const [sx,sy]=treeProj(0,Y(0)-.07*R,0),pu=1+.08*Math.sin(t*2.4),gl=ctx.createRadialGradient(sx,sy,0,sx,sy,R*.28*pu);gl.addColorStop(0,"rgba(255,236,120,.75)");gl.addColorStop(1,"rgba(255,236,120,0)");
- ctx.fillStyle=gl;ctx.beginPath();ctx.arc(sx,sy,R*.28*pu,0,6.283);ctx.fill();ctx.fillStyle="#ffd84a";starPath(ctx,sx,sy,R*.085*pu,Math.sin(t*.8)*.15);ctx.fill();ctx.strokeStyle="#fff6c8";ctx.lineWidth=R*.006;ctx.stroke();
- ctx.fillStyle="rgba(255,226,120,.95)";ctx.font=`700 ${Math.round(R*.085)}px "Malgun Gothic",sans-serif`;ctx.textAlign="center";ctx.fillText("메리 크리스마스",bx,by+R*.34);
- ctx.font=`500 ${Math.round(R*.045)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(220,235,255,.85)";ctx.fillText("소방 지식그래프 트리 · 점 하나하나가 시책과 업무예요",bx,by+R*.43);ctx.restore()}
-function drawSheep(ctx){if(wS<.02||!base3.length)return;const R=base3[0].R,P=sheepParts(R),t=performance.now()/1000,a=phi+yawP,sx=Math.cos(a),ct=Math.cos(tilt);
- ctx.save();ctx.globalAlpha=wS;
- // 뒤 붉은 해(정미년 붉은 양)
- const sun=ctx.createRadialGradient(cx-.05*R,cy-.35*R,0,cx-.05*R,cy-.35*R,R*1.05);sun.addColorStop(0,"rgba(255,120,80,.38)");sun.addColorStop(.6,"rgba(220,60,60,.12)");sun.addColorStop(1,"rgba(220,60,60,0)");ctx.fillStyle=sun;ctx.beginPath();ctx.arc(cx-.05*R,cy-.35*R,R*1.05,0,6.283);ctx.fill();
- ctx.translate(cx,cy);ctx.scale(sx,ct);
- ctx.fillStyle="rgba(60,45,40,.85)";for(const L of P.legs){ctx.fillRect(L.x-L.w/2,L.y0,L.w,L.y1-L.y0);ctx.fillStyle="rgba(30,22,20,.95)";ctx.fillRect(L.x-L.w/2-.01*R,L.y1-.05*R,L.w+.02*R,.05*R);ctx.fillStyle="rgba(60,45,40,.85)"}
- const b=P.body,wool=ctx.createRadialGradient(b.x-.15*R,b.y-.2*R,R*.05,b.x,b.y,R*.75);wool.addColorStop(0,"rgba(255,246,236,.55)");wool.addColorStop(1,"rgba(235,200,190,.38)");ctx.fillStyle=wool;
- ctx.beginPath();for(let i=0;i<=72;i++){const th=i/72*6.283,k=1+.07*Math.sin(9*th);ctx.lineTo(b.x+Math.cos(th)*b.rx*k,b.y+Math.sin(th)*b.ry*k)}ctx.fill();ctx.strokeStyle="rgba(255,240,230,.6)";ctx.lineWidth=R*.008;ctx.stroke();
- ctx.beginPath();ctx.arc(P.tail.x,P.tail.y,P.tail.r,0,6.283);ctx.fill();ctx.strokeStyle="rgba(255,250,245,.35)";ctx.lineWidth=R*.006;for(let i=0;i<26;i++){const th=i*2.4,rr=Math.sqrt((i+.5)/26)*.85;ctx.beginPath();ctx.arc(b.x+Math.cos(th)*b.rx*rr,b.y+Math.sin(th)*b.ry*rr,R*.05,0,6.283);ctx.stroke()}
- // 붉은 목도리
- ctx.fillStyle="rgba(214,47,47,.9)";ctx.beginPath();ctx.ellipse(.46*R,-.1*R,.07*R,.2*R,-.25,0,6.283);ctx.fill();ctx.fillRect(.42*R,.02*R,.05*R,.18*R);
- // 머리
- const h=P.head;ctx.fillStyle="rgba(70,50,45,.92)";ctx.beginPath();ctx.ellipse(h.x,h.y,h.rx,h.ry,.25,0,6.283);ctx.fill();
- ctx.fillStyle="rgba(255,246,236,.75)";ctx.beginPath();ctx.arc(P.poll.x,P.poll.y,P.poll.r,0,6.283);ctx.fill();
- ctx.fillStyle="rgba(70,50,45,.92)";ctx.beginPath();ctx.ellipse(h.x-.17*R,h.y-.08*R,.11*R,.045*R,-.5,0,6.283);ctx.fill();
- // 뿔(말린 모양)
- const hx0=h.x-.07*R,hy0=h.y-.02*R;ctx.lineCap="round";for(const [lw,col] of [[R*.05,"rgba(120,85,40,.95)"],[R*.032,"rgba(222,182,104,.98)"]]){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=60;i++){const u=i/60,q=-1.9-u*Math.PI*1.75,r=R*(.16-.1*u);ctx.lineTo(hx0+Math.cos(q)*r,hy0+Math.sin(q)*r)}ctx.stroke()}ctx.strokeStyle="rgba(120,85,40,.6)";ctx.lineWidth=R*.006;for(let i=1;i<9;i++){const u=i/9,q=-1.9-u*Math.PI*1.75,r=R*(.16-.1*u);ctx.beginPath();ctx.moveTo(hx0+Math.cos(q)*(r-R*.02),hy0+Math.sin(q)*(r-R*.02));ctx.lineTo(hx0+Math.cos(q)*(r+R*.02),hy0+Math.sin(q)*(r+R*.02));ctx.stroke()}ctx.fillStyle="rgba(150,120,110,.9)";ctx.beginPath();ctx.ellipse(h.x+.11*R,h.y+.12*R,.08*R,.06*R,.3,0,6.283);ctx.fill();
- ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(h.x+.07*R,h.y-.04*R,.028*R,0,6.283);ctx.fill();ctx.fillStyle="#111";ctx.beginPath();ctx.arc(h.x+.08*R,h.y-.04*R,.014*R,0,6.283);ctx.fill();
- ctx.fillStyle="rgba(255,150,150,.6)";ctx.beginPath();ctx.arc(h.x+.1*R,h.y+.08*R,.03*R,0,6.283);ctx.fill();
- ctx.restore();
- // 글씨
- ctx.save();ctx.globalAlpha=wS;ctx.textAlign="center";const pu=1+.03*Math.sin(t*2);ctx.fillStyle="rgba(255,214,110,.98)";ctx.font=`800 ${Math.round(R*.1*pu)}px "Malgun Gothic",sans-serif`;ctx.fillText("2027 정미년 · 붉은 양의 해",cx,cy-R*.78);
- ctx.font=`600 ${Math.round(R*.06)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(255,235,225,.95)";ctx.fillText("새해 복 많이 받으세요",cx,cy+R*1.0);
- ctx.font=`500 ${Math.round(R*.042)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(220,235,255,.85)";ctx.fillText("모든 출동이 무사 귀소하는 한 해를 기원합니다",cx,cy+R*1.09);ctx.restore()}
+/* 공용 3D 그리기 도구 */
+function mulb(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*Math.random())};
+const rgba=(c,a)=>`rgba(${c},${a})`;
+function blob(ctx,X,Y,Z,r,hi,lo,edge){const[x,y,,p]=P3(X,Y,Z),rr=r*p;if(!(rr>.3))return;const g=ctx.createRadialGradient(x-rr*.35,y-rr*.4,rr*.06,x,y,rr);g.addColorStop(0,hi);g.addColorStop(1,lo);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rr,0,6.283);ctx.fill();if(edge){ctx.strokeStyle=edge;ctx.lineWidth=Math.max(.6,rr*.07);ctx.stroke()}}
+function cyl(ctx,A,B,r,c1,c2,cap){const a=P3(A[0],A[1],A[2]),b=P3(B[0],B[1],B[2]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1e-6,nx=-dy/L,ny=dx/L,ra=r*a[3],rb=r*b[3];
+ const len=Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2])||1e-6,dz=Math.min(1,Math.abs(b[2]-a[2])/len),ang=Math.atan2(ny,nx),fa=b[2]<a[2],far=fa?b:a,near=fa?a:b,rf=fa?rb:ra,rn=fa?ra:rb;
+ ctx.fillStyle=c2;ctx.beginPath();ctx.ellipse(far[0],far[1],Math.max(rf,.3),Math.max(rf*dz,.3),ang,0,6.283);ctx.fill();
+ const g=ctx.createLinearGradient(a[0]+nx*ra,a[1]+ny*ra,a[0]-nx*ra,a[1]-ny*ra);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;
+ ctx.beginPath();ctx.moveTo(a[0]+nx*ra,a[1]+ny*ra);ctx.lineTo(b[0]+nx*rb,b[1]+ny*rb);ctx.lineTo(b[0]-nx*rb,b[1]-ny*rb);ctx.lineTo(a[0]-nx*ra,a[1]-ny*ra);ctx.closePath();ctx.fill();
+ ctx.fillStyle=cap||c1;ctx.beginPath();ctx.ellipse(near[0],near[1],Math.max(rn,.3),Math.max(rn*dz,.3),ang,0,6.283);ctx.fill()}
+function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+ for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}up.pop();lo.pop();return lo.concat(up)}
+function caption(ctx,m,R,t,top,sub,sub2,ty){ctx.save();ctx.globalAlpha=m;ctx.textAlign="center";const pu=1+.03*Math.sin(t*2);ctx.fillStyle="rgba(255,214,110,.98)";ctx.font=`800 ${Math.round(R*.1*pu)}px "Malgun Gothic",sans-serif`;ctx.fillText(top,cx,cy-R*(ty||.98));
+ if(sub){ctx.font=`600 ${Math.round(R*.06)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(255,235,225,.95)";ctx.fillText(sub,cx,cy+R*1.02)}
+ if(sub2){ctx.font=`500 ${Math.round(R*.042)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(220,235,255,.85)";ctx.fillText(sub2,cx,cy+R*1.11)}ctx.restore()}
+function onEll(c,r){const u=Math.random()*2-1,th=Math.random()*6.283,s=Math.sqrt(1-u*u);return[c[0]+r[0]*s*Math.cos(th),c[1]+r[1]*u,c[2]+r[2]*s*Math.sin(th)]}
+const scl=(v,R)=>({x:v[0]*R,y:v[1]*R,z:v[2]*R});
+
+/* 1. 크리스마스 트리 (3D 원뿔 + 장식볼 + 도는 전구 + 바람에 흔들림=4D) */
+const TB=(()=>{const r=mulb(7),o=[],cols=[["#ffb0a8","#b3161b"],["#fff3b0","#c9921a"],["#bfe0ff","#1f4fa8"],["#ffffff","#8d9aae"]];for(let i=0;i<28;i++){o.push({h:.16+.78*r(),th:r()*6.283,c:cols[i%4],s:.03+.018*r()})}return o})();
+defShape({id:"tree",name:"크리스마스 트리",tilt:.14,spin:.00023,
+ sample(N,R){const pts=samplePts(N,R,inTree,.8*R,[-1.1*R,.8*R]);for(const T of pts){const hh=(T.y+1.1*R)/(1.9*R),wr=treeW(Math.max(0,Math.min(1,hh)),R);T.z=Math.sqrt(Math.max(0,wr*wr-T.x*T.x))*(Math.random()<.5?-1:1)*(.55+.45*Math.random());T.hh=hh}return pts},
+ anim(p,t,R){const s=Math.sin(t*1.3+p.hh*3)*.018*R*(1-p.hh);return[p.x+s,p.y,p.z+s*.5]},
+ back(ctx,m,t,R){const Y=h=>-1.1*R+h*1.9*R,ct=Math.cos(tilt),ba=[];ctx.globalAlpha=m;
+  for(const o of TB){const rr=o.h*.75*R*.98,sw=Math.sin(t*1.3+o.h*3)*.018*R*(1-o.h),X=rr*Math.cos(o.th)+sw,Z=rr*Math.sin(o.th),z=P3(X,Y(o.h),Z)[2];ba.push({X,Y:Y(o.h),Z,z,o})}
+  const drawB=b=>blob(ctx,b.X,b.Y,b.Z,b.o.s*R,b.o.c[0],b.o.c[1],"rgba(0,0,0,.25)");
+  cyl(ctx,[0,.76*R,0],[0,1.0*R,0],.08*R,"#9a6a42","#4a2c18");
+  for(const b of ba)if(b.z<0)drawB(b);
+  for(let k=5;k>=0;k--){const h0=k/6,h1=Math.min(1,(k+1)/6+.06),rT=h0*.75*R*.5,rB=h1*.75*R*1.06,yT=cy+Y(h0)*ct,yB=cy+Y(h1)*ct,ry=rB*Math.sin(tilt)*.9;
+   const g=ctx.createLinearGradient(cx-rB,yT,cx+rB,yB);g.addColorStop(0,"rgba(70,170,96,.72)");g.addColorStop(.55,"rgba(24,110,58,.74)");g.addColorStop(1,"rgba(8,52,30,.8)");ctx.fillStyle=g;
+   ctx.beginPath();ctx.moveTo(cx-rT,yT);ctx.lineTo(cx+rT,yT);ctx.lineTo(cx+rB,yB);ctx.ellipse(cx,yB,rB,Math.max(ry,1),0,0,Math.PI);ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(170,240,180,.3)";ctx.lineWidth=R*.006;ctx.stroke()}
+  const cols=["255,214,64","255,80,80","90,170,255","255,255,255"];
+  for(let i=0;i<110;i++){const h=.06+.94*i/110,a=h*Math.PI*14+t*.35,r=h*.75*R*.98,[x,y,z]=P3(r*Math.cos(a),Y(h),r*Math.sin(a));const front=z>0;if(Math.sin(t*3+i*1.7)<=-.2)continue;
+   ctx.fillStyle=rgba(cols[i%4],front?.95:.35);ctx.beginPath();ctx.arc(x,y,R*(front?.012:.008),0,6.283);ctx.fill();if(front){ctx.fillStyle=rgba(cols[i%4],.18);ctx.beginPath();ctx.arc(x,y,R*.03,0,6.283);ctx.fill()}}
+  ba.sort((a,b)=>a.z-b.z);for(const b of ba)if(b.z>=0)drawB(b);
+  const [sx,sy]=P3(0,Y(0)-.07*R,0),pu=1+.08*Math.sin(t*2.4),gl=ctx.createRadialGradient(sx,sy,0,sx,sy,R*.28*pu);gl.addColorStop(0,"rgba(255,236,120,.75)");gl.addColorStop(1,"rgba(255,236,120,0)");
+  ctx.fillStyle=gl;ctx.beginPath();ctx.arc(sx,sy,R*.28*pu,0,6.283);ctx.fill();ctx.fillStyle="#ffd84a";starPath(ctx,sx,sy,R*.085*pu,Math.sin(t*.8)*.15+Math.sin(phi)*.2);ctx.fill();ctx.strokeStyle="#fff6c8";ctx.lineWidth=R*.006;ctx.stroke();
+  const by=P3(0,.8*R,0)[1];ctx.textAlign="center";ctx.fillStyle="rgba(255,226,120,.95)";ctx.font=`700 ${Math.round(R*.085)}px "Malgun Gothic",sans-serif`;ctx.fillText("메리 크리스마스",cx,by+R*.34);
+  ctx.font=`500 ${Math.round(R*.045)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(220,235,255,.85)";ctx.fillText("소방 지식그래프 트리 · 점 하나하나가 시책과 업무예요",cx,by+R*.43)}});
+
+/* 2. 2027 붉은 양 (입체 일러스트: 양털 구름, 말린 뿔, 목도리·방울, 숨쉬기·고개짓·꼬리=4D) */
+const SG={body:[-.08,0,0],bodyR:[.62,.4,.38],head:[.76,-.27,0],headR:.21,legs:[[-.4,.16],[-.4,-.16],[.24,.16],[.24,-.16]],legY:[.25,.76],legR:.06,tail:[-.74,-.1,0],tailR:.11,neck:[.58,-.14,0]};
+const WOOL=(()=>{const r=mulb(11),o=[],[bx,by,bz]=SG.body,[rx,ry,rz]=SG.bodyR,n=70;for(let i=0;i<n;i++){const u=1-2*(i+.5)/n,th=i*2.39996,s=Math.sqrt(1-u*u);o.push([bx+rx*s*Math.cos(th),by+ry*u,bz+rz*s*Math.sin(th),.14+.05*r()])}
+ for(let i=0;i<12;i++)o.push([bx+(r()-.5)*.7,by+(r()-.5)*.35,bz+(r()-.5)*.35,.21]);return o})();
+const TUFT=[[.68,-.46,0,.075],[.75,-.47,.06,.06],[.75,-.47,-.06,.06],[.62,-.43,.07,.06],[.62,-.43,-.07,.06]];
+const sheepA=t=>({f:1+.025*Math.sin(t*2.2),nod:.025*Math.sin(t*1.6),wag:.05*Math.sin(t*6)});
+function sheepHornPts(side,t){const A=sheepA(t),[hx,hy]=SG.head,o=[];for(let i=0;i<=40;i++){const u=i/40,q=-1.9-u*Math.PI*1.8,r=.17-.11*u;o.push([hx-.08+Math.cos(q)*r,hy+A.nod-.06+Math.sin(q)*r,side*(.17+.03*u)])}return o}
+defShape({id:"sheep",name:"새해 양 (2027)",dim:.62,tilt:.12,sway:[-.55,.45],snow:.5,
+ sample(N,R){const o=[];for(let i=0;i<N;i++){const r=Math.random();let v,k;
+  if(r<.72){v=onEll(SG.body,SG.bodyR.map(x=>x*(1.04+.1*Math.random())));k="b"}else if(r<.8){v=onEll(SG.head,[SG.headR,SG.headR*1.1,SG.headR*.92]);k="h"}
+  else if(r<.93){const L=SG.legs[i%4],th=Math.random()*6.283;v=[L[0]+Math.cos(th)*SG.legR,SG.legY[0]+Math.random()*(SG.legY[1]-SG.legY[0]),L[1]+Math.sin(th)*SG.legR];k="l"}
+  else if(r<.97){v=onEll(SG.tail,[SG.tailR,SG.tailR,SG.tailR]);k="t"}else{const H=sheepHornPts(i%2?1:-1,0)[Math.floor(Math.random()*41)];v=H;k="n"}
+  const p=scl(v,R);p.k=k;o.push(p)}return o},
+ anim(p,t,R){const A=sheepA(t);if(p.k==="b"){const bx=SG.body[0]*R,by=SG.body[1]*R;return[bx+(p.x-bx)*A.f,by+(p.y-by)*A.f,p.z*A.f]}if(p.k==="h"||p.k==="n")return[p.x,p.y+A.nod*R,p.z];if(p.k==="t")return[p.x,p.y,p.z+A.wag*R];return[p.x,p.y,p.z]},
+ back(ctx,m,t,R){const A=sheepA(t),[hx,hy,hz]=SG.head,H=[hx*R,(hy+A.nod)*R,hz*R],L=[];ctx.globalAlpha=m;
+  const sun=ctx.createRadialGradient(cx-.05*R,cy-.35*R,0,cx-.05*R,cy-.35*R,R*1.05);sun.addColorStop(0,"rgba(255,120,80,.38)");sun.addColorStop(.6,"rgba(220,60,60,.12)");sun.addColorStop(1,"rgba(220,60,60,0)");ctx.fillStyle=sun;ctx.beginPath();ctx.arc(cx-.05*R,cy-.35*R,R*1.05,0,6.283);ctx.fill();
+  const zOf=(X,Y,Z)=>P3(X,Y,Z)[2],add=(X,Y,Z,f)=>L.push({z:zOf(X,Y,Z),f});
+  for(const g of SG.legs){const top=[g[0]*R,SG.legY[0]*R,g[1]*R],bot=[g[0]*R,(SG.legY[1]-.06)*R,g[1]*R],hoof=[g[0]*R,SG.legY[1]*R,g[1]*R];add(g[0]*R,.5*R,g[1]*R,()=>{cyl(ctx,top,bot,SG.legR*R,"#7a645a","#3c2e29");cyl(ctx,bot,hoof,SG.legR*1.12*R,"#3a2c27","#1c1412")})}
+  const bx=SG.body[0],by=SG.body[1];
+  for(const w of WOOL){const X=(bx+(w[0]-bx)*A.f)*R,Y=(by+(w[1]-by)*A.f)*R,Z=w[2]*A.f*R;add(X,Y,Z,()=>blob(ctx,X,Y,Z,w[3]*R,"#fffdf8","#e6d3c1","rgba(150,118,96,.3)"))}
+  {const X=SG.tail[0]*R,Y=SG.tail[1]*R,Z=(SG.tail[2]+A.wag)*R;add(X,Y,Z,()=>blob(ctx,X,Y,Z,SG.tailR*R,"#fffdf8","#e6d3c1","rgba(150,118,96,.3)"))}
+  const ring=sheepRing(t);for(let i=0;i<ring.length-1;i++){const a=ring[i],b=ring[i+1];if((a.z+b.z)/2<P3(SG.neck[0]*R,SG.neck[1]*R,0)[2])add(a.X,a.Y,a.Z,()=>scarfSeg(ctx,a,b,R,i))}
+  L.sort((a,b)=>a.z-b.z);for(const it of L)it.f();
+  caption(ctx,m,R,t,"2027 정미년 · 붉은 양의 해","새해 복 많이 받으세요","모든 출동이 무사 귀소하는 한 해를 기원합니다",.86)},
+ front(ctx,m,t,R){const A=sheepA(t),[hx,hy,hz]=SG.head,H=[hx*R,(hy+A.nod)*R,hz*R],hzC=P3(...H)[2],nz=P3(SG.neck[0]*R,SG.neck[1]*R,0)[2];ctx.globalAlpha=m;
+  const ring=sheepRing(t);for(let i=0;i<ring.length-1;i++){const a=ring[i],b=ring[i+1];if((a.z+b.z)/2>=nz)scarfSeg(ctx,a,b,R,i)}
+  const k=ring.reduce((m,r)=>r.Y>m.Y?r:m,ring[0]);if(k.z>=nz-.05*R){for(const s of[-1,1]){const A2=P3(k.X,k.Y,k.Z),B2=P3(k.X+.03*R,k.Y+.2*R+.02*R*Math.sin(t*3+s),k.Z+s*.05*R);ctx.strokeStyle="#c02424";ctx.lineCap="round";ctx.lineWidth=.06*R*A2[3];ctx.beginPath();ctx.moveTo(A2[0],A2[1]);ctx.lineTo(B2[0],B2[1]);ctx.stroke();ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=.012*R*A2[3];ctx.beginPath();ctx.moveTo(A2[0]+(B2[0]-A2[0])*.6-4,A2[1]+(B2[1]-A2[1])*.6);ctx.lineTo(A2[0]+(B2[0]-A2[0])*.6+4,A2[1]+(B2[1]-A2[1])*.6);ctx.stroke()}
+   blob(ctx,k.X+.02*R,k.Y+.06*R,k.Z,.055*R,"#fff0a0","#c98a12","rgba(120,70,0,.5)")}
+  {const L=[];sheepHead(ctx,t,R,(X,Y,Z,f)=>L.push({z:P3(X,Y,Z)[2],f}));L.sort((a,b)=>a.z-b.z);for(const it of L)it.f()}
+  const feat=(dx,dy,dz,fn)=>{const X=H[0]+dx*R,Y=H[1]+dy*R,Z=H[2]+dz*R,P=P3(X,Y,Z);if(P[2]>hzC-.02*R)fn(P)};
+  for(const s of[-1,1]){feat(.12,-.04,s*.12,([x,y,,p])=>{const r=.048*R*p;ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(x,y,r*.9,r,0,0,6.283);ctx.fill();ctx.fillStyle="#1b1412";ctx.beginPath();ctx.arc(x+r*.15,y+r*.15,r*.62,0,6.283);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x+r*.32,y-r*.12,r*.24,0,6.283);ctx.fill();ctx.beginPath();ctx.arc(x-r*.1,y+r*.4,r*.1,0,6.283);ctx.fill()});
+   feat(.15,.07,s*.13,([x,y,,p])=>{ctx.fillStyle="rgba(255,120,140,.55)";ctx.beginPath();ctx.ellipse(x,y,.045*R*p,.03*R*p,0,0,6.283);ctx.fill()})}
+  feat(.22,.05,0,([x,y,,p])=>{ctx.fillStyle="#3a2422";ctx.beginPath();ctx.ellipse(x,y,.026*R*p,.017*R*p,0,0,6.283);ctx.fill()});
+  feat(.21,.11,0,([x,y,,p])=>{ctx.strokeStyle="#2a1a18";ctx.lineWidth=Math.max(1,.009*R*p);ctx.lineCap="round";ctx.beginPath();ctx.arc(x-.02*R*p,y-.01*R*p,.022*R*p,.3,2.6);ctx.stroke();ctx.beginPath();ctx.arc(x+.02*R*p,y-.01*R*p,.022*R*p,.5,2.8);ctx.stroke()})}});
+function sheepHead(ctx,t,R,add){const A=sheepA(t),[hx,hy,hz]=SG.head,H=[hx*R,(hy+A.nod)*R,hz*R];
+ add(H[0],H[1],H[2],()=>{blob(ctx,H[0],H[1],H[2],SG.headR*R,"#8a736a","#3b2f2b","rgba(30,20,18,.5)");blob(ctx,H[0]+.12*R,H[1]+.08*R,H[2],.11*R,"#b39d92","#76625a")});
+ for(const s of[-1,1]){const E=[H[0]-.05*R,H[1]-.07*R,H[2]+s*.22*R];add(E[0],E[1],E[2],()=>{const[x,y,,p]=P3(...E),[x2,y2]=P3(E[0],E[1]+.02*R,E[2]+s*.11*R),an=Math.atan2(y2-y,x2-x);ctx.fillStyle="#4a3a34";ctx.beginPath();ctx.ellipse((x+x2)/2,(y+y2)/2,Math.max(1,Math.hypot(x2-x,y2-y)/2+.05*R*p),.05*R*p,an,0,6.283);ctx.fill();ctx.fillStyle="rgba(255,160,170,.85)";ctx.beginPath();ctx.ellipse((x+x2)/2,(y+y2)/2,Math.max(1,Math.hypot(x2-x,y2-y)/2),.024*R*p,an,0,6.283);ctx.fill()})}
+ for(const tf of TUFT){const X=(tf[0]+.02)*R,Y=(tf[1]+A.nod-.02)*R,Z=tf[2]*R;add(X,Y,Z,()=>blob(ctx,X,Y,Z,tf[3]*R*1.1,"#fffdf8","#e8d6c4","rgba(150,118,96,.35)"))}
+ for(const s of[-1,1]){const pts=sheepHornPts(s,t);add(pts[20][0]*R,pts[20][1]*R,pts[20][2]*R,()=>sheepHorn(ctx,pts,R))}}
+function sheepHorn(ctx,pts,R){const P=pts.map(v=>P3(v[0]*R,v[1]*R,v[2]*R));ctx.lineCap="round";ctx.lineJoin="round";for(const [w,c] of [[.06,"#8a5f22"],[.042,"#e9c27a"],[.016,"rgba(255,244,210,.8)"]]){ctx.strokeStyle=c;ctx.lineWidth=w*R*P[0][3]*.9;ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]-(c.startsWith("rgba")?w*R*.6:0)):ctx.moveTo(p[0],p[1]));ctx.stroke()}
+ ctx.strokeStyle="rgba(120,80,30,.55)";ctx.lineWidth=Math.max(.8,.007*R);for(let i=4;i<40;i+=4){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,s=.022*R*a[3];ctx.beginPath();ctx.moveTo(a[0]-dy/L*s,a[1]+dx/L*s);ctx.lineTo(a[0]+dy/L*s,a[1]-dx/L*s);ctx.stroke()}}
+function sheepRing(t){const A=sheepA(t),[nx,ny]=SG.neck,o=[];for(let i=0;i<=36;i++){const th=i/36*6.283,X=(nx+.03*Math.cos(th))*R0(),Y=(ny+A.nod*.5+.17*Math.cos(th))*R0(),Z=.2*Math.sin(th)*R0();o.push({X,Y,Z,z:P3(X,Y,Z)[2]})}return o}
+const R0=()=>base3.length?base3[0].R:1;
+function scarfSeg(ctx,a,b,R,i){const A=P3(a.X,a.Y,a.Z),B=P3(b.X,b.Y,b.Z);ctx.lineCap="round";ctx.strokeStyle="#d62f2f";ctx.lineWidth=.075*R*A[3];ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();ctx.strokeStyle=i%6<2?"rgba(255,255,255,.9)":"rgba(255,140,130,.7)";ctx.lineWidth=.02*R*A[3];ctx.beginPath();ctx.moveTo(A[0],A[1]-.018*R);ctx.lineTo(B[0],B[1]-.018*R);ctx.stroke()}
+
+/* 3. 119 불꽃 (일렁이는 3D 불길 = 4D) */
+const flameR=h=>.5*Math.sin(Math.PI*Math.pow(Math.min(1,Math.max(0,h)),.62))*(1-.2*h);
+function flameXYZ(p,t,R){const h=p.h,th=p.th+t*.9*h,r=flameR(h)*p.rr*(1+.16*Math.sin(3*p.th+h*6-t*3)*h+.06*Math.sin(t*7+h*9+p.th*2)),sw=.07*h*h*Math.sin(t*2.1+h*3);return[(r*Math.cos(th)+sw)*R,(.82-h*1.78-.04*Math.sin(t*5+p.ph)*h)*R,r*Math.sin(th)*R]}
+defShape({id:"flame",name:"119 불꽃",tilt:.12,spin:.00016,
+ sample(N,R){const o=[];for(let i=0;i<N;i++){const p={h:Math.pow(Math.random(),.85),th:Math.random()*6.283,rr:.55+.45*Math.random(),ph:Math.random()*6.283},v=flameXYZ(p,0,R);p.x=v[0];p.y=v[1];p.z=v[2];o.push(p)}return o},
+ anim:flameXYZ,
+ back(ctx,m,t,R){const ct=Math.cos(tilt);ctx.globalAlpha=m;const g=ctx.createRadialGradient(cx,cy+.1*R,0,cx,cy+.1*R,R*1.15);g.addColorStop(0,"rgba(255,140,40,.45)");g.addColorStop(.6,"rgba(200,40,20,.15)");g.addColorStop(1,"rgba(200,40,20,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy+.1*R,R*1.15,0,6.283);ctx.fill();
+  for(const [sc,c0,c1,al] of [[1.15,"255,60,30","150,10,10",.42],[.85,"255,150,40","230,60,20",.55],[.5,"255,240,150","255,170,50",.75]]){const gr=ctx.createLinearGradient(cx,cy-.95*R*ct,cx,cy+.85*R*ct);gr.addColorStop(0,rgba(c0,0));gr.addColorStop(.35,rgba(c0,al));gr.addColorStop(1,rgba(c1,al));ctx.fillStyle=gr;ctx.beginPath();
+   for(const s of[1,-1])for(let i=0;i<=40;i++){const h=s>0?i/40:1-i/40,w=flameR(h)*sc*(1+.09*Math.sin(t*6+h*10+s*1.3)),sw=.07*h*h*Math.sin(t*2.1+h*3);ctx.lineTo(cx+(s*w+sw)*R,cy+(.82-h*1.78*(sc>1?1.02:sc>.8?.97:.85))*R*ct)}ctx.closePath();ctx.fill()}
+  for(let i=0;i<16;i++){const s=(t*.35+i/16)%1,x=cx+(Math.sin(i*7.3)*.35+Math.sin(t*2+i)*.05)*R,y=cy+(.3-s*1.5)*R*ct;ctx.fillStyle=`rgba(255,${180+Math.round(60*(1-s))},80,${(1-s)*.9})`;ctx.beginPath();ctx.arc(x,y,R*.012*(1.2-s),0,6.283);ctx.fill()}
+  caption(ctx,m,R,t,"119 불꽃 · 일렁이는 4D 불길","불을 다스리는 힘은 결국 지식이에요","불길의 점 하나하나가 시책과 업무예요",1.02)}});
+
+/* 4. 소방 헬멧 (돔·챙·볏·반사띠·119 휘장, 살짝 들썩임=4D) */
+const HM={c:.12,a:.6,b:.62,cz:.7};
+const hDome=(u,th)=>[HM.a*Math.sqrt(1-u*u)*Math.cos(th),HM.c-HM.b*u,HM.cz*Math.sqrt(1-u*u)*Math.sin(th)];
+const hBrim=(s,th)=>{const sn=Math.sin(th),ix=HM.a*Math.cos(th),iz=HM.cz*sn,ox=.84*Math.cos(th),oz=(sn>0?.86:1.1)*sn;return[ix+(ox-ix)*s,HM.c+.1*s*Math.max(0,-sn)-.03*s*Math.max(0,sn),iz+(oz-iz)*s]};
+const hBob=t=>.015*Math.sin(t*1.5);
+defShape({id:"helmet",name:"소방 헬멧",dim:.45,tilt:.35,sway:[0,1],
+ sample(N,R){const o=[];for(let i=0;i<N;i++){const r=Math.random();let v;if(r<.58)v=hDome(Math.random(),Math.random()*6.283);else if(r<.84)v=hBrim(Math.random(),Math.random()*6.283);
+  else if(r<.92){const z=(Math.random()*2-1)*HM.cz*.95;v=[(Math.random()-.5)*.07,HM.c-HM.b*Math.sqrt(Math.max(0,1-(z/HM.cz)**2))-Math.random()*.08,z]}
+  else{const y=-.26+Math.random()*.32,w=.13*(1-Math.max(0,(y+.02)/.08)**2*.6),x=(Math.random()*2-1)*Math.max(.02,w),u=(HM.c-y)/HM.b;v=[x,y,HM.cz*Math.sqrt(Math.max(0,1-u*u-(x/HM.a)**2))+.02]}o.push(scl(v,R))}return o},
+ anim(p,t,R){return[p.x,p.y+hBob(t)*R,p.z]},
+ back(ctx,m,t,R){const b=hBob(t),Pp=v=>P3(v[0]*R,(v[1]+b)*R,v[2]*R);ctx.globalAlpha=m;
+  const br=[];for(let i=0;i<72;i++)br.push(Pp(hBrim(1,i/72*6.283)));const[gx,gy]=Pp([0,HM.c,0]);const gb=ctx.createRadialGradient(gx,gy,R*.3,gx,gy,R*1.1);gb.addColorStop(0,"#5a1a14");gb.addColorStop(1,"#1a0605");ctx.fillStyle=gb;ctx.beginPath();br.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(255,120,100,.35)";ctx.lineWidth=R*.008;ctx.stroke();
+  const dp=[];for(let i=0;i<=8;i++)for(let j=0;j<24;j++)dp.push(Pp(hDome(i/8,j/24*6.283)));const H=hull(dp.map(p=>[p[0],p[1]]));const[tx,ty]=Pp([-.2,-.4,.3]);const gd=ctx.createRadialGradient(tx,ty,R*.05,tx,ty,R*1.0);gd.addColorStop(0,"#ff7a6a");gd.addColorStop(.35,"#e0322a");gd.addColorStop(1,"#6e0f0a");ctx.fillStyle=gd;ctx.beginPath();H.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(60,0,0,.6)";ctx.lineWidth=R*.008;ctx.stroke();
+  const cz=Pp([0,HM.c-HM.b*.25,0])[2];for(let i=0;i<60;i++){const a=Pp(hDome(.25,i/60*6.283)),c=Pp(hDome(.25,(i+1)/60*6.283));if(a[2]<cz)continue;ctx.lineCap="butt";ctx.strokeStyle="#c8ff2e";ctx.lineWidth=.06*R*a[3];ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(c[0],c[1]);ctx.stroke();ctx.strokeStyle="#eef3f8";ctx.lineWidth=.018*R*a[3];ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(c[0],c[1]);ctx.stroke()}
+  const cm=[];for(let i=0;i<=30;i++){const z=(-1+2*i/30)*HM.cz*.95;cm.push(Pp([0,HM.c-HM.b*Math.sqrt(Math.max(0,1-(z/HM.cz)**2))-.04,z]))}ctx.lineCap="round";ctx.strokeStyle="#8f150f";ctx.lineWidth=.07*R*cm[15][3];ctx.beginPath();cm.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.strokeStyle="rgba(255,150,130,.6)";ctx.lineWidth=.015*R;ctx.beginPath();cm.forEach((p,i)=>i?ctx.lineTo(p[0]-.01*R,p[1]-.012*R):ctx.moveTo(p[0]-.01*R,p[1]-.012*R));ctx.stroke();
+  caption(ctx,m,R,t,"소방 헬멧 · 오늘도 무사 귀소","모두의 안전을 지키는 이들에게","",1.0)},
+ front(ctx,m,t,R){const b=hBob(t),C=P3(0,(-.1+b)*R,.67*R),O=P3(0,(-.1+b)*R,0);if(C[2]<=O[2])return;const f=Math.min(1,(C[2]-O[2])/(.67*R)),w=.15*R*C[3]*Math.max(.2,f),h=.17*R*C[3];ctx.globalAlpha=m;
+  ctx.save();ctx.translate(C[0],C[1]);const g=ctx.createLinearGradient(0,-h,0,h);g.addColorStop(0,"#fff3b0");g.addColorStop(.5,"#e0b43c");g.addColorStop(1,"#9a6a12");ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-w,-h);ctx.lineTo(w,-h);ctx.lineTo(w,h*.25);ctx.quadraticCurveTo(w*.9,h*.8,0,h);ctx.quadraticCurveTo(-w*.9,h*.8,-w,h*.25);ctx.closePath();ctx.fill();ctx.strokeStyle="#6b4a08";ctx.lineWidth=Math.max(1,R*.008);ctx.stroke();
+  ctx.scale(Math.max(.2,f),1);ctx.fillStyle="#c41e1e";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`900 ${Math.round(h*.8)}px "Malgun Gothic",sans-serif`;ctx.fillText("119",0,h*.05);ctx.restore()}});
+
+/* 5. 입체 119 (두께 있는 글자 + 깃발처럼 물결=4D) */
+const G119=(()=>{const P=[],c1=-.72,c2=-.22,c9=.42;P.push([[c1-.16,-.42],[c1,-.6],[c1,.6]],[[c1-.17,.6],[c1+.17,.6]],[[c2-.16,-.42],[c2,-.6],[c2,.6]],[[c2-.17,.6],[c2+.17,.6]]);
+ const ring=[];for(let i=0;i<=28;i++){const a=i/28*6.283;ring.push([c9+.27*Math.cos(a),-.22+.27*Math.sin(a)])}P.push(ring,[[c9+.27,-.22],[c9+.26,.18],[c9+.12,.5],[c9-.2,.6]]);return P})();
+const N119HW=.075,N119D=.13,wave=(X,t)=>.08*Math.sin(t*2+X*3);
+defShape({id:"n119",name:"입체 119",dim:.35,tilt:.08,sway:[0,.55],
+ sample(N,R){const segs=[];let tot=0;for(const pl of G119)for(let i=0;i<pl.length-1;i++){const a=pl[i],b=pl[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push([a,b,L]);tot+=L}
+  const o=[];for(let i=0;i<N;i++){let r=Math.random()*tot,s=segs[0];for(const q of segs){if(r<=q[2]){s=q;break}r-=q[2]}const u=Math.random(),[a,b,L]=s,nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L,o2=(Math.random()*2-1)*N119HW,x=a[0]+(b[0]-a[0])*u+nx*o2,y=a[1]+(b[1]-a[1])*u+ny*o2;o.push({x:x*R,y:y*R,z:(Math.random()*2-1)*N119D*R})}return o},
+ anim(p,t,R){return[p.x,p.y,p.z+wave(p.x/R,t)*R]},
+ back(ctx,m,t,R){ctx.globalAlpha=m;ctx.lineCap="round";ctx.lineJoin="round";const front=P3(0,0,R)[2]>P3(0,0,-R)[2],K=7;
+  for(let k=0;k<=K;k++){const f=front?k/K:1-k/K,z=(-N119D+2*N119D*f)*R,c=k===K?null:`rgb(${Math.round(90+90*k/K)},${Math.round(12+18*k/K)},${Math.round(12+18*k/K)})`;
+   for(const pl of G119){const P=pl.map(v=>P3(v[0]*R,v[1]*R,z+wave(v[0],t)*R));ctx.lineWidth=2*N119HW*R*P[0][3];if(c){ctx.strokeStyle=c}else{const g=ctx.createLinearGradient(0,cy-.6*R,0,cy+.6*R);g.addColorStop(0,"#ff7d6b");g.addColorStop(1,"#d41c14");ctx.strokeStyle=g}ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+    if(!c){ctx.strokeStyle="rgba(255,235,225,.75)";ctx.lineWidth=N119HW*.45*R*P[0][3];ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0]-.012*R,p[1]-.02*R):ctx.moveTo(p[0]-.012*R,p[1]-.02*R));ctx.stroke()}}}
+  caption(ctx,m,R,t,"입체 119 · 언제 어디서나 119","국번 없이 119, 문자·영상 신고도 119","",.86)}});
+
+/* 6. 소화전 (빨간 원통 몸체·노즐·뚜껑 + 물줄기=4D) */
+const HYP=[[[0,.66,0],[0,.76,0],.42,"#c9332a","#6b130e"],[[0,-.34,0],[0,.66,0],.3,"#ff5b4c","#a3170f"],[[0,-.4,0],[0,-.3,0],.34,"#ffd46b","#a87a10"],[[0,-.78,0],[0,-.6,0],.08,"#ffd46b","#a87a10"],
+ [[.28,.02,0],[.5,.02,0],.1,"#ff5b4c","#a3170f"],[[.5,.02,0],[.57,.02,0],.12,"#ffd46b","#a87a10"],[[-.28,.02,0],[-.5,.02,0],.1,"#ff5b4c","#a3170f"],[[-.5,.02,0],[-.57,.02,0],.12,"#ffd46b","#a87a10"],
+ [[0,.12,.28],[0,.12,.52],.14,"#ff5b4c","#a3170f"],[[0,.12,.52],[0,.12,.6],.16,"#ffd46b","#a87a10"]];
+defShape({id:"hydrant",name:"소화전",dim:.45,tilt:.25,spin:.00018,
+ sample(N,R){const o=[],area=HYP.map(c=>2*Math.PI*c[2]*Math.hypot(c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2])+c[2]*c[2]*2),tot=area.reduce((a,b)=>a+b,0)+.6;
+  for(let i=0;i<N;i++){let r=Math.random()*tot;if(r>tot-.6){const u=Math.random(),th=Math.random()*6.283,s=Math.sqrt(1-u*u);o.push(scl([.3*s*Math.cos(th),-.38-.3*u,.3*s*Math.sin(th)],R));continue}
+   let k=0;while(k<HYP.length-1&&r>area[k]){r-=area[k];k++}const[A,B,rad]=HYP[k],u=Math.random(),th=Math.random()*6.283,d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],L=Math.hypot(...d),ax=d.map(x=>x/L);
+   let e1=Math.abs(ax[1])>.9?[1,0,0]:[0,1,0];const dot=e1[0]*ax[0]+e1[1]*ax[1]+e1[2]*ax[2];e1=e1.map((x,j)=>x-dot*ax[j]);const l1=Math.hypot(...e1);e1=e1.map(x=>x/l1);const e2=[ax[1]*e1[2]-ax[2]*e1[1],ax[2]*e1[0]-ax[0]*e1[2],ax[0]*e1[1]-ax[1]*e1[0]];
+   o.push(scl([0,1,2].map(j=>A[j]+d[j]*u+rad*(Math.cos(th)*e1[j]+Math.sin(th)*e2[j])),R))}return o},
+ back(ctx,m,t,R){ctx.globalAlpha=m;const L=HYP.map(c=>{const mid=[0,1,2].map(j=>(c[0][j]+c[1][j])/2*R);return{z:P3(...mid)[2],c}});L.push({z:P3(0,-.5*R,0)[2]-.01,dome:1});
+  const sh=ctx.createRadialGradient(cx,cy+.8*R*Math.cos(tilt),0,cx,cy+.8*R*Math.cos(tilt),R*.7);sh.addColorStop(0,"rgba(0,0,0,.35)");sh.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=sh;ctx.beginPath();ctx.ellipse(cx,cy+.8*R*Math.cos(tilt),R*.7,R*.7*Math.sin(tilt)+R*.05,0,0,6.283);ctx.fill();
+  L.sort((a,b)=>a.z-b.z);for(const it of L){if(it.dome){blob(ctx,0,-.4*R,0,.3*R,"#ff8a7c","#a3170f");continue}const[A,B,r,c1,c2]=it.c;cyl(ctx,A.map(v=>v*R),B.map(v=>v*R),r*R,c1,c2)}
+  caption(ctx,m,R,t,"소화전 · 언제나 물이 준비된 곳","소화전 주변 5m는 주정차 금지예요","",1.0)},
+ front(ctx,m,t,R){ctx.globalAlpha=m;for(let i=0;i<46;i++){const s=(t*.55+i/46)%1,X=Math.sin(i*3.7)*.03*s*R,Y=(.12-.32*s+.95*s*s)*R,Z=(.6+.62*s)*R,P=P3(X,Y,Z);ctx.globalCompositeOperation="lighter";ctx.fillStyle=`rgba(${120+Math.round(100*(1-s))},215,255,${.25+(1-s)*.6})`;ctx.beginPath();ctx.arc(P[0],P[1],R*.016*P[3]*(1+s),0,6.283);ctx.fill()}}});
+
+/* 7. 지식 나선 DNA (나사처럼 돌아 올라감=4D) */
+const DNA_R=.32,DNA_K=5.2,DNA_RUNG=22,dTh=(y,s,t)=>y*DNA_K+s*Math.PI+t*.9;
+function dnaXYZ(p,t,R){if(p.k==="s"){const th=dTh(p.y0,p.s,t);return[(DNA_R*Math.cos(th)+p.j[0])*R,(p.y0+p.j[1])*R,(DNA_R*Math.sin(th)+p.j[2])*R]}const y=p.y0,a=dTh(y,0,t),b=dTh(y,1,t),A=[DNA_R*Math.cos(a),DNA_R*Math.sin(a)],B=[DNA_R*Math.cos(b),DNA_R*Math.sin(b)];return[(A[0]+(B[0]-A[0])*p.f)*R,y*R,(A[1]+(B[1]-A[1])*p.f)*R]}
+defShape({id:"dna",name:"지식 나선(DNA)",tilt:.1,spin:.00012,
+ sample(N,R){const o=[];for(let i=0;i<N;i++){const p=Math.random()<.74?{k:"s",y0:-.9+1.8*Math.random(),s:i%2,j:[gauss()*.015,gauss()*.015,gauss()*.015]}:{k:"r",y0:-.86+1.72*Math.floor(Math.random()*DNA_RUNG)/(DNA_RUNG-1),f:Math.random()};const v=dnaXYZ(p,0,R);p.x=v[0];p.y=v[1];p.z=v[2];o.push(p)}return o},
+ anim:dnaXYZ,
+ back(ctx,m,t,R){ctx.globalAlpha=m;const L=[],cols=[["255,90,90","90,160,255"],["255,214,64","80,220,140"]];
+  for(let s=0;s<2;s++)for(let i=0;i<90;i++){const y0=-.9+1.8*i/90,y1=-.9+1.8*(i+1)/90,a=P3(DNA_R*Math.cos(dTh(y0,s,t))*R,y0*R,DNA_R*Math.sin(dTh(y0,s,t))*R),b=P3(DNA_R*Math.cos(dTh(y1,s,t))*R,y1*R,DNA_R*Math.sin(dTh(y1,s,t))*R);L.push({z:(a[2]+b[2])/2,f:()=>{const d=Math.max(0,Math.min(1,(a[2]/R+1)/2));ctx.strokeStyle=s?`rgba(255,130,90,${.35+.6*d})`:`rgba(90,200,255,${.35+.6*d})`;ctx.lineWidth=.035*R*a[3];ctx.lineCap="round";ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}})}
+  for(let k=0;k<DNA_RUNG;k++){const y=-.86+1.72*k/(DNA_RUNG-1),a=dTh(y,0,t),b=dTh(y,1,t),A=P3(DNA_R*Math.cos(a)*R,y*R,DNA_R*Math.sin(a)*R),B=P3(DNA_R*Math.cos(b)*R,y*R,DNA_R*Math.sin(b)*R),Mx=(A[0]+B[0])/2,My=(A[1]+B[1])/2,c=cols[k%2];
+   L.push({z:(A[2]+B[2])/2,f:()=>{const d=Math.max(0,Math.min(1,((A[2]+B[2])/2/R+1)/2)),al=.35+.6*d;ctx.lineCap="round";ctx.lineWidth=.026*R*(A[3]+B[3])/2;ctx.strokeStyle=rgba(c[0],al);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(Mx,My);ctx.stroke();ctx.strokeStyle=rgba(c[1],al);ctx.beginPath();ctx.moveTo(Mx,My);ctx.lineTo(B[0],B[1]);ctx.stroke()}})}
+  L.sort((a,b)=>a.z-b.z);for(const it of L)it.f();caption(ctx,m,R,t,"지식 나선 · 소방의 DNA","시책과 업무가 서로 꼬여 하나의 구조를 이뤄요","",1.02)}});
+
+/* 8. 지식 은하 (나선팔이 도는 원반 = 4D) */
+function galXYZ(p,t,R){const th=p.th+t*.2;return[p.r*Math.cos(th)*R,p.y*R,p.r*Math.sin(th)*R]}
+const GDUST=(()=>{const r=mulb(5),o=[];for(let a=0;a<2;a++)for(let i=0;i<60;i++){const u=i/60,rr=.12+.88*u;o.push({r:rr,th:a*Math.PI+rr*4.4+(r()-.5)*.2,s:.06+.06*(1-u)})}return o})();
+defShape({id:"galaxy",name:"지식 은하",tilt:.95,spin:.00006,
+ sample(N,R){const o=[];for(let i=0;i<N;i++){let p;if(Math.random()<.82){const u=Math.pow(Math.random(),.7),r=.1+.9*u+gauss()*.03;p={r:Math.max(.02,r),th:(i%2)*Math.PI+r*4.4+gauss()*.22*(1-.4*u),y:gauss()*.03*(1.2-u)}}else{const g=[gauss()*.12,gauss()*.08,gauss()*.12];p={r:Math.hypot(g[0],g[2]),th:Math.atan2(g[2],g[0]),y:g[1]}}const v=galXYZ(p,0,R);p.x=v[0];p.y0=p.y;p.z=v[2];p.y=v[1];p.yy=p.y0;o.push(p)}return o},
+ anim(p,t,R){const th=p.th+t*.2;return[p.r*Math.cos(th)*R,p.yy*R,p.r*Math.sin(th)*R]},
+ back(ctx,m,t,R){ctx.globalAlpha=m;for(const d of GDUST){const P=P3(d.r*Math.cos(d.th+t*.2)*R,0,d.r*Math.sin(d.th+t*.2)*R);ctx.fillStyle="rgba(150,175,255,.08)";ctx.beginPath();ctx.arc(P[0],P[1],d.s*R*P[3],0,6.283);ctx.fill()}
+  const C=P3(0,0,0),g=ctx.createRadialGradient(C[0],C[1],0,C[0],C[1],R*.42);g.addColorStop(0,"rgba(255,250,220,.95)");g.addColorStop(.25,"rgba(255,220,150,.55)");g.addColorStop(1,"rgba(255,180,120,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(C[0],C[1],R*.42,0,6.283);ctx.fill();
+  caption(ctx,m,R,t,"지식 은하 · 소방 우주를 도는 별들","점 하나하나가 시책과 업무, 은하처럼 연결돼요","",.9)}});
+
+/* 9. 4차원 초입방체(테서랙트): w축 회전 후 4D→3D→2D 투영, 진짜 4D */
+const TV=[];for(let i=0;i<16;i++)TV.push([i&1?1:-1,i&2?1:-1,i&4?1:-1,i&8?1:-1]);
+const TE=[];for(let i=0;i<16;i++)for(let b=0;b<4;b++){const j=i^(1<<b);if(j>i)TE.push([i,j])}
+function t4(v,t){const a=t*.45,b=t*.3,x=v[0]*Math.cos(a)-v[3]*Math.sin(a),w1=v[0]*Math.sin(a)+v[3]*Math.cos(a),z=v[2]*Math.cos(b)-w1*Math.sin(b),w=v[2]*Math.sin(b)+w1*Math.cos(b),f=3/(3-w);return[x*f*.36,v[1]*f*.36,z*f*.36,w]}
+function tessXYZ(p,t,R){const A=TV[TE[p.e][0]],B=TV[TE[p.e][1]],v=[0,1,2,3].map(j=>A[j]+(B[j]-A[j])*p.u),q=t4(v,t);return[q[0]*R,q[1]*R,q[2]*R]}
+defShape({id:"tess",name:"4차원 초입방체",tilt:.3,spin:.00012,
+ sample(N,R){const o=[];for(let i=0;i<N;i++){const p={e:i%TE.length,u:Math.random()},v=tessXYZ(p,0,R);p.x=v[0];p.y=v[1];p.z=v[2];o.push(p)}return o},
+ anim:tessXYZ,
+ back(ctx,m,t,R){ctx.globalAlpha=m;const Q=TV.map(v=>{const q=t4(v,t);return{P:P3(q[0]*R,q[1]*R,q[2]*R),w:q[3]}}),L=TE.map(([i,j])=>({i,j,z:(Q[i].P[2]+Q[j].P[2])/2}));L.sort((a,b)=>a.z-b.z);ctx.lineCap="round";
+  for(const e of L){const A=Q[e.i],B=Q[e.j],w=(A.w+B.w)/2,c=w>0?"255,110,210":"90,220,255",d=Math.max(0,Math.min(1,(e.z/R+1)/2));ctx.strokeStyle=rgba(c,.12+.12*d);ctx.lineWidth=.06*R*A.P[3];ctx.beginPath();ctx.moveTo(A.P[0],A.P[1]);ctx.lineTo(B.P[0],B.P[1]);ctx.stroke();ctx.strokeStyle=rgba(c,.55+.4*d);ctx.lineWidth=.014*R*A.P[3];ctx.beginPath();ctx.moveTo(A.P[0],A.P[1]);ctx.lineTo(B.P[0],B.P[1]);ctx.stroke()}
+  for(const q of Q){const c=q.w>0?"255,170,230":"170,240,255";ctx.fillStyle=rgba(c,.9);ctx.beginPath();ctx.arc(q.P[0],q.P[1],.025*R*q.P[3],0,6.283);ctx.fill()}
+  caption(ctx,m,R,t,"4차원 초입방체 · 진짜 4D 회전","정육면체 속 정육면체가 뒤집히는 모습이 w축 회전이에요","분홍=4번째 축 앞쪽, 하늘=뒤쪽",1.0)}});
+
+function shapeBack(ctx){if(!base3.length)return;const R=base3[0].R,t=performance.now()/1000;for(const s of SHAPES){const m=M[s]||0;if(s!=="ball"&&m>.02&&SH[s].back){ctx.save();SH[s].back(ctx,m,t,R);ctx.restore()}}}
+function shapeFront(ctx){if(!base3.length)return;const R=base3[0].R,t=performance.now()/1000;for(const s of SHAPES){const m=M[s]||0;if(s!=="ball"&&m>.02&&SH[s].front){ctx.save();SH[s].front(ctx,m,t,R);ctx.restore()}}}
 let flakes=[];
-function snowStep(x,W,H,d,dt){const m=Math.max(wT,wS*.5);if(m<.02){flakes.length=0;return}if(!flakes.length)flakes=Array.from({length:lowQ?60:130},()=>({x:Math.random()*W,y:Math.random()*H,r:(.8+Math.random()*2.2)*d,s:.02+Math.random()*.04,p:Math.random()*6}));
- x.fillStyle="#fff";for(const f of flakes){f.y+=f.s*dt*d*(f.r/d);f.x+=Math.sin(f.y/(40*d)+f.p)*.4*d;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.globalAlpha=.8*m;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}x.globalAlpha=1}
+function snowStep(x,W0,H,d,dt){let m=0;for(const s of SHAPES)if(SH[s]&&SH[s].snow)m=Math.max(m,(M[s]||0)*SH[s].snow);if(m<.02){flakes.length=0;return}if(!flakes.length)flakes=Array.from({length:lowQ?60:130},()=>({x:Math.random()*W0,y:Math.random()*H,r:(.8+Math.random()*2.2)*d,s:.02+Math.random()*.04,p:Math.random()*6}));
+ x.fillStyle="#fff";for(const f of flakes){f.y+=f.s*dt*d*(f.r/d);f.x+=Math.sin(f.y/(40*d)+f.p)*.4*d;if(f.y>H+5){f.y=-5;f.x=Math.random()*W0}x.globalAlpha=.8*m;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}x.globalAlpha=1}
 let base3=[],phi=0,spin0=0,tilt=0,yawP=0;
 function startSpin(){if(RM||focus)return;const b=net.body.nodes,ids=nodes.getIds();if(!ids.length)return;
  const P=layoutPos||{};const at=i=>P[i]||b[i];
  cx=0;cy=0;for(const i of ids){cx+=at(i).x;cy+=at(i).y}cx/=ids.length;cy/=ids.length;
  let R=1;for(const i of ids)R=Math.max(R,Math.hypot(at(i).x-cx,at(i).y-cy));R*=.74;const N=ids.length;
- const src=ids.map(i=>({x:at(i).x-cx,y:at(i).y-cy}));
- const tp=assignLocal(src,samplePts(N,R,inTree,.8*R,[-1.1*R,.8*R])),sp=assignLocal(src,samplePts(N,R,inSheep,.95*R,[-.6*R,.8*R]));
- base3=ids.map((i,k)=>{const n=b[i],x0=src[k].x,y0=src[k].y,rr=Math.hypot(x0,y0),z0=Math.sqrt(Math.max(0,R*R-rr*rr))*(Math.random()<.5?-1:1)*Math.random()**.5;
-  const T=tp[k],hh=(T.y+1.1*R)/(1.9*R),wr=treeW(Math.max(0,Math.min(1,hh)),R),tz=Math.sqrt(Math.max(0,wr*wr-T.x*T.x))*(Math.random()<.5?-1:1)*(.55+.45*Math.random());
-  const S=sp[k],dep=S.k==="body"?.34*R:S.k==="head"?.12*R:.04*R,PB=sheepParts(R).body,e=S.k==="body"?Math.min(1,Math.hypot((S.x-PB.x)/PB.rx,(S.y-PB.y)/PB.ry)):0,sz=(Math.random()*2-1)*dep*Math.sqrt(Math.max(0,1-e*e));
-  return{i,x0,y0,z0,s0:n.options.size,R,tx:T.x,ty:T.y,tz,sx:S.x,sy:S.y,sz}});
- phi=0;spin0=performance.now();pickSparks();spin=true;$("spin").hidden=false;$("tree").hidden=false;$("spin").textContent="회전 멈춤"}
+ const src=ids.map(i=>({x:at(i).x-cx,y:at(i).y-cy})),AS={};for(const s of SHAPES)if(s!=="ball")AS[s]=assignLocal(src,SH[s].sample(N,R));
+ base3=ids.map((i,k)=>{const n=b[i],x0=src[k].x,y0=src[k].y,rr=Math.hypot(x0,y0),z0=Math.sqrt(Math.max(0,R*R-rr*rr))*(Math.random()<.5?-1:1)*Math.random()**.5,Q={};for(const s in AS)Q[s]=AS[s][k];return{i,x0,y0,z0,s0:n.options.size,R,P:Q}});
+ phi=0;spin0=performance.now();pickSparks();spin=true;$("spin").hidden=false;$("tree").hidden=false;const sel=$("shapeSel");if(sel)sel.hidden=false;$("spin").textContent="회전 멈춤"}
 function stopSpin(){if(!spin)return;spin=false;const b=net.body.nodes;for(const q of base3){const n=b[q.i];if(n){n.options.size=q.s0;n.options.opacity=1}}$("spin").textContent="다시 돌리기";net.redraw()}
-function spin3d(t,dt){const b=net.body.nodes,e=Math.min((t-spin0)/3000,1),ee=e*e*(3-2*e),k=Math.min(1,dt/900);
- wT+=((shape==="tree"?1:0)-wT)*k;wS+=((shape==="sheep"?1:0)-wS)*k;if(wT<.002)wT=0;if(wS<.002)wS=0;if(wT>.998)wT=1;if(wS>.998)wS=1;treeMix=wT;treeOn=shape==="tree";
- const mT=wT*wT*(3-2*wT),mS=wS*wS*(3-2*wS),mB=Math.max(0,1-mT-mS);
- if(shape==="sheep"){const sway=.42*Math.sin(t*.0007),d=Math.atan2(Math.sin(sway-phi),Math.cos(sway-phi));phi+=d*Math.min(1,dt/600)}else phi+=dt*(.00011+mT*.00012);
- const px=ptr.on?(ptr.x/$("sky").width-.5):0,py=ptr.on?(ptr.y/$("sky").height-.5):0;tilt+=(((.38+py*.5)*mB+(.14+py*.12)*mT+(.1+py*.1)*mS)*ee-tilt)*.05;yawP+=(px*.6*ee-yawP)*.05;
+function spin3d(t,dt){const b=net.body.nodes,e=Math.min((t-spin0)/3000,1),ee=e*e*(3-2*e),k=Math.min(1,dt/900),ts=t/1000,act=[];let sum=0,tl=0,sh=0,dimX=0;
+ for(const s of SHAPES){if(s==="ball")continue;W[s]+=((shape===s?1:0)-W[s])*k;if(W[s]<.002)W[s]=0;if(W[s]>.998)W[s]=1;const m=W[s]*W[s]*(3-2*W[s]);M[s]=m;if(m>0){act.push(s);sum+=m;tl+=m*SH[s].tilt;sh=Math.max(sh,m);dimX+=m*Math.max(0,(SH[s].dim||.25)-.25)}}
+ wT=W.tree;wS=W.sheep;treeMix=wT;treeOn=shape==="tree";const mB=Math.max(0,1-sum);M.ball=mB;W.ball=shape==="ball"?1:0;
+ const cur=SH[shape];if(cur&&cur.sway){const sw=cur.sway[0]+cur.sway[1]*Math.sin(t*.0007),d=Math.atan2(Math.sin(sw-phi),Math.cos(sw-phi));phi+=d*Math.min(1,dt/600)}else phi+=dt*(cur?cur.spin:.00011);
+ const px=ptr.on?(ptr.x/$("sky").width-.5):0,py=ptr.on?(ptr.y/$("sky").height-.5):0;tilt+=(((.38+py*.5)*mB+tl+py*.1*sum)*ee-tilt)*.05;yawP+=(px*.6*ee-yawP)*.05;
  const a=phi+yawP,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
- for(const q of base3){const n=b[q.i];if(!n)continue;const X=q.x0*mB+q.tx*mT+q.sx*mS,Yy=q.y0*mB+q.ty*mT+q.sy*mS,z0=q.z0*ee*mB+q.tz*mT+q.sz*mS,x1=X*ca+z0*sa,z1=-X*sa+z0*ca,y2=Yy*ct-z1*st,z2=Yy*st+z1*ct,D=q.R*3,p=D/(D-z2);
-  n.x=cx+x1*p;n.y=cy+y2*p;const dep=Math.max(0,Math.min(1,(z2/q.R+1)/2)),sh=Math.max(mT,mS);n.options.size=q.s0*(.7+.6*dep*ee+(1-ee)*.3)*(1-.25*sh);n.options.opacity=1-ee*(.6-.6*dep)*(1-.4*sh)}
+ for(const q of base3){const n=b[q.i];if(!n)continue;let X=q.x0*mB,Yy=q.y0*mB,z0=q.z0*ee*mB;for(const s of act){const p=q.P[s],m=M[s],v=SH[s].anim?SH[s].anim(p,ts,q.R):null;if(v){X+=v[0]*m;Yy+=v[1]*m;z0+=v[2]*m}else{X+=p.x*m;Yy+=p.y*m;z0+=p.z*m}}
+  const x1=X*ca+z0*sa,z1=-X*sa+z0*ca,y2=Yy*ct-z1*st,z2=Yy*st+z1*ct,D=q.R*3,p=D/(D-z2);
+  n.x=cx+x1*p;n.y=cy+y2*p;const dep=Math.max(0,Math.min(1,(z2/q.R+1)/2));n.options.size=q.s0*(.7+.6*dep*ee+(1-ee)*.3)*(1-.25*sh-dimX);n.options.opacity=(1-ee*(.6-.6*dep)*(1-.4*sh))*(1-.8*dimX)}
  net.redraw()}
+(()=>{const sel=$("shapeSel");if(!sel)return;sel.innerHTML=SHAPES.map(s=>`<option value="${s}">${SHNAME[s]}</option>`).join("");sel.value=shape;sel.addEventListener("change",()=>{userTouched=true;setShape(sel.value)})})();
 let skyT=0,netCost=10,frameE=16,lowQ=false,lastF=0;
 function loop(t){if(lastF){frameE=frameE*.95+Math.min(t-lastF,200)*.05;if(!lowQ&&frameE>45&&t>6000){lowQ=true;deep.length=Math.round(deep.length*.5)}}lastF=t;
  if(t-skyT>=(lowQ?50:32)){skyT=t;skyDraw(t)}
@@ -413,12 +561,12 @@ fetch("graph.json").then(r=>r.json()).then(g=>{
  $("wait").remove();nodes=new vis.DataSet();edges=new vis.DataSet();
  net=new vis.Network($("vn"),{nodes,edges},{interaction:{hover:true,tooltipDelay:120},edges:{smooth:false},physics:{solver:"forceAtlas2Based",forceAtlas2Based:{gravitationalConstant:-38,springLength:70,avoidOverlap:.3},stabilization:{iterations:160}}});
  net.on("stabilizationIterationsDone",()=>{net.setOptions({physics:{enabled:false}});layoutPos=net.getPositions();if(!introDone){introDone=true;startSpin();const D0=new Date(),mo=D0.getMonth(),dd=D0.getDate(),auto=mo===11&&dd<=25?"tree":(mo===11||mo===0||(mo===1&&dd<=15))?"sheep":null;if(auto)setTimeout(()=>{if(spin&&!userTouched&&shape==="ball")setShape(auto)},4500)}});
- net.on("beforeDrawing",c=>{drawTree(c);drawSheep(c)});net.on("afterDrawing",c=>{sparkle(c);ripple(c);hoverGlow(c)});net.on("hoverNode",e=>{hov=e.node});net.on("blurNode",()=>{hov=null;net.redraw()});
+ net.on("beforeDrawing",c=>{shapeBack(c)});net.on("afterDrawing",c=>{shapeFront(c);sparkle(c);ripple(c);hoverGlow(c)});net.on("hoverNode",e=>{hov=e.node});net.on("blurNode",()=>{hov=null;net.redraw()});
  addEventListener("pointermove",ptrMove,{passive:true});$("vtip").addEventListener("pointerenter",()=>{tipHoverEl=true});$("vtip").addEventListener("pointerleave",()=>{tipHoverEl=false});
  addEventListener("pointerdown",e=>{if($("vtip").contains(e.target))return;const f=vehHit(e.clientX,e.clientY);if(f){showTip(f,e.clientX,e.clientY);if(e.pointerType!=="mouse")ptr.on=false}else if(tipF&&e.pointerType!=="mouse")hideTip()},true);document.addEventListener("pointerout",e=>{if(!e.relatedTarget)ptr.on=false});countUp();
- $("net").addEventListener("pointerdown",e=>{if(e.target.id!=="spin"&&e.target.id!=="tree"){userTouched=true;stopSpin()}},true);$("net").addEventListener("wheel",stopSpin,{passive:true});
+ $("net").addEventListener("pointerdown",e=>{if(e.target.id!=="spin"&&e.target.id!=="tree"&&e.target.id!=="shapeSel"&&!(e.target.closest&&e.target.closest("#shapeSel"))){userTouched=true;stopSpin()}},true);$("net").addEventListener("wheel",stopSpin,{passive:true});
  $("spin").addEventListener("click",()=>spin?stopSpin():startSpin());$("tree").addEventListener("click",cycleShape);
-window.__show=id=>show(id);window.__kg=()=>({edges,shape,wT,wS,tipF,VEH,nodes,net,spin,hov,ptr,flyers,lowQ,frameE,treeOn,treeMix,edgesHid});
+window.__show=id=>show(id);window.__kg=()=>({W,M,SHAPES,setShape,edges,shape,wT,wS,tipF,VEH,nodes,net,spin,hov,ptr,flyers,lowQ,frameE,treeOn,treeMix,edgesHid});
  skyInit();addEventListener("resize",skyInit);requestAnimationFrame(loop);
  net.on("click",p=>{if(p.nodes[0])show(p.nodes[0])});
  build();
@@ -549,7 +697,7 @@ function mapOpen(){let d=$("fx-mapd");if(!d){d=document.createElement("dialog");
 $("fx-map").addEventListener("click",mapOpen);window.__map=mapOpen;
 
 /* ---------- 찜·메모·공유 카드(상세 패널) ---------- */
-const likes=()=>store.get("kg_likes",[]);const memos=()=>store.get("kg_memos",{});
+const likes=()=>{const v=store.get("kg_likes",[]);return Array.isArray(v)?v.filter(x=>typeof x==="string"):[]};const memos=()=>{const v=store.get("kg_memos",{});return v&&typeof v==="object"&&!Array.isArray(v)?v:{}};
 const lc=()=>{const n=likes().length;$("fx-lc").textContent=n?`(${n})`:""};lc();
 function wrap(x,t,maxW){const out=[];let line="";for(const ch of t){if(x.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
 function card(n){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
@@ -603,6 +751,7 @@ if(pwa&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").
 ready(()=>{});
 })();
 /* /Fire-KG 추가 기능 */
+
 /* Fire-KG 첨단기술: 비행체(로봇개·로봇팔·휴머노이드·스마트글라스·위성) + 기업·소방 접목 20선 */
 (()=>{
 const $=i=>document.getElementById(i);
@@ -670,6 +819,7 @@ function techOpen(k){load().then(d=>{let dl=$("fx-tech");if(!dl){dl=document.cre
  dl.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;dl.querySelectorAll(".tabs button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});$("tk-body").innerHTML=render(d,b.dataset.k);$("tk-body").scrollIntoView({block:"nearest"})};
  if(!dl.open)dl.showModal()})}
 window.__techOpen=techOpen;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tech]");if(b){e.preventDefault();techOpen(b.dataset.tech)}});
 const bt=document.createElement("button");bt.type="button";bt.id="fx-techb";bt.textContent="첨단기술·기업";(document.querySelector(".fx-bar")||document.querySelector("header p")).appendChild(bt);
 bt.addEventListener("click",()=>techOpen("hum"));
 })();
