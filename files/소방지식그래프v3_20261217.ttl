@@ -1,5 +1,5 @@
 # 소방 지식그래프(Fire-KG) v3 — 2026-12-17
-# 대상: 특수시책 700건 + 소방업무분류체계 19파트 + 단위업무 154개
+# 대상: 특수시책 700건 + 소방업무분류체계 20파트(소방학교 포함) + 단위업무 169개
 @prefix fk: <http://example.org/fire-kg#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -6792,6 +6792,13 @@ fk:n533aec8381ed99a9eab480eba6ac3a414920ec8aa4ed94bcecbba4203131 a fk:SpecialPol
     fk:category "다매체신고"@ko ;
     fk:evidence "SKT 누구 긴급 SOS — 소방청 연계 구조 500건 돌파"@ko ;
     fk:description "AI 스피커 \"119 불러줘\" 신고를 위치와 함께 접수"@ko .
+fk:n503a503230 a fk:WorkPart ;
+    rdfs:label "P20 소방학교 운영"@ko ;
+    fk:description "소방공무원·의용소방대·민간 대상 교육훈련을 계획·운영하는 소방학교 업무"@ko .
+fk:n4c3aeca084eb82a8eab491eca3bced86b5ed95a9ed8ab9ebb384ec8b9c20 a fk:Law ;
+    rdfs:label "전남광주통합특별시 소방학교 운영 규칙"@ko .
+fk:n4f3aeca084eb82a8eab491eca3bced86b5ed95a9ed8ab9ebb384ec8b9c20 a fk:Organization ;
+    rdfs:label "전남광주통합특별시 소방학교"@ko .
 fk:n553a55303031 a fk:UnitTask ;
     rdfs:label "주요업무계획 수립"@ko ;
     fk:description "연간 업무계획·시책 수립과 추진상황 점검"@ko .
@@ -6982,7 +6989,7 @@ fk:n553a55303633 a fk:UnitTask ;
     rdfs:label "직장·현장훈련"@ko ;
     fk:description "센터별 직장훈련·현장적응훈련"@ko .
 fk:n553a55303634 a fk:UnitTask ;
-    rdfs:label "소방학교 교육"@ko ;
+    rdfs:label "교육과정 운영(신임·경력·전문)"@ko ;
     fk:description "신임·경력·전문교육 과정 운영"@ko .
 fk:n553a55303635 a fk:UnitTask ;
     rdfs:label "전문자격·인증(인명구조사 등)"@ko ;
@@ -7254,6 +7261,51 @@ fk:n553a55313533 a fk:UnitTask ;
 fk:n553a55313534 a fk:UnitTask ;
     rdfs:label "AI 서비스 개발·보안검증"@ko ;
     fk:description "자체 AI 서비스 개발·보안성 검토"@ko .
+fk:n553a55313535 a fk:UnitTask ;
+    rdfs:label "교육훈련계획 수립(소방학교)"@ko ;
+    fk:description "교육 방향·과정·목표·대상·평가방법을 담은 연간 계획 수립·통보"@ko .
+fk:n553a55313536 a fk:UnitTask ;
+    rdfs:label "교육운영위원회 운영"@ko ;
+    fk:description "교육 운영·퇴교 등 심의"@ko .
+fk:n553a55313537 a fk:UnitTask ;
+    rdfs:label "원격·사이버교육"@ko ;
+    fk:description "원격·사이버 과정 개발·운영"@ko .
+fk:n553a55313538 a fk:UnitTask ;
+    rdfs:label "입교·퇴교 관리"@ko ;
+    fk:description "입교 등록, 퇴교 심의·통보"@ko .
+fk:n553a55313539 a fk:UnitTask ;
+    rdfs:label "수료·졸업·증명서 발급"@ko ;
+    fk:description "졸업증·수료증·증명서 발급"@ko .
+fk:n553a55313630 a fk:UnitTask ;
+    rdfs:label "학적부·교육이력 관리"@ko ;
+    fk:description "교육 실시 결과 학적부 등재·보존"@ko .
+fk:n553a55313631 a fk:UnitTask ;
+    rdfs:label "교육 평가·성적·표창"@ko ;
+    fk:description "성과 평가, 성적 우수자 표창"@ko .
+fk:n553a55313632 a fk:UnitTask ;
+    rdfs:label "생활관·생활지도"@ko ;
+    fk:description "생활관 운영, 생활지도교수 운영"@ko .
+fk:n553a55313633 a fk:UnitTask ;
+    rdfs:label "교수요원·외부강사 관리"@ko ;
+    fk:description "교수요원 관리, 외부강사 선정"@ko .
+fk:n553a55313634 a fk:UnitTask ;
+    rdfs:label "교재 편찬·교육콘텐츠 개발"@ko ;
+    fk:description "교재 편찬, 교육보조자료 개발"@ko .
+fk:n553a55313635 a fk:UnitTask ;
+    rdfs:label "실습·훈련시설 운영"@ko ;
+    fk:description "화재·구조·수난 실습장, 교육기자재 운용"@ko .
+fk:n553a55313636 a fk:UnitTask ;
+    rdfs:label "지휘 시뮬레이션 교육"@ko ;
+    fk:description "재난현장 지휘·통제 모의훈련"@ko .
+fk:n553a55313637 a fk:UnitTask ;
+    rdfs:label "의용소방대·민간 대상 교육"@ko ;
+    fk:description "의용소방대원·민간인·학생 교육"@ko .
+fk:n553a55313638 a fk:UnitTask ;
+    rdfs:label "교육 수요조사·위탁교육비"@ko ;
+    fk:description "교육 수요조사, 위탁교육비 결정·징수"@ko .
+fk:n553a55313639 a fk:UnitTask ;
+    rdfs:label "교육생 보건·안전 관리"@ko ;
+    fk:description "교육생 건강·훈련 안전 관리"@ko .
 fk:n503a503031 fk:belongsTo fk:n473a41 .
 fk:n503a503031 fk:basedOnLaw fk:n4c3aec868cebb0a9eab8b0ebb3b8ebb295 .
 fk:n503a503031 fk:basedOnLaw fk:n4c3aec868cebb0a9ecb2adeab3bc20eab7b820ec868cec868deab8b0eab4 .
@@ -10182,6 +10234,13 @@ fk:n433aec8381ed99a9eab480eba6ac3aec9eaceb829ceca095ebb3b4 fk:inDomain fk:n4b3ae
 fk:n433aec8381ed99a9eab480eba6ac3aeab5aceab889ec8381eb8bb4 fk:inDomain fk:n4b3aec8381ed99a9eab480eba6ac .
 fk:n433aec8381ed99a9eab480eba6ac3aed86b5ed95a9ec8381ed99a9ec8ba4 fk:inDomain fk:n4b3aec8381ed99a9eab480eba6ac .
 fk:n433aec8381ed99a9eab480eba6ac3aeb8db0ec9db4ed84b0c2b7ed9288ec fk:inDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n503a503230 fk:belongsTo fk:n473a41 .
+fk:n503a503230 fk:basedOnLaw fk:n4c3aec868cebb0a9eab3b5ebacb4ec9b9020eab590ec9ca1ed9b88eba0a8 .
+fk:n503a503230 fk:basedOnLaw fk:n4c3aeca084eb82a8eab491eca3bced86b5ed95a9ed8ab9ebb384ec8b9c20 .
+fk:n503a503230 fk:relatedPart fk:n503a503037 .
+fk:n503a503230 fk:relatedPart fk:n503a503032 .
+fk:n503a503230 fk:relatedPart fk:n503a503138 .
+fk:n4f3aeca084eb82a8eab491eca3bced86b5ed95a9ed8ab9ebb384ec8b9c20 fk:reportsTo fk:n4f3aeca084eb82a8eab491eca3bced86b5ed95a9ec868cebb0a9ebb3b8eb .
 fk:n553a55303031 fk:belongsTo fk:n503a503031 .
 fk:n533aed9689eca0953aec9785ebacb4eab384ed9a8dc2b7ec84b1eab3bceb fk:appliesToTask fk:n553a55303031 .
 fk:n533aed9689eca0953aec868cebb0a920415820eab3bceca09c20eab480eb fk:appliesToTask fk:n553a55303031 .
@@ -10443,15 +10502,8 @@ fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab79c20eca091ec8898ec9a fk:appliesToTas
 fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595204149 fk:appliesToTask fk:n553a55303633 .
 fk:n533aec9888ebb0a93aec9e90ec9c84ec868cebb0a9eb8c8020ed9b88eba0 fk:appliesToTask fk:n553a55303633 .
 fk:n533aed998debb3b43aec9c84eab8b020ec868ced86b520414920ec8b9ceb fk:appliesToTask fk:n553a55303633 .
-fk:n553a55303634 fk:belongsTo fk:n503a503037 .
-fk:n533aeab5aceab8893a414920eab080ec8381ed9998ec9e9020eab5aceab8 fk:appliesToTask fk:n553a55303634 .
-fk:n533aeab5aceca1b03aeb939ceba1a020eca1b0eca285ec9e9020414920ec fk:appliesToTask fk:n553a55303634 .
-fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab79c20eca091ec8898ec9a fk:appliesToTask fk:n553a55303634 .
-fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595204149 fk:appliesToTask fk:n553a55303634 .
-fk:n533aed998debb3b43aec868ced9994eab8b020ec82acec9aa920415220ec fk:appliesToTask fk:n553a55303634 .
-fk:n533aec9888ebb0a93aec868cebb0a9ec9588eca08420414920ecb2b4ed97 fk:appliesToTask fk:n553a55303634 .
-fk:n533aed998debb3b43a414920ec9584eb8298ec9ab4ec849c20ec9588eca0 fk:appliesToTask fk:n553a55303634 .
-fk:n533aed998debb3b43aec9c84eab8b020ec868ced86b520414920ec8b9ceb fk:appliesToTask fk:n553a55303634 .
+fk:n553a55303634 fk:belongsTo fk:n503a503230 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5aceca1b020eca084ebacb8ea fk:appliesToTask fk:n553a55303634 .
 fk:n553a55303635 fk:belongsTo fk:n503a503037 .
 fk:n533aed9689eca0953aeab590ec9ca1ed9b88eba0a820ec9db4ec88982041 fk:appliesToTask fk:n553a55303635 .
 fk:n533aed9689eca0953aeca084ebb3b4c2b7ec9db8ec82ac20414920ebb0b0 fk:appliesToTask fk:n553a55303635 .
@@ -11140,3 +11192,29 @@ fk:n533aed9689eca0953a414920ed999cec9aa920eca780ecb9a8c2b7ec9c84 fk:appliesToTas
 fk:n533aed998debb3b43aec868cebb0a920eab3b5eab3b5eb8db0ec9db4ed84 fk:appliesToTask fk:n553a55313533 .
 fk:n533aed9994ec9eaceca784ec95953aec868cebb0a920eb8db0ec9db4ed84 fk:appliesToTask fk:n553a55313533 .
 fk:n553a55313534 fk:belongsTo fk:n503a503139 .
+fk:n553a55313535 fk:belongsTo fk:n503a503230 .
+fk:n553a55313536 fk:belongsTo fk:n503a503230 .
+fk:n553a55313537 fk:belongsTo fk:n503a503230 .
+fk:n553a55313538 fk:belongsTo fk:n503a503230 .
+fk:n553a55313539 fk:belongsTo fk:n503a503230 .
+fk:n533aeab5aceab8893aeab5aceab88920ebafbcec9b90c2b7eca69debaa85 fk:appliesToTask fk:n553a55313539 .
+fk:n533aeab5aceca1b03aeab5aceca1b020ebafbcec9b9020414920ec9d91eb fk:appliesToTask fk:n553a55313539 .
+fk:n553a55313630 fk:belongsTo fk:n503a503230 .
+fk:n553a55313631 fk:belongsTo fk:n503a503230 .
+fk:n533aed9689eca0953aec8ab9eca784c2b7ed8f89eca09520ec9e90eba38c fk:appliesToTask fk:n553a55313631 .
+fk:n553a55313632 fk:belongsTo fk:n503a503230 .
+fk:n553a55313633 fk:belongsTo fk:n503a503230 .
+fk:n553a55313634 fk:belongsTo fk:n503a503230 .
+fk:n553a55313635 fk:belongsTo fk:n503a503230 .
+fk:n553a55313636 fk:belongsTo fk:n503a503230 .
+fk:n533aeab5aceab8893a414920eab080ec8381ed9998ec9e9020eab5aceab8 fk:appliesToTask fk:n553a55313636 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eca1b0eca285ec9e9020414920ec fk:appliesToTask fk:n553a55313636 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab79c20eca091ec8898ec9a fk:appliesToTask fk:n553a55313636 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595204149 fk:appliesToTask fk:n553a55313636 .
+fk:n533aed998debb3b43aec868ced9994eab8b020ec82acec9aa920415220ec fk:appliesToTask fk:n553a55313636 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec9588eca08420414920ecb2b4ed97 fk:appliesToTask fk:n553a55313636 .
+fk:n533aed998debb3b43a414920ec9584eb8298ec9ab4ec849c20ec9588eca0 fk:appliesToTask fk:n553a55313636 .
+fk:n533aed998debb3b43aec9c84eab8b020ec868ced86b520414920ec8b9ceb fk:appliesToTask fk:n553a55313636 .
+fk:n553a55313637 fk:belongsTo fk:n503a503230 .
+fk:n553a55313638 fk:belongsTo fk:n503a503230 .
+fk:n553a55313639 fk:belongsTo fk:n503a503230 .
