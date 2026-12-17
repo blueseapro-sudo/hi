@@ -34,7 +34,7 @@ aside{background:var(--pn);padding:14px;overflow:auto;border-right:1px solid var
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #nebw{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:#070d26}#neb{position:absolute;left:50%;top:50%;width:var(--ns);height:var(--ns);margin:calc(var(--ns)/-2) 0 0 calc(var(--ns)/-2)}#bgmb{position:fixed;top:12px;right:12px;z-index:5;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(7,13,38,.8);color:var(--acc);font:600 14px/1 inherit;cursor:pointer}#bgmb i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}#bgmb i b{width:3px;height:4px;background:var(--acc);border-radius:1px}#bgmb.on i b{animation:eq .9s ease-in-out infinite alternate}#bgmb.on i b:nth-child(2){animation-delay:-.3s}#bgmb.on i b:nth-child(3){animation-delay:-.6s}@keyframes eq{to{height:14px}}
 @media(max-width:900px){#bgmb{top:auto;bottom:14px;right:14px}}
-#sky{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}header,main{position:relative;z-index:1}html{background:#070d26}body{background:transparent!important}aside{background:rgba(17,28,68,.78)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#vn{position:absolute;inset:0;z-index:1}#spin{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(11,20,51,.75);color:var(--acc);font-size:14px;cursor:pointer}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}header,main{position:relative;z-index:1}html{background:#070d26}body{background:transparent!important}aside{background:rgba(17,28,68,.78)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#vn{position:absolute;inset:0;z-index:1}#tree{position:absolute;left:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid #6fe08a;background:rgba(11,40,24,.8);color:#bff5c9;font-size:14px;cursor:pointer}#spin{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(11,20,51,.75);color:var(--acc);font-size:14px;cursor:pointer}
 
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
 label.c{display:flex;align-items:center;gap:8px;min-height:32px;font-size:15px;cursor:pointer}
@@ -86,7 +86,7 @@ input[type=range]{width:100%}
 <input type="range" id="min" min="0" max="85" step="5" value="0" aria-label="최소 점수">
 <div class="row" style="margin-top:12px"><button class="btn" id="all">전체 보기</button></div>
 </aside>
-<div id="net"><div id="wait">그래프 불러오는 중…</div><div id="vn"></div><button id="spin" type="button" hidden>회전 멈춤</button></div>
+<div id="net"><div id="wait">그래프 불러오는 중…</div><div id="vn"></div><button id="spin" type="button" hidden>회전 멈춤</button><button id="tree" type="button" hidden>크리스마스 트리</button></div>
 <aside id="det"><p class="m">질문 버튼을 누르거나 그래프의 점을 눌러 봐.</p>
 <p class="m">색: <span id="leg"></span></p>
 <p class="m" style="margin-top:14px">2026. 12. 17. 제작한 100선 7종(구조·구급·화재진압·예방·홍보·행정·상황관리)과 소방업무분류체계·단위업무 169개(소방청 직제 분장사무·소방학교 운영 규칙 기준) 기준. 지역특성·AI기술·선행기관 연결은 낱말 일치로 자동 생성해 검수가 필요해.</p></aside>
@@ -116,7 +116,7 @@ $("qs").innerHTML=QS.map((q,i)=>`<button class="q" data-q="${i}">${q[0]}</button
 function nbr(id){return (IN[id]||[]).map(e=>e.s)}
 function okN(n){if(!shown.has(n.type))return false;if(n.type==="특수시책"){if(!kinds.has(n.kind))return false;if(n.total<+$("min").value)return false}return true}
 function build(){
- if(introDone)stopSpin();
+ if(introDone){stopSpin();resetTree()}layoutPos=null;
  let ids;
  if(focus){ids=new Set(focus);for(const f of focus){for(const e of OUT[f]||[])if(N[e.t].type!=="시책영역")ids.add(e.t)}}
  else ids=new Set(G.nodes.filter(okN).map(n=>n.id));
@@ -189,7 +189,7 @@ function skyDraw(t){const c=$("sky"),x=c.getContext("2d"),d=SD(),W=c.width,H=c.h
   x.globalAlpha=a;x.fillStyle=`rgb(${s.h})`;if(rr<1.3)x.fillRect(sx-rr,sy-rr,rr*2,rr*2);else{x.beginPath();x.arc(sx,sy,rr,0,6.283);x.fill()}
   if(k>.8&&a>.7){x.globalAlpha=a*.35;x.fillRect(sx-rr*4,sy-.4*d,rr*8,.8*d);x.fillRect(sx-.4*d,sy-rr*4,.8*d,rr*8)}}
  x.globalAlpha=1;if(RM)return;
- meteorStep(x,W,H,t,d);orbitStep(x,W,H,t,d,dt,false);flyStep(x,W,H,t,d,dt);orbitStep(x,W,H,t,d,0,true)}
+ snowStep(x,W,H,d,dt);meteorStep(x,W,H,t,d);orbitStep(x,W,H,t,d,dt,false);flyStep(x,W,H,t,d,dt);orbitStep(x,W,H,t,d,0,true)}
 /* 별똥별: 자주, 여러 개, 길이·속도 제각각 */
 function meteorStep(x,W,H,t,d){if(Math.random()<(lowQ?.05:.035)&&meteors.length<(lowQ?3:7)){const ang=2.3+Math.random()*.5;meteors.push({x:Math.random()*W*1.1,y:-20+Math.random()*H*.5,t0:t,life:600+Math.random()*900,ang,sp:(.6+Math.random()*.9)*Math.max(W,H)/1000,L:(70+Math.random()*160)*d,w:(1+Math.random()*1.6)*d})}
  meteors=meteors.filter(m=>t-m.t0<m.life);for(const m of meteors){const e=t-m.t0,k=e/m.life,dx=Math.cos(m.ang),dy=Math.sin(m.ang),hx=m.x-dx*e*m.sp*-1,hy=m.y+dy*e*m.sp,tx=hx-dx*m.L,ty=hy-dy*m.L,al=Math.sin(Math.PI*k);
@@ -237,18 +237,56 @@ function drawRocket(x,t,dir){flame(x,t,-26,0,34,6);x.fillStyle="#f2f4fa";x.begin
  x.fillStyle="rgba(120,200,255,.9)";x.beginPath();x.arc(4,0,3.5,0,6.283);x.fill();txt(x,"119",-11,0,dir,8,"#d62f2f")}
 function ptrMove(e){const d=SD();ptr.x=e.clientX*d;ptr.y=e.clientY*d;ptr.on=true}
 function pickSparks(){const ids=nodes.getIds();sparks=ids.filter(()=>Math.random()<.18).map(id=>({id,p:Math.random()*6.3,s:.8+Math.random()*1.8}))}
+/* 크리스마스 트리 모드: 점들이 밤하늘에 떠 있는 트리 모양으로 모임 */
+let treeOn=false,treeMix=0,edgesHid=false,layoutPos=null,userTouched=false;
+function setEdgesHidden(h){if(h!==edgesHid){edgesHid=h;net.setOptions({edges:{hidden:h}})}}
+function resetTree(){treeOn=false;treeMix=0;setEdgesHidden(false);const b=$("tree");if(b)b.textContent="크리스마스 트리"}
+function toggleTree(){treeOn=!treeOn;$("tree").textContent=treeOn?"지식 공으로":"크리스마스 트리";if(!spin)startSpin()}
+function treeProj(X,Y,Z){const q=base3[0];if(!q)return[0,0,0];const a=phi+yawP,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const x1=X*ca+Z*sa,z1=-X*sa+Z*ca,y2=Y*ct-z1*st,z2=Y*st+z1*ct,D=q.R*3,p=D/(D-z2);return[cx+x1*p,cy+y2*p,z2]}
+function starPath(ctx,x,y,r,rot){ctx.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=rot-Math.PI/2+i*Math.PI/5;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath()}
+function drawTree(ctx){if(treeMix<.02||!base3.length)return;const R=base3[0].R,m=treeMix,t=performance.now()/1000,Y=h=>-1.1*R+h*1.9*R,ct=Math.cos(tilt);
+ ctx.save();ctx.globalAlpha=m;
+ // 줄기
+ const [bx,by]=treeProj(0,Y(1),0);ctx.fillStyle="#5a3a22";ctx.fillRect(bx-.07*R,by-.02*R,.14*R,.2*R);
+ // 가지 층(아래층부터)
+ for(let k=5;k>=0;k--){const h0=k/6,h1=Math.min(1,(k+1)/6+.06),rT=h0*.75*R*.5,rB=h1*.75*R*1.06,yT=cy+Y(h0)*ct,yB=cy+Y(h1)*ct,ry=rB*Math.sin(tilt)*.9;
+  const g=ctx.createLinearGradient(cx,yT,cx,yB);g.addColorStop(0,"rgba(34,120,64,.75)");g.addColorStop(1,"rgba(10,60,34,.85)");ctx.fillStyle=g;
+  ctx.beginPath();ctx.moveTo(cx-rT,yT);ctx.lineTo(cx+rT,yT);ctx.lineTo(cx+rB,yB);ctx.ellipse(cx,yB,rB,Math.max(ry,1),0,0,Math.PI);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(140,230,160,.25)";ctx.lineWidth=R*.006;ctx.stroke()}
+ // 나선 꼬마전구
+ const cols=["255,214,64","255,80,80","90,170,255","255,255,255"];
+ for(let i=0;i<110;i++){const h=.06+.94*i/110,a=h*Math.PI*14,r=h*.75*R*.98,[x,y,z]=treeProj(r*Math.cos(a),Y(h),r*Math.sin(a));const front=z>0,on=Math.sin(t*3+i*1.7)>-.2;
+  if(!on)continue;ctx.fillStyle=`rgba(${cols[i%4]},${front?.95:.35})`;ctx.beginPath();ctx.arc(x,y,R*(front?.012:.008),0,6.283);ctx.fill();
+  if(front){ctx.fillStyle=`rgba(${cols[i%4]},.18)`;ctx.beginPath();ctx.arc(x,y,R*.03,0,6.283);ctx.fill()}}
+ // 꼭대기 별
+ const [sx,sy]=treeProj(0,Y(0)-.07*R,0),pu=1+.08*Math.sin(t*2.4),gl=ctx.createRadialGradient(sx,sy,0,sx,sy,R*.28*pu);gl.addColorStop(0,"rgba(255,236,120,.75)");gl.addColorStop(1,"rgba(255,236,120,0)");
+ ctx.fillStyle=gl;ctx.beginPath();ctx.arc(sx,sy,R*.28*pu,0,6.283);ctx.fill();ctx.fillStyle="#ffd84a";starPath(ctx,sx,sy,R*.085*pu,Math.sin(t*.8)*.15);ctx.fill();ctx.strokeStyle="#fff6c8";ctx.lineWidth=R*.006;ctx.stroke();
+ // 글씨
+ ctx.fillStyle="rgba(255,226,120,.95)";ctx.font=`700 ${Math.round(R*.085)}px "Malgun Gothic",sans-serif`;ctx.textAlign="center";ctx.fillText("메리 크리스마스",bx,by+R*.34);
+ ctx.font=`500 ${Math.round(R*.045)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(220,235,255,.85)";ctx.fillText("소방 지식그래프 트리 · 점 하나하나가 시책과 업무예요",bx,by+R*.43);
+ ctx.restore()}
+let flakes=[];
+function snowStep(x,W,H,d,dt){if(treeMix<.02){flakes.length=0;return}if(!flakes.length)flakes=Array.from({length:lowQ?60:130},()=>({x:Math.random()*W,y:Math.random()*H,r:(.8+Math.random()*2.2)*d,s:.02+Math.random()*.04,p:Math.random()*6}));
+ x.fillStyle="#fff";for(const f of flakes){f.y+=f.s*dt*d*(f.r/d);f.x+=Math.sin(f.y/(40*d)+f.p)*.4*d;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.globalAlpha=.8*treeMix;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}x.globalAlpha=1}
 let base3=[],phi=0,spin0=0,tilt=0,yawP=0;
 function startSpin(){if(RM||focus)return;const b=net.body.nodes,ids=nodes.getIds();if(!ids.length)return;
- cx=0;cy=0;for(const i of ids){cx+=b[i].x;cy+=b[i].y}cx/=ids.length;cy/=ids.length;
- let R=1;for(const i of ids)R=Math.max(R,Math.hypot(b[i].x-cx,b[i].y-cy));
- base3=ids.map(i=>{const n=b[i],x0=n.x-cx,y0=n.y-cy,rr=Math.hypot(x0,y0),z0=Math.sqrt(Math.max(0,R*R-rr*rr))*(Math.random()<.5?-1:1)*Math.random()**.5;return{i,x0,y0,z0,s0:n.options.size,R}});
- phi=0;spin0=performance.now();pickSparks();spin=true;$("spin").hidden=false;$("spin").textContent="회전 멈춤"}
+ const P=layoutPos||{};const at=i=>P[i]||b[i];
+ cx=0;cy=0;for(const i of ids){cx+=at(i).x;cy+=at(i).y}cx/=ids.length;cy/=ids.length;
+ let R=1;for(const i of ids)R=Math.max(R,Math.hypot(at(i).x-cx,at(i).y-cy));R*=.74;
+ const order=ids.map((i,k)=>[i,Math.random()]).sort((u,v)=>u[1]-v[1]).map(u=>u[0]),rank={};order.forEach((i,k)=>rank[i]=k);const N=ids.length;
+ base3=ids.map(i=>{const n=b[i],x0=at(i).x-cx,y0=at(i).y-cy,rr=Math.hypot(x0,y0),z0=Math.sqrt(Math.max(0,R*R-rr*rr))*(Math.random()<.5?-1:1)*Math.random()**.5;
+  const k=rank[i],h=Math.sqrt((k+.5)/N),tier=(h*6)%1,ang=k*2.39996,rad=h*.75*R*(.6+.45*tier)*(.85+.15*Math.random());
+  return{i,x0,y0,z0,s0:n.options.size,R,tx:rad*Math.cos(ang),ty:-1.1*R+h*1.9*R,tz:rad*Math.sin(ang)}});
+ phi=0;spin0=performance.now();pickSparks();spin=true;$("spin").hidden=false;$("tree").hidden=false;$("spin").textContent="회전 멈춤"}
 function stopSpin(){if(!spin)return;spin=false;const b=net.body.nodes;for(const q of base3){const n=b[q.i];if(n){n.options.size=q.s0;n.options.opacity=1}}$("spin").textContent="다시 돌리기";net.redraw()}
-function spin3d(t,dt){const b=net.body.nodes,e=Math.min((t-spin0)/3000,1),ee=e*e*(3-2*e);phi+=dt*.00011;
- const px=ptr.on?(ptr.x/$("sky").width-.5):0,py=ptr.on?(ptr.y/$("sky").height-.5):0;tilt+=((.38+py*.5)*ee-tilt)*.05;yawP+=(px*.6*ee-yawP)*.05;
+function spin3d(t,dt){const b=net.body.nodes,e=Math.min((t-spin0)/3000,1),ee=e*e*(3-2*e);phi+=dt*(.00011+treeMix*.00012);
+ treeMix+=((treeOn?1:0)-treeMix)*Math.min(1,dt/900);if(Math.abs(treeMix-(treeOn?1:0))<.002)treeMix=treeOn?1:0;setEdgesHidden(treeMix>.25);
+ const m=treeMix*treeMix*(3-2*treeMix);
+ const px=ptr.on?(ptr.x/$("sky").width-.5):0,py=ptr.on?(ptr.y/$("sky").height-.5):0;tilt+=(((.38+py*.5)*(1-m)+(.14+py*.12)*m)*ee-tilt)*.05;yawP+=(px*.6*ee-yawP)*.05;
  const a=phi+yawP,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
- for(const q of base3){const n=b[q.i];if(!n)continue;const z0=q.z0*ee,x1=q.x0*ca+z0*sa,z1=-q.x0*sa+z0*ca,y2=q.y0*ct-z1*st,z2=q.y0*st+z1*ct,D=q.R*3,p=D/(D-z2);
-  n.x=cx+x1*p;n.y=cy+y2*p;const dep=Math.max(0,Math.min(1,(z2/q.R+1)/2));n.options.size=q.s0*(.7+.6*dep*ee+(1-ee)*.3);n.options.opacity=1-ee*(.6-.6*dep)}
+ for(const q of base3){const n=b[q.i];if(!n)continue;const X=q.x0+(q.tx-q.x0)*m,Yy=q.y0+(q.ty-q.y0)*m,z0=q.z0*ee*(1-m)+q.tz*m,x1=X*ca+z0*sa,z1=-X*sa+z0*ca,y2=Yy*ct-z1*st,z2=Yy*st+z1*ct,D=q.R*3,p=D/(D-z2);
+  n.x=cx+x1*p;n.y=cy+y2*p;const dep=Math.max(0,Math.min(1,(z2/q.R+1)/2));n.options.size=q.s0*(.7+.6*dep*ee+(1-ee)*.3)*(1-.25*m);n.options.opacity=1-ee*(.6-.6*dep)*(1-.4*m)}
  net.redraw()}
 let skyT=0,netCost=10,frameE=16,lowQ=false,lastF=0;
 function loop(t){if(lastF){frameE=frameE*.95+Math.min(t-lastF,200)*.05;if(!lowQ&&frameE>45&&t>6000){lowQ=true;deep.length=Math.round(deep.length*.5)}}lastF=t;
@@ -286,12 +324,12 @@ fetch("graph.json").then(r=>r.json()).then(g=>{
  G=g;for(const n of G.nodes)N[n.id]=n;for(const e of G.edges){(OUT[e.s]??=[]).push(e);(IN[e.t]??=[]).push(e)}
  $("wait").remove();nodes=new vis.DataSet();edges=new vis.DataSet();
  net=new vis.Network($("vn"),{nodes,edges},{interaction:{hover:true,tooltipDelay:120},edges:{smooth:false},physics:{solver:"forceAtlas2Based",forceAtlas2Based:{gravitationalConstant:-38,springLength:70,avoidOverlap:.3},stabilization:{iterations:160}}});
- net.on("stabilizationIterationsDone",()=>{net.setOptions({physics:{enabled:false}});if(!introDone){introDone=true;startSpin()}});
- net.on("afterDrawing",c=>{sparkle(c);ripple(c);hoverGlow(c)});net.on("hoverNode",e=>{hov=e.node});net.on("blurNode",()=>{hov=null;net.redraw()});
+ net.on("stabilizationIterationsDone",()=>{net.setOptions({physics:{enabled:false}});layoutPos=net.getPositions();if(!introDone){introDone=true;startSpin();if(new Date().getMonth()===11)setTimeout(()=>{if(spin&&!userTouched&&!treeOn)toggleTree()},4500)}});
+ net.on("beforeDrawing",drawTree);net.on("afterDrawing",c=>{sparkle(c);ripple(c);hoverGlow(c)});net.on("hoverNode",e=>{hov=e.node});net.on("blurNode",()=>{hov=null;net.redraw()});
  addEventListener("pointermove",ptrMove,{passive:true});document.addEventListener("pointerout",e=>{if(!e.relatedTarget)ptr.on=false});countUp();
- $("net").addEventListener("pointerdown",e=>{if(e.target.id!=="spin")stopSpin()},true);$("net").addEventListener("wheel",stopSpin,{passive:true});
- $("spin").addEventListener("click",()=>spin?stopSpin():startSpin());
-window.__kg=()=>({nodes,net,spin,hov,ptr,flyers,lowQ,frameE});
+ $("net").addEventListener("pointerdown",e=>{if(e.target.id!=="spin"&&e.target.id!=="tree"){userTouched=true;stopSpin()}},true);$("net").addEventListener("wheel",stopSpin,{passive:true});
+ $("spin").addEventListener("click",()=>spin?stopSpin():startSpin());$("tree").addEventListener("click",toggleTree);
+window.__kg=()=>({nodes,net,spin,hov,ptr,flyers,lowQ,frameE,treeOn,treeMix,edgesHid});
  skyInit();addEventListener("resize",skyInit);requestAnimationFrame(loop);
  net.on("click",p=>{if(p.nodes[0])show(p.nodes[0])});
  build();
