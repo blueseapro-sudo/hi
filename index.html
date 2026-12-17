@@ -19,7 +19,7 @@ header h1{font-size:clamp(28px,4.4vw,44px)}
 header p{margin:6px 0 0;color:var(--mut);font-size:15px}
 header b{color:var(--acc)}
 </style>
-<header><h1>소방 지식그래프 Fire-KG</h1>
+<header><h1>소방 지식그래프 <span class="shine">Fire-KG</span></h1>
 <p>특수시책 <b>700</b>건을 단위업무 <b>169</b>개·업무파트·법령·선행사례·전남광주 특성·AI 기술로 이었어. 점을 누르면 연결과 한 장 보고서가 따라와. <a href="#lib" id="libbtn" style="color:var(--acc)">자료실(PDF·한글·MP3) 열기</a> <a href="files/AI특수시책한장보고서모음v1_20261217.pdf" download class="hbtn">한 장 보고서 140건 PDF 받기</a></p></header>
 <style>
 main{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;height:calc(100vh - 104px);min-height:560px}
@@ -27,6 +27,13 @@ aside{background:var(--pn);padding:14px;overflow:auto;border-right:1px solid var
 #det{border-right:0;border-left:1px solid var(--ln)}
 #net{position:relative;min-height:420px}
 #net .vis-network{outline:none}
+
+@keyframes shine{to{background-position:-200% 0}}.shine{background:linear-gradient(100deg,var(--acc) 30%,#fffbe6 50%,var(--acc) 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes slidein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}#det.fade{animation:slidein .4s ease-out}
+.chip,.q,.hbtn,.repbtn,#spin{transition:transform .15s,box-shadow .15s}.chip:hover,.q:hover,.hbtn:hover,.repbtn:hover,#spin:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(247,228,99,.2)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}#vn{position:absolute;inset:0;z-index:1}#spin{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(11,20,51,.75);color:var(--acc);font-size:14px;cursor:pointer}
+
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
 label.c{display:flex;align-items:center;gap:8px;min-height:32px;font-size:15px;cursor:pointer}
 label.c i{width:12px;height:12px;border-radius:50%;flex:none}
@@ -77,7 +84,7 @@ input[type=range]{width:100%}
 <input type="range" id="min" min="0" max="85" step="5" value="0" aria-label="최소 점수">
 <div class="row" style="margin-top:12px"><button class="btn" id="all">전체 보기</button></div>
 </aside>
-<div id="net"><div id="wait">그래프 불러오는 중…</div></div>
+<div id="net"><canvas id="sky" aria-hidden="true"></canvas><div id="wait">그래프 불러오는 중…</div><div id="vn"></div><button id="spin" type="button" hidden>회전 멈춤</button></div>
 <aside id="det"><p class="m">질문 버튼을 누르거나 그래프의 점을 눌러 봐.</p>
 <p class="m">색: <span id="leg"></span></p>
 <p class="m" style="margin-top:14px">2026. 12. 17. 제작한 100선 7종(구조·구급·화재진압·예방·홍보·행정·상황관리)과 소방업무분류체계·단위업무 169개(소방청 직제 분장사무·소방학교 운영 규칙 기준) 기준. 지역특성·AI기술·선행기관 연결은 낱말 일치로 자동 생성해 검수가 필요해.</p></aside>
@@ -107,6 +114,7 @@ $("qs").innerHTML=QS.map((q,i)=>`<button class="q" data-q="${i}">${q[0]}</button
 function nbr(id){return (IN[id]||[]).map(e=>e.s)}
 function okN(n){if(!shown.has(n.type))return false;if(n.type==="특수시책"){if(!kinds.has(n.kind))return false;if(n.total<+$("min").value)return false}return true}
 function build(){
+ if(introDone)stopSpin();
  let ids;
  if(focus){ids=new Set(focus);for(const f of focus){for(const e of OUT[f]||[])if(N[e.t].type!=="시책영역")ids.add(e.t)}}
  else ids=new Set(G.nodes.filter(okN).map(n=>n.id));
@@ -120,6 +128,7 @@ function build(){
  net.setOptions({physics:{enabled:true}});net.stabilize(160);
 }
 function show(id){
+ stopSpin();pulse={id,t0:performance.now()};{const d=$("det");d.classList.remove("fade");void d.offsetWidth;d.classList.add("fade")}
  const n=N[id];if(!n)return;
  const o={},ii={};
  for(const e of OUT[id]||[])(o[e.rel]??=[]).push(e.t);
@@ -150,11 +159,47 @@ let tm;$("s").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{
  const ids=G.nodes.filter(n=>n.label.includes(v)||(n.desc||"").includes(v)).map(n=>n.id);focus=ids.slice(0,150);build();
  $("ans").innerHTML=`검색 '${esc(v)}': <b>${ids.length}건</b>`},300)});
 $("libbtn").addEventListener("click",e=>{e.preventDefault();$("lib").showModal()});$("libx").addEventListener("click",()=>$("lib").close());document.querySelectorAll(".pv").forEach(b=>b.addEventListener("click",()=>{const v=$("pdfv");v.style.display="block";v.src=b.dataset.f;document.querySelectorAll(".pv").forEach(x=>x.classList.toggle("on",x===b))}));
+/* 첫 화면 효과: 그래프가 서서히 돌고 점이 별처럼 반짝임. 아무 곳이나 누르면 멈춤 */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let spin=false,introDone=false,cx=0,cy=0,lastT=0,stars=[],sparks=[];
+function skyInit(){const c=$("sky"),r=$("net").getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;
+ stars=Array.from({length:Math.round(r.width*r.height/2600)},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6.3,s:.6+Math.random()*1.6}))}
+function skyDraw(t){const c=$("sky"),x=c.getContext("2d"),d=devicePixelRatio||1;x.clearRect(0,0,c.width,c.height);
+ for(const s of stars){const a=RM?.6:.35+.65*Math.pow(Math.sin(t/1000*s.s+s.p)*.5+.5,2);x.globalAlpha=a;x.fillStyle="#fff8d6";x.beginPath();x.arc(s.x*c.width,s.y*c.height,s.r*d,0,6.283);x.fill()}x.globalAlpha=1;meteorStep(x,c,t)}
+function pickSparks(){const ids=nodes.getIds();sparks=ids.filter(()=>Math.random()<.18).map(id=>({id,p:Math.random()*6.3,s:.8+Math.random()*1.8}))}
+function startSpin(){if(RM||focus)return;const b=net.body.nodes,ids=nodes.getIds();if(!ids.length)return;
+ cx=0;cy=0;for(const i of ids){cx+=b[i].x;cy+=b[i].y}cx/=ids.length;cy/=ids.length;pickSparks();spin=true;$("spin").hidden=false;$("spin").textContent="회전 멈춤"}
+function stopSpin(){if(!spin)return;spin=false;$("spin").textContent="다시 돌리기";net.redraw()}
+function loop(t){skyDraw(t);
+ if(spin&&t-lastT>33){const k=Math.min(t-lastT,100)*.00006,c=Math.cos(k),s=Math.sin(k),b=net.body.nodes;lastT=t;
+  for(const i of nodes.getIds()){const n=b[i];if(!n)continue;const dx=n.x-cx,dy=n.y-cy;n.x=cx+dx*c-dy*s;n.y=cy+dx*s+dy*c}net.redraw()}
+ else if(!spin)lastT=t;
+ if(pulse&&!spin)net.redraw();
+ requestAnimationFrame(loop)}
+function sparkle(ctx){if(!spin)return;const t=performance.now()/1000,sc=net.getScale(),b=net.body.nodes;ctx.save();ctx.globalCompositeOperation="lighter";
+ for(const p of sparks){const n=b[p.id];if(!n)continue;const a=Math.pow(Math.sin(t*p.s+p.p)*.5+.5,3);if(a<.05)continue;
+  const R=(10+n.options.size)/Math.sqrt(sc)*.9,g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,R);g.addColorStop(0,`rgba(255,250,215,${.75*a})`);g.addColorStop(1,"rgba(255,250,215,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.x,n.y,R,0,6.283);ctx.fill();
+  ctx.strokeStyle=`rgba(255,255,240,${.9*a})`;ctx.lineWidth=1.2/sc;const L=R*1.6;ctx.beginPath();ctx.moveTo(n.x-L,n.y);ctx.lineTo(n.x+L,n.y);ctx.moveTo(n.x,n.y-L);ctx.lineTo(n.x,n.y+L);ctx.stroke()}
+ ctx.restore()}
+/* 모션: 유성, 선택 물결, 숫자 올라가기 */
+let meteors=[],pulse=null;
+function meteorStep(x,c,t){if(RM)return;if(Math.random()<.004&&meteors.length<2)meteors.push({x:Math.random()*c.width*.8+c.width*.2,y:Math.random()*c.height*.4,t0:t});
+ meteors=meteors.filter(m=>t-m.t0<900);for(const m of meteors){const k=(t-m.t0)/900,d=devicePixelRatio||1,L=120*d,hx=m.x-k*c.width*.35,hy=m.y+k*c.width*.18,g=x.createLinearGradient(hx,hy,hx+L,hy-L*.5);
+  g.addColorStop(0,`rgba(255,250,220,${1-k})`);g.addColorStop(1,"rgba(255,250,220,0)");x.strokeStyle=g;x.lineWidth=1.6*d;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+L,hy-L*.5);x.stroke()}}
+function ripple(ctx){if(!pulse)return;const b=net.body.nodes[pulse.id];const e=performance.now()-pulse.t0;if(!b||e>1600){pulse=null;return}const sc=net.getScale();
+ ctx.save();for(const off of [0,500]){const k=(e-off)/1100;if(k<0||k>1)continue;ctx.strokeStyle=`rgba(247,228,99,${1-k})`;ctx.lineWidth=2.5/sc;ctx.beginPath();ctx.arc(b.x,b.y,(b.options.size||8)+k*60/sc,0,6.283);ctx.stroke()}ctx.restore()}
+function countUp(){if(RM)return;document.querySelectorAll("header b").forEach(el=>{const v=+el.textContent;if(!v)return;const t0=performance.now();const f=t=>{const k=Math.min((t-t0)/1300,1);el.textContent=Math.round(v*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 fetch("graph.json").then(r=>r.json()).then(g=>{
  G=g;for(const n of G.nodes)N[n.id]=n;for(const e of G.edges){(OUT[e.s]??=[]).push(e);(IN[e.t]??=[]).push(e)}
  $("wait").remove();nodes=new vis.DataSet();edges=new vis.DataSet();
- net=new vis.Network($("net"),{nodes,edges},{interaction:{hover:true,tooltipDelay:120},physics:{solver:"forceAtlas2Based",forceAtlas2Based:{gravitationalConstant:-38,springLength:70,avoidOverlap:.3},stabilization:{iterations:160}}});
- net.on("stabilizationIterationsDone",()=>net.setOptions({physics:{enabled:false}}));
+ net=new vis.Network($("vn"),{nodes,edges},{interaction:{hover:true,tooltipDelay:120},physics:{solver:"forceAtlas2Based",forceAtlas2Based:{gravitationalConstant:-38,springLength:70,avoidOverlap:.3},stabilization:{iterations:160}}});
+ net.on("stabilizationIterationsDone",()=>{net.setOptions({physics:{enabled:false}});if(!introDone){introDone=true;startSpin()}});
+ net.on("afterDrawing",c=>{sparkle(c);ripple(c)});countUp();
+ $("net").addEventListener("pointerdown",e=>{if(e.target.id!=="spin")stopSpin()},true);$("net").addEventListener("wheel",stopSpin,{passive:true});
+ $("spin").addEventListener("click",()=>spin?stopSpin():startSpin());
+window.__kg=()=>({nodes,net,spin});
+ skyInit();addEventListener("resize",skyInit);requestAnimationFrame(loop);
  net.on("click",p=>{if(p.nodes[0])show(p.nodes[0])});
  build();
 }).catch(()=>{($("wait")||$("net")).textContent="그래프 데이터를 불러오지 못했어. 새로고침해 줘."});
