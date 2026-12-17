@@ -284,56 +284,88 @@ function drawRocket(x,t,dir){flame(x,t,-26,0,34,6);x.fillStyle="#f2f4fa";x.begin
  x.fillStyle="rgba(120,200,255,.9)";x.beginPath();x.arc(4,0,3.5,0,6.283);x.fill();txt(x,"119",-11,0,dir,8,"#d62f2f")}
 function ptrMove(e){const d=SD();ptr.x=e.clientX*d;ptr.y=e.clientY*d;ptr.on=true}
 function pickSparks(){const ids=nodes.getIds();sparks=ids.filter(()=>Math.random()<.18).map(id=>({id,p:Math.random()*6.3,s:.8+Math.random()*1.8}))}
-/* 크리스마스 트리 모드: 점들이 밤하늘에 떠 있는 트리 모양으로 모임 */
-let treeOn=false,treeMix=0,edgesHid=false,layoutPos=null,userTouched=false;
-function setEdgesHidden(h){if(h!==edgesHid){edgesHid=h;net.setOptions({edges:{hidden:h}})}}
-function resetTree(){treeOn=false;treeMix=0;setEdgesHidden(false);const b=$("tree");if(b)b.textContent="크리스마스 트리"}
-function toggleTree(){treeOn=!treeOn;$("tree").textContent=treeOn?"지식 공으로":"크리스마스 트리";if(!spin)startSpin()}
+/* 모양 바꾸기: 지식 공 → 크리스마스 트리 → 2027 새해 양 (선은 항상 연결된 채로) */
+let shape="ball",wT=0,wS=0,layoutPos=null,userTouched=false,treeOn=false,treeMix=0,edgesHid=false;
+const SHAPES=["ball","tree","sheep"],NEXTLBL={ball:"크리스마스 트리",tree:"새해 양 (2027)",sheep:"지식 공으로"};
+function setShape(s){shape=s;treeOn=s==="tree";const b=$("tree");if(b)b.textContent=NEXTLBL[s];if(!spin&&s!=="ball")startSpin();else if(!spin)startSpin()}
+function cycleShape(){setShape(SHAPES[(SHAPES.indexOf(shape)+1)%3])}
+const toggleTree=cycleShape;
+function resetTree(){shape="ball";treeOn=false;wT=0;wS=0;treeMix=0;const b=$("tree");if(b)b.textContent=NEXTLBL.ball}
 function treeProj(X,Y,Z){const q=base3[0];if(!q)return[0,0,0];const a=phi+yawP,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
  const x1=X*ca+Z*sa,z1=-X*sa+Z*ca,y2=Y*ct-z1*st,z2=Y*st+z1*ct,D=q.R*3,p=D/(D-z2);return[cx+x1*p,cy+y2*p,z2]}
 function starPath(ctx,x,y,r,rot){ctx.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=rot-Math.PI/2+i*Math.PI/5;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath()}
-function drawTree(ctx){if(treeMix<.02||!base3.length)return;const R=base3[0].R,m=treeMix,t=performance.now()/1000,Y=h=>-1.1*R+h*1.9*R,ct=Math.cos(tilt);
- ctx.save();ctx.globalAlpha=m;
- // 줄기
- const [bx,by]=treeProj(0,Y(1),0);ctx.fillStyle="#5a3a22";ctx.fillRect(bx-.07*R,by-.02*R,.14*R,.2*R);
- // 가지 층(아래층부터)
+/* 모양 안쪽 판정 (R 단위) */
+const treeW=(h,R)=>h*.75*R*(.6+.45*((h*6)%1));
+function inTree(x,y,R){const h=(y+1.1*R)/(1.9*R);return h>=0&&h<=1&&Math.abs(x)<=treeW(h,R)}
+function sheepParts(R){return{body:{x:-.08*R,y:.02*R,rx:.62*R,ry:.40*R},head:{x:.66*R,y:-.2*R,rx:.19*R,ry:.25*R},
+ legs:[-.42,-.22,.12,.32].map(v=>({x:v*R,y0:.3*R,y1:.78*R,w:.065*R})),tail:{x:-.74*R,y:-.08*R,r:.1*R},poll:{x:.62*R,y:-.43*R,r:.075*R}}}
+function inSheep(x,y,R){const P=sheepParts(R),b=P.body,dx=(x-b.x)/b.rx,dy=(y-b.y)/b.ry,th=Math.atan2(dy,dx);
+ if(dx*dx+dy*dy<=Math.pow(1+.07*Math.sin(9*th),2))return"body";const h=P.head,hx=(x-h.x)/h.rx,hy=(y-h.y)/h.ry;if(hx*hx+hy*hy<=1)return"head";
+ for(const L of P.legs)if(Math.abs(x-L.x)<=L.w/2&&y>=L.y0&&y<=L.y1)return"leg";if(Math.hypot(x-P.tail.x,y-P.tail.y)<=P.tail.r)return"body";if(Math.hypot(x-P.poll.x,y-P.poll.y)<=P.poll.r)return"head";return null}
+function samplePts(N,R,inside,bx,by){const out=[];let g=0;while(out.length<N&&g<N*400){g++;const x=(Math.random()*2-1)*bx,y=by[0]+Math.random()*(by[1]-by[0]),k=inside(x,y,R);if(k)out.push({x,y,k})}while(out.length<N)out.push({x:0,y:0,k:"body"});return out}
+/* 가까운 점은 가까이: 원래 배치를 띠(행)로 나눠 모양 속 점과 같은 순서로 짝지음 */
+function assignLocal(src,dst){const N=src.length,B=Math.max(1,Math.round(Math.sqrt(N/1.6))),sy=[...src.keys()].sort((a,b)=>src[a].y-src[b].y),dy=[...dst.keys()].sort((a,b)=>dst[a].y-dst[b].y),res=new Array(N);
+ for(let b=0;b<B;b++){const i0=Math.floor(b*N/B),i1=Math.floor((b+1)*N/B),ss=sy.slice(i0,i1).sort((a,c)=>src[a].x-src[c].x),dd=dy.slice(i0,i1).sort((a,c)=>dst[a].x-dst[c].x);ss.forEach((si,j)=>res[si]=dst[dd[j]])}return res}
+function drawTree(ctx){if(wT<.02||!base3.length)return;const R=base3[0].R,m=wT,t=performance.now()/1000,Y=h=>-1.1*R+h*1.9*R,ct=Math.cos(tilt);
+ ctx.save();ctx.globalAlpha=m;const [bx,by]=treeProj(0,Y(1),0);ctx.fillStyle="#5a3a22";ctx.fillRect(bx-.07*R,by-.02*R,.14*R,.2*R);
  for(let k=5;k>=0;k--){const h0=k/6,h1=Math.min(1,(k+1)/6+.06),rT=h0*.75*R*.5,rB=h1*.75*R*1.06,yT=cy+Y(h0)*ct,yB=cy+Y(h1)*ct,ry=rB*Math.sin(tilt)*.9;
-  const g=ctx.createLinearGradient(cx,yT,cx,yB);g.addColorStop(0,"rgba(34,120,64,.75)");g.addColorStop(1,"rgba(10,60,34,.85)");ctx.fillStyle=g;
-  ctx.beginPath();ctx.moveTo(cx-rT,yT);ctx.lineTo(cx+rT,yT);ctx.lineTo(cx+rB,yB);ctx.ellipse(cx,yB,rB,Math.max(ry,1),0,0,Math.PI);ctx.closePath();ctx.fill();
-  ctx.strokeStyle="rgba(140,230,160,.25)";ctx.lineWidth=R*.006;ctx.stroke()}
- // 나선 꼬마전구
+  const g=ctx.createLinearGradient(cx,yT,cx,yB);g.addColorStop(0,"rgba(34,120,64,.6)");g.addColorStop(1,"rgba(10,60,34,.7)");ctx.fillStyle=g;
+  ctx.beginPath();ctx.moveTo(cx-rT,yT);ctx.lineTo(cx+rT,yT);ctx.lineTo(cx+rB,yB);ctx.ellipse(cx,yB,rB,Math.max(ry,1),0,0,Math.PI);ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(140,230,160,.25)";ctx.lineWidth=R*.006;ctx.stroke()}
  const cols=["255,214,64","255,80,80","90,170,255","255,255,255"];
- for(let i=0;i<110;i++){const h=.06+.94*i/110,a=h*Math.PI*14,r=h*.75*R*.98,[x,y,z]=treeProj(r*Math.cos(a),Y(h),r*Math.sin(a));const front=z>0,on=Math.sin(t*3+i*1.7)>-.2;
-  if(!on)continue;ctx.fillStyle=`rgba(${cols[i%4]},${front?.95:.35})`;ctx.beginPath();ctx.arc(x,y,R*(front?.012:.008),0,6.283);ctx.fill();
-  if(front){ctx.fillStyle=`rgba(${cols[i%4]},.18)`;ctx.beginPath();ctx.arc(x,y,R*.03,0,6.283);ctx.fill()}}
- // 꼭대기 별
+ for(let i=0;i<110;i++){const h=.06+.94*i/110,a=h*Math.PI*14,r=h*.75*R*.98,[x,y,z]=treeProj(r*Math.cos(a),Y(h),r*Math.sin(a));const front=z>0;if(Math.sin(t*3+i*1.7)<=-.2)continue;
+  ctx.fillStyle=`rgba(${cols[i%4]},${front?.95:.35})`;ctx.beginPath();ctx.arc(x,y,R*(front?.012:.008),0,6.283);ctx.fill();if(front){ctx.fillStyle=`rgba(${cols[i%4]},.18)`;ctx.beginPath();ctx.arc(x,y,R*.03,0,6.283);ctx.fill()}}
  const [sx,sy]=treeProj(0,Y(0)-.07*R,0),pu=1+.08*Math.sin(t*2.4),gl=ctx.createRadialGradient(sx,sy,0,sx,sy,R*.28*pu);gl.addColorStop(0,"rgba(255,236,120,.75)");gl.addColorStop(1,"rgba(255,236,120,0)");
  ctx.fillStyle=gl;ctx.beginPath();ctx.arc(sx,sy,R*.28*pu,0,6.283);ctx.fill();ctx.fillStyle="#ffd84a";starPath(ctx,sx,sy,R*.085*pu,Math.sin(t*.8)*.15);ctx.fill();ctx.strokeStyle="#fff6c8";ctx.lineWidth=R*.006;ctx.stroke();
- // 글씨
  ctx.fillStyle="rgba(255,226,120,.95)";ctx.font=`700 ${Math.round(R*.085)}px "Malgun Gothic",sans-serif`;ctx.textAlign="center";ctx.fillText("메리 크리스마스",bx,by+R*.34);
- ctx.font=`500 ${Math.round(R*.045)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(220,235,255,.85)";ctx.fillText("소방 지식그래프 트리 · 점 하나하나가 시책과 업무예요",bx,by+R*.43);
- ctx.restore()}
+ ctx.font=`500 ${Math.round(R*.045)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(220,235,255,.85)";ctx.fillText("소방 지식그래프 트리 · 점 하나하나가 시책과 업무예요",bx,by+R*.43);ctx.restore()}
+function drawSheep(ctx){if(wS<.02||!base3.length)return;const R=base3[0].R,P=sheepParts(R),t=performance.now()/1000,a=phi+yawP,sx=Math.cos(a),ct=Math.cos(tilt);
+ ctx.save();ctx.globalAlpha=wS;
+ // 뒤 붉은 해(정미년 붉은 양)
+ const sun=ctx.createRadialGradient(cx-.05*R,cy-.35*R,0,cx-.05*R,cy-.35*R,R*1.05);sun.addColorStop(0,"rgba(255,120,80,.38)");sun.addColorStop(.6,"rgba(220,60,60,.12)");sun.addColorStop(1,"rgba(220,60,60,0)");ctx.fillStyle=sun;ctx.beginPath();ctx.arc(cx-.05*R,cy-.35*R,R*1.05,0,6.283);ctx.fill();
+ ctx.translate(cx,cy);ctx.scale(sx,ct);
+ ctx.fillStyle="rgba(60,45,40,.85)";for(const L of P.legs){ctx.fillRect(L.x-L.w/2,L.y0,L.w,L.y1-L.y0);ctx.fillStyle="rgba(30,22,20,.95)";ctx.fillRect(L.x-L.w/2-.01*R,L.y1-.05*R,L.w+.02*R,.05*R);ctx.fillStyle="rgba(60,45,40,.85)"}
+ const b=P.body,wool=ctx.createRadialGradient(b.x-.15*R,b.y-.2*R,R*.05,b.x,b.y,R*.75);wool.addColorStop(0,"rgba(255,246,236,.55)");wool.addColorStop(1,"rgba(235,200,190,.38)");ctx.fillStyle=wool;
+ ctx.beginPath();for(let i=0;i<=72;i++){const th=i/72*6.283,k=1+.07*Math.sin(9*th);ctx.lineTo(b.x+Math.cos(th)*b.rx*k,b.y+Math.sin(th)*b.ry*k)}ctx.fill();ctx.strokeStyle="rgba(255,240,230,.6)";ctx.lineWidth=R*.008;ctx.stroke();
+ ctx.beginPath();ctx.arc(P.tail.x,P.tail.y,P.tail.r,0,6.283);ctx.fill();ctx.strokeStyle="rgba(255,250,245,.35)";ctx.lineWidth=R*.006;for(let i=0;i<26;i++){const th=i*2.4,rr=Math.sqrt((i+.5)/26)*.85;ctx.beginPath();ctx.arc(b.x+Math.cos(th)*b.rx*rr,b.y+Math.sin(th)*b.ry*rr,R*.05,0,6.283);ctx.stroke()}
+ // 붉은 목도리
+ ctx.fillStyle="rgba(214,47,47,.9)";ctx.beginPath();ctx.ellipse(.46*R,-.1*R,.07*R,.2*R,-.25,0,6.283);ctx.fill();ctx.fillRect(.42*R,.02*R,.05*R,.18*R);
+ // 머리
+ const h=P.head;ctx.fillStyle="rgba(70,50,45,.92)";ctx.beginPath();ctx.ellipse(h.x,h.y,h.rx,h.ry,.25,0,6.283);ctx.fill();
+ ctx.fillStyle="rgba(255,246,236,.75)";ctx.beginPath();ctx.arc(P.poll.x,P.poll.y,P.poll.r,0,6.283);ctx.fill();
+ ctx.fillStyle="rgba(70,50,45,.92)";ctx.beginPath();ctx.ellipse(h.x-.17*R,h.y-.08*R,.11*R,.045*R,-.5,0,6.283);ctx.fill();
+ // 뿔(말린 모양)
+ const hx0=h.x-.07*R,hy0=h.y-.02*R;ctx.lineCap="round";for(const [lw,col] of [[R*.05,"rgba(120,85,40,.95)"],[R*.032,"rgba(222,182,104,.98)"]]){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=60;i++){const u=i/60,q=-1.9-u*Math.PI*1.75,r=R*(.16-.1*u);ctx.lineTo(hx0+Math.cos(q)*r,hy0+Math.sin(q)*r)}ctx.stroke()}ctx.strokeStyle="rgba(120,85,40,.6)";ctx.lineWidth=R*.006;for(let i=1;i<9;i++){const u=i/9,q=-1.9-u*Math.PI*1.75,r=R*(.16-.1*u);ctx.beginPath();ctx.moveTo(hx0+Math.cos(q)*(r-R*.02),hy0+Math.sin(q)*(r-R*.02));ctx.lineTo(hx0+Math.cos(q)*(r+R*.02),hy0+Math.sin(q)*(r+R*.02));ctx.stroke()}ctx.fillStyle="rgba(150,120,110,.9)";ctx.beginPath();ctx.ellipse(h.x+.11*R,h.y+.12*R,.08*R,.06*R,.3,0,6.283);ctx.fill();
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(h.x+.07*R,h.y-.04*R,.028*R,0,6.283);ctx.fill();ctx.fillStyle="#111";ctx.beginPath();ctx.arc(h.x+.08*R,h.y-.04*R,.014*R,0,6.283);ctx.fill();
+ ctx.fillStyle="rgba(255,150,150,.6)";ctx.beginPath();ctx.arc(h.x+.1*R,h.y+.08*R,.03*R,0,6.283);ctx.fill();
+ ctx.restore();
+ // 글씨
+ ctx.save();ctx.globalAlpha=wS;ctx.textAlign="center";const pu=1+.03*Math.sin(t*2);ctx.fillStyle="rgba(255,214,110,.98)";ctx.font=`800 ${Math.round(R*.1*pu)}px "Malgun Gothic",sans-serif`;ctx.fillText("2027 정미년 · 붉은 양의 해",cx,cy-R*.78);
+ ctx.font=`600 ${Math.round(R*.06)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(255,235,225,.95)";ctx.fillText("새해 복 많이 받으세요",cx,cy+R*1.0);
+ ctx.font=`500 ${Math.round(R*.042)}px "Malgun Gothic",sans-serif`;ctx.fillStyle="rgba(220,235,255,.85)";ctx.fillText("모든 출동이 무사 귀소하는 한 해를 기원합니다",cx,cy+R*1.09);ctx.restore()}
 let flakes=[];
-function snowStep(x,W,H,d,dt){if(treeMix<.02){flakes.length=0;return}if(!flakes.length)flakes=Array.from({length:lowQ?60:130},()=>({x:Math.random()*W,y:Math.random()*H,r:(.8+Math.random()*2.2)*d,s:.02+Math.random()*.04,p:Math.random()*6}));
- x.fillStyle="#fff";for(const f of flakes){f.y+=f.s*dt*d*(f.r/d);f.x+=Math.sin(f.y/(40*d)+f.p)*.4*d;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.globalAlpha=.8*treeMix;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}x.globalAlpha=1}
+function snowStep(x,W,H,d,dt){const m=Math.max(wT,wS*.5);if(m<.02){flakes.length=0;return}if(!flakes.length)flakes=Array.from({length:lowQ?60:130},()=>({x:Math.random()*W,y:Math.random()*H,r:(.8+Math.random()*2.2)*d,s:.02+Math.random()*.04,p:Math.random()*6}));
+ x.fillStyle="#fff";for(const f of flakes){f.y+=f.s*dt*d*(f.r/d);f.x+=Math.sin(f.y/(40*d)+f.p)*.4*d;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.globalAlpha=.8*m;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}x.globalAlpha=1}
 let base3=[],phi=0,spin0=0,tilt=0,yawP=0;
 function startSpin(){if(RM||focus)return;const b=net.body.nodes,ids=nodes.getIds();if(!ids.length)return;
  const P=layoutPos||{};const at=i=>P[i]||b[i];
  cx=0;cy=0;for(const i of ids){cx+=at(i).x;cy+=at(i).y}cx/=ids.length;cy/=ids.length;
- let R=1;for(const i of ids)R=Math.max(R,Math.hypot(at(i).x-cx,at(i).y-cy));R*=.74;
- const order=ids.map((i,k)=>[i,Math.random()]).sort((u,v)=>u[1]-v[1]).map(u=>u[0]),rank={};order.forEach((i,k)=>rank[i]=k);const N=ids.length;
- base3=ids.map(i=>{const n=b[i],x0=at(i).x-cx,y0=at(i).y-cy,rr=Math.hypot(x0,y0),z0=Math.sqrt(Math.max(0,R*R-rr*rr))*(Math.random()<.5?-1:1)*Math.random()**.5;
-  const k=rank[i],h=Math.sqrt((k+.5)/N),tier=(h*6)%1,ang=k*2.39996,rad=h*.75*R*(.6+.45*tier)*(.85+.15*Math.random());
-  return{i,x0,y0,z0,s0:n.options.size,R,tx:rad*Math.cos(ang),ty:-1.1*R+h*1.9*R,tz:rad*Math.sin(ang)}});
+ let R=1;for(const i of ids)R=Math.max(R,Math.hypot(at(i).x-cx,at(i).y-cy));R*=.74;const N=ids.length;
+ const src=ids.map(i=>({x:at(i).x-cx,y:at(i).y-cy}));
+ const tp=assignLocal(src,samplePts(N,R,inTree,.8*R,[-1.1*R,.8*R])),sp=assignLocal(src,samplePts(N,R,inSheep,.95*R,[-.6*R,.8*R]));
+ base3=ids.map((i,k)=>{const n=b[i],x0=src[k].x,y0=src[k].y,rr=Math.hypot(x0,y0),z0=Math.sqrt(Math.max(0,R*R-rr*rr))*(Math.random()<.5?-1:1)*Math.random()**.5;
+  const T=tp[k],hh=(T.y+1.1*R)/(1.9*R),wr=treeW(Math.max(0,Math.min(1,hh)),R),tz=Math.sqrt(Math.max(0,wr*wr-T.x*T.x))*(Math.random()<.5?-1:1)*(.55+.45*Math.random());
+  const S=sp[k],dep=S.k==="body"?.34*R:S.k==="head"?.12*R:.04*R,PB=sheepParts(R).body,e=S.k==="body"?Math.min(1,Math.hypot((S.x-PB.x)/PB.rx,(S.y-PB.y)/PB.ry)):0,sz=(Math.random()*2-1)*dep*Math.sqrt(Math.max(0,1-e*e));
+  return{i,x0,y0,z0,s0:n.options.size,R,tx:T.x,ty:T.y,tz,sx:S.x,sy:S.y,sz}});
  phi=0;spin0=performance.now();pickSparks();spin=true;$("spin").hidden=false;$("tree").hidden=false;$("spin").textContent="회전 멈춤"}
 function stopSpin(){if(!spin)return;spin=false;const b=net.body.nodes;for(const q of base3){const n=b[q.i];if(n){n.options.size=q.s0;n.options.opacity=1}}$("spin").textContent="다시 돌리기";net.redraw()}
-function spin3d(t,dt){const b=net.body.nodes,e=Math.min((t-spin0)/3000,1),ee=e*e*(3-2*e);phi+=dt*(.00011+treeMix*.00012);
- treeMix+=((treeOn?1:0)-treeMix)*Math.min(1,dt/900);if(Math.abs(treeMix-(treeOn?1:0))<.002)treeMix=treeOn?1:0;setEdgesHidden(treeMix>.25);
- const m=treeMix*treeMix*(3-2*treeMix);
- const px=ptr.on?(ptr.x/$("sky").width-.5):0,py=ptr.on?(ptr.y/$("sky").height-.5):0;tilt+=(((.38+py*.5)*(1-m)+(.14+py*.12)*m)*ee-tilt)*.05;yawP+=(px*.6*ee-yawP)*.05;
+function spin3d(t,dt){const b=net.body.nodes,e=Math.min((t-spin0)/3000,1),ee=e*e*(3-2*e),k=Math.min(1,dt/900);
+ wT+=((shape==="tree"?1:0)-wT)*k;wS+=((shape==="sheep"?1:0)-wS)*k;if(wT<.002)wT=0;if(wS<.002)wS=0;if(wT>.998)wT=1;if(wS>.998)wS=1;treeMix=wT;treeOn=shape==="tree";
+ const mT=wT*wT*(3-2*wT),mS=wS*wS*(3-2*wS),mB=Math.max(0,1-mT-mS);
+ if(shape==="sheep"){const sway=.42*Math.sin(t*.0007),d=Math.atan2(Math.sin(sway-phi),Math.cos(sway-phi));phi+=d*Math.min(1,dt/600)}else phi+=dt*(.00011+mT*.00012);
+ const px=ptr.on?(ptr.x/$("sky").width-.5):0,py=ptr.on?(ptr.y/$("sky").height-.5):0;tilt+=(((.38+py*.5)*mB+(.14+py*.12)*mT+(.1+py*.1)*mS)*ee-tilt)*.05;yawP+=(px*.6*ee-yawP)*.05;
  const a=phi+yawP,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tilt),st=Math.sin(tilt);
- for(const q of base3){const n=b[q.i];if(!n)continue;const X=q.x0+(q.tx-q.x0)*m,Yy=q.y0+(q.ty-q.y0)*m,z0=q.z0*ee*(1-m)+q.tz*m,x1=X*ca+z0*sa,z1=-X*sa+z0*ca,y2=Yy*ct-z1*st,z2=Yy*st+z1*ct,D=q.R*3,p=D/(D-z2);
-  n.x=cx+x1*p;n.y=cy+y2*p;const dep=Math.max(0,Math.min(1,(z2/q.R+1)/2));n.options.size=q.s0*(.7+.6*dep*ee+(1-ee)*.3)*(1-.25*m);n.options.opacity=1-ee*(.6-.6*dep)*(1-.4*m)}
+ for(const q of base3){const n=b[q.i];if(!n)continue;const X=q.x0*mB+q.tx*mT+q.sx*mS,Yy=q.y0*mB+q.ty*mT+q.sy*mS,z0=q.z0*ee*mB+q.tz*mT+q.sz*mS,x1=X*ca+z0*sa,z1=-X*sa+z0*ca,y2=Yy*ct-z1*st,z2=Yy*st+z1*ct,D=q.R*3,p=D/(D-z2);
+  n.x=cx+x1*p;n.y=cy+y2*p;const dep=Math.max(0,Math.min(1,(z2/q.R+1)/2)),sh=Math.max(mT,mS);n.options.size=q.s0*(.7+.6*dep*ee+(1-ee)*.3)*(1-.25*sh);n.options.opacity=1-ee*(.6-.6*dep)*(1-.4*sh)}
  net.redraw()}
 let skyT=0,netCost=10,frameE=16,lowQ=false,lastF=0;
 function loop(t){if(lastF){frameE=frameE*.95+Math.min(t-lastF,200)*.05;if(!lowQ&&frameE>45&&t>6000){lowQ=true;deep.length=Math.round(deep.length*.5)}}lastF=t;
@@ -371,13 +403,13 @@ fetch("graph.json").then(r=>r.json()).then(g=>{
  G=g;for(const n of G.nodes)N[n.id]=n;for(const e of G.edges){(OUT[e.s]??=[]).push(e);(IN[e.t]??=[]).push(e)}
  $("wait").remove();nodes=new vis.DataSet();edges=new vis.DataSet();
  net=new vis.Network($("vn"),{nodes,edges},{interaction:{hover:true,tooltipDelay:120},edges:{smooth:false},physics:{solver:"forceAtlas2Based",forceAtlas2Based:{gravitationalConstant:-38,springLength:70,avoidOverlap:.3},stabilization:{iterations:160}}});
- net.on("stabilizationIterationsDone",()=>{net.setOptions({physics:{enabled:false}});layoutPos=net.getPositions();if(!introDone){introDone=true;startSpin();if(new Date().getMonth()===11)setTimeout(()=>{if(spin&&!userTouched&&!treeOn)toggleTree()},4500)}});
- net.on("beforeDrawing",drawTree);net.on("afterDrawing",c=>{sparkle(c);ripple(c);hoverGlow(c)});net.on("hoverNode",e=>{hov=e.node});net.on("blurNode",()=>{hov=null;net.redraw()});
+ net.on("stabilizationIterationsDone",()=>{net.setOptions({physics:{enabled:false}});layoutPos=net.getPositions();if(!introDone){introDone=true;startSpin();const D0=new Date(),mo=D0.getMonth(),dd=D0.getDate(),auto=mo===11&&dd<=25?"tree":(mo===11||mo===0||(mo===1&&dd<=15))?"sheep":null;if(auto)setTimeout(()=>{if(spin&&!userTouched&&shape==="ball")setShape(auto)},4500)}});
+ net.on("beforeDrawing",c=>{drawTree(c);drawSheep(c)});net.on("afterDrawing",c=>{sparkle(c);ripple(c);hoverGlow(c)});net.on("hoverNode",e=>{hov=e.node});net.on("blurNode",()=>{hov=null;net.redraw()});
  addEventListener("pointermove",ptrMove,{passive:true});$("vtip").addEventListener("pointerenter",()=>{tipHoverEl=true});$("vtip").addEventListener("pointerleave",()=>{tipHoverEl=false});
  addEventListener("pointerdown",e=>{if($("vtip").contains(e.target))return;const f=vehHit(e.clientX,e.clientY);if(f){showTip(f,e.clientX,e.clientY);if(e.pointerType!=="mouse")ptr.on=false}else if(tipF&&e.pointerType!=="mouse")hideTip()},true);document.addEventListener("pointerout",e=>{if(!e.relatedTarget)ptr.on=false});countUp();
  $("net").addEventListener("pointerdown",e=>{if(e.target.id!=="spin"&&e.target.id!=="tree"){userTouched=true;stopSpin()}},true);$("net").addEventListener("wheel",stopSpin,{passive:true});
- $("spin").addEventListener("click",()=>spin?stopSpin():startSpin());$("tree").addEventListener("click",toggleTree);
-window.__kg=()=>({tipF,VEH,nodes,net,spin,hov,ptr,flyers,lowQ,frameE,treeOn,treeMix,edgesHid});
+ $("spin").addEventListener("click",()=>spin?stopSpin():startSpin());$("tree").addEventListener("click",cycleShape);
+window.__kg=()=>({shape,wT,wS,tipF,VEH,nodes,net,spin,hov,ptr,flyers,lowQ,frameE,treeOn,treeMix,edgesHid});
  skyInit();addEventListener("resize",skyInit);requestAnimationFrame(loop);
  net.on("click",p=>{if(p.nodes[0])show(p.nodes[0])});
  build();
