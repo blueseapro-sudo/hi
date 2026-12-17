@@ -1,5 +1,5 @@
-# 소방 지식그래프(Fire-KG) v2 — 2026-12-17
-# 대상: 구조·구급·화재진압·예방·홍보·행정·상황관리 특수시책 700건 + 소방업무분류체계 19파트
+# 소방 지식그래프(Fire-KG) v3 — 2026-12-17
+# 대상: 특수시책 700건 + 소방업무분류체계 19파트 + 단위업무 154개
 @prefix fk: <http://example.org/fire-kg#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -16,6 +16,7 @@ fk:SpecialPolicy a owl:Class ; rdfs:label "특수시책"@ko .
 fk:PrecedentActor a owl:Class ; rdfs:label "선행기관"@ko .
 fk:RegionalFeature a owl:Class ; rdfs:label "전남광주특성"@ko .
 fk:AITechnique a owl:Class ; rdfs:label "AI기술"@ko .
+fk:UnitTask a owl:Class ; rdfs:label "단위업무"@ko .
 fk:belongsTo a owl:ObjectProperty ; rdfs:label "속함"@ko .
 fk:basedOnLaw a owl:ObjectProperty ; rdfs:label "근거법령"@ko .
 fk:relatedPart a owl:ObjectProperty ; rdfs:label "연관파트"@ko .
@@ -29,6 +30,7 @@ fk:usesTechnique a owl:ObjectProperty ; rdfs:label "AI기술"@ko .
 fk:hasPrecedent a owl:ObjectProperty ; rdfs:label "선행사례"@ko .
 fk:refersTo a owl:ObjectProperty ; rdfs:label "참고사례"@ko .
 fk:ledBy a owl:ObjectProperty ; rdfs:label "추진주체"@ko .
+fk:appliesToTask a owl:ObjectProperty ; rdfs:label "해당업무"@ko .
 fk:score a owl:DatatypeProperty .
 fk:creativity a owl:DatatypeProperty .
 fk:rank a owl:DatatypeProperty .
@@ -6790,6 +6792,468 @@ fk:n533aec8381ed99a9eab480eba6ac3a414920ec8aa4ed94bcecbba4203131 a fk:SpecialPol
     fk:category "다매체신고"@ko ;
     fk:evidence "SKT 누구 긴급 SOS — 소방청 연계 구조 500건 돌파"@ko ;
     fk:description "AI 스피커 \"119 불러줘\" 신고를 위치와 함께 접수"@ko .
+fk:n553a55303031 a fk:UnitTask ;
+    rdfs:label "주요업무계획 수립"@ko ;
+    fk:description "연간 업무계획·시책 수립과 추진상황 점검"@ko .
+fk:n553a55303032 a fk:UnitTask ;
+    rdfs:label "지시사항·현안 관리"@ko ;
+    fk:description "기관장 지시사항 등록·이행 점검"@ko .
+fk:n553a55303033 a fk:UnitTask ;
+    rdfs:label "정부·시도 합동평가 대응"@ko ;
+    fk:description "정부합동평가·시도 평가 지표 실적 관리"@ko .
+fk:n553a55303034 a fk:UnitTask ;
+    rdfs:label "성과관리·성과평가"@ko ;
+    fk:description "성과계약·부서 성과평가 운영"@ko .
+fk:n553a55303035 a fk:UnitTask ;
+    rdfs:label "조직·정원 관리"@ko ;
+    fk:description "조직진단, 정원 산정, 직제 개정"@ko .
+fk:n553a55303036 a fk:UnitTask ;
+    rdfs:label "사무분장·위임전결 관리"@ko ;
+    fk:description "사무분장표·위임전결규정 정비"@ko .
+fk:n553a55303037 a fk:UnitTask ;
+    rdfs:label "소방력 기준 관리"@ko ;
+    fk:description "소방력 기준 대비 인력·장비 확보율 관리"@ko .
+fk:n553a55303038 a fk:UnitTask ;
+    rdfs:label "법령·자치법규 관리"@ko ;
+    fk:description "소관 법령·조례·규칙 제·개정"@ko .
+fk:n553a55303039 a fk:UnitTask ;
+    rdfs:label "규제개선·적극행정"@ko ;
+    fk:description "규제 발굴·개선, 적극행정 사례 관리"@ko .
+fk:n553a55303130 a fk:UnitTask ;
+    rdfs:label "정부혁신·제안제도"@ko ;
+    fk:description "혁신과제 발굴, 직원 제안 심사"@ko .
+fk:n553a55303131 a fk:UnitTask ;
+    rdfs:label "국회·의회 대응"@ko ;
+    fk:description "요구자료 작성, 질의 답변"@ko .
+fk:n553a55303132 a fk:UnitTask ;
+    rdfs:label "정책연구·연구용역"@ko ;
+    fk:description "연구용역 발주·성과 관리"@ko .
+fk:n553a55303133 a fk:UnitTask ;
+    rdfs:label "국제협력"@ko ;
+    fk:description "해외 소방기관 교류·국외연수"@ko .
+fk:n553a55303134 a fk:UnitTask ;
+    rdfs:label "민원관리 총괄"@ko ;
+    fk:description "민원 접수·처리 기한·만족도 관리"@ko .
+fk:n553a55303135 a fk:UnitTask ;
+    rdfs:label "소송·행정심판"@ko ;
+    fk:description "행정심판·소송 대응"@ko .
+fk:n553a55303136 a fk:UnitTask ;
+    rdfs:label "데이터기반행정·공공데이터"@ko ;
+    fk:description "데이터 개방·데이터기반행정 실태평가"@ko .
+fk:n553a55303137 a fk:UnitTask ;
+    rdfs:label "인사운영(전보·승진)"@ko ;
+    fk:description "전보, 승진심사, 근무지 배치"@ko .
+fk:n553a55303138 a fk:UnitTask ;
+    rdfs:label "채용·시험"@ko ;
+    fk:description "신규채용·승진시험 시행"@ko .
+fk:n553a55303139 a fk:UnitTask ;
+    rdfs:label "근무성적·경력평정"@ko ;
+    fk:description "근무성적평정·경력평정·가점 관리"@ko .
+fk:n553a55303230 a fk:UnitTask ;
+    rdfs:label "복무·근태 관리"@ko ;
+    fk:description "교대근무, 초과근무, 휴가 관리"@ko .
+fk:n553a55303231 a fk:UnitTask ;
+    rdfs:label "급여·수당"@ko ;
+    fk:description "급여·각종 수당 지급"@ko .
+fk:n553a55303232 a fk:UnitTask ;
+    rdfs:label "징계·공직기강"@ko ;
+    fk:description "징계 처리, 기강 점검"@ko .
+fk:n553a55303233 a fk:UnitTask ;
+    rdfs:label "상훈·표창"@ko ;
+    fk:description "정부포상·표창 공적 심사"@ko .
+fk:n553a55303234 a fk:UnitTask ;
+    rdfs:label "교육훈련 관리"@ko ;
+    fk:description "직무교육·자격 갱신·이수 관리"@ko .
+fk:n553a55303235 a fk:UnitTask ;
+    rdfs:label "신규임용자 적응·멘토링"@ko ;
+    fk:description "신규 대원 실무 적응 지원"@ko .
+fk:n553a55303236 a fk:UnitTask ;
+    rdfs:label "퇴직·연금·노하우 관리"@ko ;
+    fk:description "퇴직 절차, 경험 전수"@ko .
+fk:n553a55303237 a fk:UnitTask ;
+    rdfs:label "겸직·외부강의 관리"@ko ;
+    fk:description "겸직허가, 외부강의 신고"@ko .
+fk:n553a55303238 a fk:UnitTask ;
+    rdfs:label "사회복무요원·의무소방 운영"@ko ;
+    fk:description "사회복무요원 복무 관리"@ko .
+fk:n553a55303239 a fk:UnitTask ;
+    rdfs:label "예산 편성"@ko ;
+    fk:description "세입·세출 예산 편성, 국비 신청"@ko .
+fk:n553a55303330 a fk:UnitTask ;
+    rdfs:label "예산 집행·관리"@ko ;
+    fk:description "품의·지출·집행률 관리"@ko .
+fk:n553a55303331 a fk:UnitTask ;
+    rdfs:label "회계·지출결의"@ko ;
+    fk:description "지출결의, 증빙 검토"@ko .
+fk:n553a55303332 a fk:UnitTask ;
+    rdfs:label "업무추진비 관리"@ko ;
+    fk:description "업무추진비 집행·공개"@ko .
+fk:n553a55303333 a fk:UnitTask ;
+    rdfs:label "결산"@ko ;
+    fk:description "세입세출 결산, 성과보고서"@ko .
+fk:n553a55303334 a fk:UnitTask ;
+    rdfs:label "국고보조금 관리·정산"@ko ;
+    fk:description "보조사업 교부·정산"@ko .
+fk:n553a55303335 a fk:UnitTask ;
+    rdfs:label "계약(물품·용역·공사)"@ko ;
+    fk:description "계약방법 결정, 계약 체결·관리"@ko .
+fk:n553a55303336 a fk:UnitTask ;
+    rdfs:label "물품 관리"@ko ;
+    fk:description "물품 취득·처분·재물조사"@ko .
+fk:n553a55303337 a fk:UnitTask ;
+    rdfs:label "청사 관리·공사"@ko ;
+    fk:description "청사 시설 유지보수, 공사 감독"@ko .
+fk:n553a55303338 a fk:UnitTask ;
+    rdfs:label "공유재산 관리"@ko ;
+    fk:description "재산대장·관리계획"@ko .
+fk:n553a55303339 a fk:UnitTask ;
+    rdfs:label "소방장비 구매·보강"@ko ;
+    fk:description "장비 보강계획, 통합구매"@ko .
+fk:n553a55303430 a fk:UnitTask ;
+    rdfs:label "소방차량 관리·정비"@ko ;
+    fk:description "차량 점검·정비·내용연수 관리"@ko .
+fk:n553a55303431 a fk:UnitTask ;
+    rdfs:label "개인보호장비 관리"@ko ;
+    fk:description "방화복·공기호흡기 점검·교체"@ko .
+fk:n553a55303432 a fk:UnitTask ;
+    rdfs:label "장비 점검·검사"@ko ;
+    fk:description "장비 일상점검·정기검사"@ko .
+fk:n553a55303433 a fk:UnitTask ;
+    rdfs:label "장비 통계·통합관리시스템"@ko ;
+    fk:description "장비 통합관리시스템 입력·통계"@ko .
+fk:n553a55303434 a fk:UnitTask ;
+    rdfs:label "정보화 계획·정보시스템 운영"@ko ;
+    fk:description "정보화 계획, 행정정보시스템 운영"@ko .
+fk:n553a55303435 a fk:UnitTask ;
+    rdfs:label "정보보안·개인정보보호"@ko ;
+    fk:description "보안 점검, 개인정보 관리"@ko .
+fk:n553a55303436 a fk:UnitTask ;
+    rdfs:label "무선통신·재난안전통신망"@ko ;
+    fk:description "무전망·PS-LTE 운영, 음영 관리"@ko .
+fk:n553a55303437 a fk:UnitTask ;
+    rdfs:label "소방표준정보시스템"@ko ;
+    fk:description "표준시스템 운영·기술 지원"@ko .
+fk:n553a55303438 a fk:UnitTask ;
+    rdfs:label "통계·연보"@ko ;
+    fk:description "소방행정통계·연보 발간"@ko .
+fk:n553a55303439 a fk:UnitTask ;
+    rdfs:label "자체감사"@ko ;
+    fk:description "소속기관 종합·특정 감사"@ko .
+fk:n553a55303530 a fk:UnitTask ;
+    rdfs:label "청렴·부패방지"@ko ;
+    fk:description "청렴도 향상, 부패방지 대책"@ko .
+fk:n553a55303531 a fk:UnitTask ;
+    rdfs:label "재산등록·선물신고"@ko ;
+    fk:description "재산등록, 선물·이해충돌 신고"@ko .
+fk:n553a55303532 a fk:UnitTask ;
+    rdfs:label "현장지휘 실태 점검"@ko ;
+    fk:description "현장지휘·대응 실태 점검"@ko .
+fk:n553a55303533 a fk:UnitTask ;
+    rdfs:label "공직기강·복무감찰"@ko ;
+    fk:description "복무 감찰, 기강 점검"@ko .
+fk:n553a55303534 a fk:UnitTask ;
+    rdfs:label "보건안전 계획"@ko ;
+    fk:description "보건안전·복지 기본계획 시행"@ko .
+fk:n553a55303535 a fk:UnitTask ;
+    rdfs:label "현장 안전관리·안전사고 조사"@ko ;
+    fk:description "대원 안전사고 조사·재발 방지"@ko .
+fk:n553a55303536 a fk:UnitTask ;
+    rdfs:label "건강검진·특수건강진단"@ko ;
+    fk:description "특수건강진단, 사후관리"@ko .
+fk:n553a55303537 a fk:UnitTask ;
+    rdfs:label "심리지원·PTSD 관리"@ko ;
+    fk:description "트라우마 상담·심리 회복 지원"@ko .
+fk:n553a55303538 a fk:UnitTask ;
+    rdfs:label "재해보상·공상 지원"@ko ;
+    fk:description "공무상 재해 인정·보상 지원"@ko .
+fk:n553a55303539 a fk:UnitTask ;
+    rdfs:label "복제·피복 관리"@ko ;
+    fk:description "근무복·기동복 지급"@ko .
+fk:n553a55303630 a fk:UnitTask ;
+    rdfs:label "폭염·한파 대원 보호"@ko ;
+    fk:description "현장 대원 휴식·온열 관리"@ko .
+fk:n553a55303631 a fk:UnitTask ;
+    rdfs:label "직장협의회·노조"@ko ;
+    fk:description "직장협의회·노조 협의"@ko .
+fk:n553a55303632 a fk:UnitTask ;
+    rdfs:label "소방공무원 교육훈련 계획"@ko ;
+    fk:description "교육훈련 기본계획 수립"@ko .
+fk:n553a55303633 a fk:UnitTask ;
+    rdfs:label "직장·현장훈련"@ko ;
+    fk:description "센터별 직장훈련·현장적응훈련"@ko .
+fk:n553a55303634 a fk:UnitTask ;
+    rdfs:label "소방학교 교육"@ko ;
+    fk:description "신임·경력·전문교육 과정 운영"@ko .
+fk:n553a55303635 a fk:UnitTask ;
+    rdfs:label "전문자격·인증(인명구조사 등)"@ko ;
+    fk:description "인명구조사·화재조사관 등 자격 관리"@ko .
+fk:n553a55303636 a fk:UnitTask ;
+    rdfs:label "소방기술경연대회"@ko ;
+    fk:description "기술경연대회 선발·출전"@ko .
+fk:n553a55303637 a fk:UnitTask ;
+    rdfs:label "교육훈련 평가·이력 관리"@ko ;
+    fk:description "훈련 이수·평가 기록"@ko .
+fk:n553a55303638 a fk:UnitTask ;
+    rdfs:label "119신고 접수"@ko ;
+    fk:description "신고 접수·위치 확인·긴급도 판단"@ko .
+fk:n553a55303639 a fk:UnitTask ;
+    rdfs:label "출동 지령·소방력 배치"@ko ;
+    fk:description "출동대 편성·지령, 공백 관리"@ko .
+fk:n553a55303730 a fk:UnitTask ;
+    rdfs:label "위치 확인·위치정보"@ko ;
+    fk:description "개인위치정보 조회, 위치 추정"@ko .
+fk:n553a55303731 a fk:UnitTask ;
+    rdfs:label "구급상황관리센터"@ko ;
+    fk:description "의료상담·응급처치 지도"@ko .
+fk:n553a55303732 a fk:UnitTask ;
+    rdfs:label "재난정보 수집·전파"@ko ;
+    fk:description "재난정보 수집·관계기관 전파"@ko .
+fk:n553a55303733 a fk:UnitTask ;
+    rdfs:label "상황보고"@ko ;
+    fk:description "상황보고서 작성·보고"@ko .
+fk:n553a55303734 a fk:UnitTask ;
+    rdfs:label "상황실 운영·품질관리"@ko ;
+    fk:description "상황요원 교육·접수 품질 관리"@ko .
+fk:n553a55303735 a fk:UnitTask ;
+    rdfs:label "다매체·취약계층 신고"@ko ;
+    fk:description "문자·영상 신고, 외국인·장애인 신고"@ko .
+fk:n553a55303736 a fk:UnitTask ;
+    rdfs:label "화재진압 기본계획·전술"@ko ;
+    fk:description "진압 전술·대응 매뉴얼 운영"@ko .
+fk:n553a55303737 a fk:UnitTask ;
+    rdfs:label "현장지휘·대응단계"@ko ;
+    fk:description "대응단계 발령, 현장지휘"@ko .
+fk:n553a55303738 a fk:UnitTask ;
+    rdfs:label "긴급구조통제단 운영"@ko ;
+    fk:description "통제단 가동·운영"@ko .
+fk:n553a55303739 a fk:UnitTask ;
+    rdfs:label "긴급구조종합훈련"@ko ;
+    fk:description "긴급구조기관·지원기관 합동훈련"@ko .
+fk:n553a55303830 a fk:UnitTask ;
+    rdfs:label "긴급구조대응계획 수립"@ko ;
+    fk:description "기능별·재난유형별 대응계획"@ko .
+fk:n553a55303831 a fk:UnitTask ;
+    rdfs:label "재난현장 표준작전절차(SOP)"@ko ;
+    fk:description "SOP 운영·현장 적용"@ko .
+fk:n553a55303832 a fk:UnitTask ;
+    rdfs:label "시기별 안전대책"@ko ;
+    fk:description "특별경계근무, 시기별 소방안전대책"@ko .
+fk:n553a55303833 a fk:UnitTask ;
+    rdfs:label "대형 행사 소방안전대책"@ko ;
+    fk:description "축제·국제행사 소방안전 관리"@ko .
+fk:n553a55303834 a fk:UnitTask ;
+    rdfs:label "소방력 동원·광역 응원"@ko ;
+    fk:description "전국·광역 소방력 동원"@ko .
+fk:n553a55303835 a fk:UnitTask ;
+    rdfs:label "특수시설 화재대응(문화재·지하철)"@ko ;
+    fk:description "특수시설 대응전략·훈련"@ko .
+fk:n553a55303836 a fk:UnitTask ;
+    rdfs:label "소방용수·소방통로 관리"@ko ;
+    fk:description "소화전 점검, 진입곤란지역 관리"@ko .
+fk:n553a55303837 a fk:UnitTask ;
+    rdfs:label "산불 대응"@ko ;
+    fk:description "산불 진화 지원·민가 보호"@ko .
+fk:n553a55303838 a fk:UnitTask ;
+    rdfs:label "특수화재(전기차·ESS·태양광)"@ko ;
+    fk:description "전기차·배터리 화재 대응"@ko .
+fk:n553a55303839 a fk:UnitTask ;
+    rdfs:label "화재진압활동 기록"@ko ;
+    fk:description "화재진압활동일지 작성"@ko .
+fk:n553a55303930 a fk:UnitTask ;
+    rdfs:label "화재조사·감식"@ko ;
+    fk:description "발화원인 조사·감식"@ko .
+fk:n553a55303931 a fk:UnitTask ;
+    rdfs:label "화재통계·국가화재정보시스템"@ko ;
+    fk:description "화재조사서 입력·통계 분석"@ko .
+fk:n553a55303932 a fk:UnitTask ;
+    rdfs:label "소방특별사법경찰"@ko ;
+    fk:description "소방사범 수사"@ko .
+fk:n553a55303933 a fk:UnitTask ;
+    rdfs:label "화재피해 복구 지원"@ko ;
+    fk:description "피해 주민 지원·연계"@ko .
+fk:n553a55303934 a fk:UnitTask ;
+    rdfs:label "구조 기본계획"@ko ;
+    fk:description "구조·구급 집행계획"@ko .
+fk:n553a55303935 a fk:UnitTask ;
+    rdfs:label "일반 구조출동"@ko ;
+    fk:description "교통사고·승강기·고립 구조"@ko .
+fk:n553a55303936 a fk:UnitTask ;
+    rdfs:label "수난구조·물놀이 안전"@ko ;
+    fk:description "119시민수상구조대, 수난 대응"@ko .
+fk:n553a55303937 a fk:UnitTask ;
+    rdfs:label "산악구조"@ko ;
+    fk:description "산악구조·실종자 수색"@ko .
+fk:n553a55303938 a fk:UnitTask ;
+    rdfs:label "붕괴·특수구조(USAR)"@ko ;
+    fk:description "붕괴·도시탐색구조"@ko .
+fk:n553a55303939 a fk:UnitTask ;
+    rdfs:label "화생방·테러 대응"@ko ;
+    fk:description "대테러 인명구조·화생방 방호"@ko .
+fk:n553a55313030 a fk:UnitTask ;
+    rdfs:label "생활안전 출동(벌집·동물·잠금)"@ko ;
+    fk:description "벌집 제거·동물 포획·문 개방"@ko .
+fk:n553a55313031 a fk:UnitTask ;
+    rdfs:label "자살방지 긴급대응"@ko ;
+    fk:description "자살 시도 긴급 대응"@ko .
+fk:n553a55313032 a fk:UnitTask ;
+    rdfs:label "구조활동 기록"@ko ;
+    fk:description "구조활동일지 작성·분석"@ko .
+fk:n553a55313033 a fk:UnitTask ;
+    rdfs:label "구조장비 관리"@ko ;
+    fk:description "구조장비 점검"@ko .
+fk:n553a55313034 a fk:UnitTask ;
+    rdfs:label "구급출동·응급처치"@ko ;
+    fk:description "현장 응급처치·이송"@ko .
+fk:n553a55313035 a fk:UnitTask ;
+    rdfs:label "심정지 대응"@ko ;
+    fk:description "CPR·전화 지도"@ko .
+fk:n553a55313036 a fk:UnitTask ;
+    rdfs:label "병원 선정·이송"@ko ;
+    fk:description "이송병원 선정·수용 확인"@ko .
+fk:n553a55313037 a fk:UnitTask ;
+    rdfs:label "구급 품질관리·평가"@ko ;
+    fk:description "구급서비스 품질 평가·환류"@ko .
+fk:n553a55313038 a fk:UnitTask ;
+    rdfs:label "구급대원 교육"@ko ;
+    fk:description "구급대원 양성·보수교육"@ko .
+fk:n553a55313039 a fk:UnitTask ;
+    rdfs:label "구급장비·의약품 관리"@ko ;
+    fk:description "구급장비·의약품 재고 관리"@ko .
+fk:n553a55313130 a fk:UnitTask ;
+    rdfs:label "감염관리"@ko ;
+    fk:description "구급대원 감염 방지"@ko .
+fk:n553a55313131 a fk:UnitTask ;
+    rdfs:label "도서·산간 이송"@ko ;
+    fk:description "섬·산간 응급환자 이송"@ko .
+fk:n553a55313132 a fk:UnitTask ;
+    rdfs:label "구급지도의사 운영"@ko ;
+    fk:description "구급지도의사·공중보건의 운영"@ko .
+fk:n553a55313133 a fk:UnitTask ;
+    rdfs:label "화재안전조사"@ko ;
+    fk:description "특정소방대상물 화재안전조사"@ko .
+fk:n553a55313134 a fk:UnitTask ;
+    rdfs:label "건축허가 동의·소방시설 착공·완공"@ko ;
+    fk:description "건축허가 동의, 착공신고, 완공검사"@ko .
+fk:n553a55313135 a fk:UnitTask ;
+    rdfs:label "소방안전관리자 지도"@ko ;
+    fk:description "안전관리자 선임·업무 지도"@ko .
+fk:n553a55313136 a fk:UnitTask ;
+    rdfs:label "자체점검 관리"@ko ;
+    fk:description "자체점검 결과 접수·이행 확인"@ko .
+fk:n553a55313137 a fk:UnitTask ;
+    rdfs:label "다중이용업소 안전관리"@ko ;
+    fk:description "다중이용업 완비증명·안전점검"@ko .
+fk:n553a55313138 a fk:UnitTask ;
+    rdfs:label "주택용 소방시설 보급"@ko ;
+    fk:description "소화기·감지기 보급"@ko .
+fk:n553a55313139 a fk:UnitTask ;
+    rdfs:label "취약계층 화재예방"@ko ;
+    fk:description "노인·장애인 등 화재예방"@ko .
+fk:n553a55313230 a fk:UnitTask ;
+    rdfs:label "화재예방강화지구·특별관리대상물"@ko ;
+    fk:description "강화지구 지정·관리"@ko .
+fk:n553a55313231 a fk:UnitTask ;
+    rdfs:label "겨울철 화재예방대책"@ko ;
+    fk:description "겨울철 화재예방 종합대책"@ko .
+fk:n553a55313232 a fk:UnitTask ;
+    rdfs:label "공장·창고·산단 안전"@ko ;
+    fk:description "물류창고·산단 화재 예방"@ko .
+fk:n553a55313233 a fk:UnitTask ;
+    rdfs:label "농어촌 화재예방"@ko ;
+    fk:description "비닐하우스·축사 화재예방"@ko .
+fk:n553a55313234 a fk:UnitTask ;
+    rdfs:label "방염 관리"@ko ;
+    fk:description "방염 대상 확인·지도"@ko .
+fk:n553a55313235 a fk:UnitTask ;
+    rdfs:label "화재위험평가·빅데이터 예측"@ko ;
+    fk:description "화재위험 분석·예측"@ko .
+fk:n553a55313236 a fk:UnitTask ;
+    rdfs:label "위험물시설 허가·검사"@ko ;
+    fk:description "제조소 등 설치허가·완공검사"@ko .
+fk:n553a55313237 a fk:UnitTask ;
+    rdfs:label "위험물 안전점검·단속"@ko ;
+    fk:description "위험물시설 점검·불법 단속"@ko .
+fk:n553a55313238 a fk:UnitTask ;
+    rdfs:label "유해화학물질 사고 대응"@ko ;
+    fk:description "화학사고 대응·정보 제공"@ko .
+fk:n553a55313239 a fk:UnitTask ;
+    rdfs:label "석유화학단지 안전"@ko ;
+    fk:description "산단 위험물 안전관리 계획"@ko .
+fk:n553a55313330 a fk:UnitTask ;
+    rdfs:label "소방안전교육"@ko ;
+    fk:description "어린이·노인·시민 안전교육"@ko .
+fk:n553a55313331 a fk:UnitTask ;
+    rdfs:label "소방안전체험관 운영"@ko ;
+    fk:description "체험관·체험교육 운영"@ko .
+fk:n553a55313332 a fk:UnitTask ;
+    rdfs:label "불조심 강조의 달·안전문화 행사"@ko ;
+    fk:description "불조심 강조의 달 행사"@ko .
+fk:n553a55313333 a fk:UnitTask ;
+    rdfs:label "대국민 홍보·언론"@ko ;
+    fk:description "보도자료, 언론 대응"@ko .
+fk:n553a55313334 a fk:UnitTask ;
+    rdfs:label "SNS·영상 소통"@ko ;
+    fk:description "SNS·유튜브 운영"@ko .
+fk:n553a55313335 a fk:UnitTask ;
+    rdfs:label "외국인·다문화 안전"@ko ;
+    fk:description "외국인 119 이용·안전문화"@ko .
+fk:n553a55313336 a fk:UnitTask ;
+    rdfs:label "한국119청소년단"@ko ;
+    fk:description "청소년단 지도·지원"@ko .
+fk:n553a55313337 a fk:UnitTask ;
+    rdfs:label "생활안전사고 분석·예방"@ko ;
+    fk:description "생활안전사고 분석·저감대책"@ko .
+fk:n553a55313338 a fk:UnitTask ;
+    rdfs:label "소방헬기 운항·항공구조"@ko ;
+    fk:description "헬기 구조·구급·산불 진화"@ko .
+fk:n553a55313339 a fk:UnitTask ;
+    rdfs:label "항공 안전관리·운항관제"@ko ;
+    fk:description "항공 안전점검·운항관제"@ko .
+fk:n553a55313430 a fk:UnitTask ;
+    rdfs:label "소방드론 운영"@ko ;
+    fk:description "드론 수색·현장 영상"@ko .
+fk:n553a55313431 a fk:UnitTask ;
+    rdfs:label "드론 조종자 교육·자격"@ko ;
+    fk:description "드론 조종자 양성·자격 관리"@ko .
+fk:n553a55313432 a fk:UnitTask ;
+    rdfs:label "소방산업 육성"@ko ;
+    fk:description "소방산업 진흥·기업 지원"@ko .
+fk:n553a55313433 a fk:UnitTask ;
+    rdfs:label "소방용품 형식승인·품질"@ko ;
+    fk:description "소방용품 품질관리"@ko .
+fk:n553a55313434 a fk:UnitTask ;
+    rdfs:label "소방시설업 관리"@ko ;
+    fk:description "소방시설업 등록·지도"@ko .
+fk:n553a55313435 a fk:UnitTask ;
+    rdfs:label "소방시설관리업·관리사"@ko ;
+    fk:description "관리업 등록·지도"@ko .
+fk:n553a55313436 a fk:UnitTask ;
+    rdfs:label "소방기술 연구개발(R&D)"@ko ;
+    fk:description "R&D 과제 발굴·실증"@ko .
+fk:n553a55313437 a fk:UnitTask ;
+    rdfs:label "의용소방대 운영"@ko ;
+    fk:description "의용소방대 조직·활동 지원"@ko .
+fk:n553a55313438 a fk:UnitTask ;
+    rdfs:label "자율방재단·민간 협력"@ko ;
+    fk:description "이장·자율방재단·민간 자원 연계"@ko .
+fk:n553a55313439 a fk:UnitTask ;
+    rdfs:label "119안심콜·취약계층 연계"@ko ;
+    fk:description "안심콜 등록·연계"@ko .
+fk:n553a55313530 a fk:UnitTask ;
+    rdfs:label "유관기관 협력(경찰·지자체·병원)"@ko ;
+    fk:description "공동대응·협약"@ko .
+fk:n553a55313531 a fk:UnitTask ;
+    rdfs:label "AI·디지털 전환 추진"@ko ;
+    fk:description "AI 과제 발굴·AX 추진"@ko .
+fk:n553a55313532 a fk:UnitTask ;
+    rdfs:label "빅데이터 분석·활용"@ko ;
+    fk:description "소방 빅데이터 분석·개방"@ko .
+fk:n553a55313533 a fk:UnitTask ;
+    rdfs:label "AI 활용 교육·역량"@ko ;
+    fk:description "직원 AI 활용 교육"@ko .
+fk:n553a55313534 a fk:UnitTask ;
+    rdfs:label "AI 서비스 개발·보안검증"@ko ;
+    fk:description "자체 AI 서비스 개발·보안성 검토"@ko .
 fk:n503a503031 fk:belongsTo fk:n473a41 .
 fk:n503a503031 fk:basedOnLaw fk:n4c3aec868cebb0a9eab8b0ebb3b8ebb295 .
 fk:n503a503031 fk:basedOnLaw fk:n4c3aec868cebb0a9ecb2adeab3bc20eab7b820ec868cec868deab8b0eab4 .
@@ -9718,3 +10182,961 @@ fk:n433aec8381ed99a9eab480eba6ac3aec9eaceb829ceca095ebb3b4 fk:inDomain fk:n4b3ae
 fk:n433aec8381ed99a9eab480eba6ac3aeab5aceab889ec8381eb8bb4 fk:inDomain fk:n4b3aec8381ed99a9eab480eba6ac .
 fk:n433aec8381ed99a9eab480eba6ac3aed86b5ed95a9ec8381ed99a9ec8ba4 fk:inDomain fk:n4b3aec8381ed99a9eab480eba6ac .
 fk:n433aec8381ed99a9eab480eba6ac3aeb8db0ec9db4ed84b0c2b7ed9288ec fk:inDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n553a55303031 fk:belongsTo fk:n503a503031 .
+fk:n533aed9689eca0953aec9785ebacb4eab384ed9a8dc2b7ec84b1eab3bceb fk:appliesToTask fk:n553a55303031 .
+fk:n533aed9689eca0953aec868cebb0a920415820eab3bceca09c20eab480eb fk:appliesToTask fk:n553a55303031 .
+fk:n533aed9689eca0953aeab2b0ec82b020ec9e90eba38c20414920ec9e90eb fk:appliesToTask fk:n553a55303031 .
+fk:n553a55303032 fk:belongsTo fk:n503a503031 .
+fk:n553a55303033 fk:belongsTo fk:n503a503031 .
+fk:n533aed9689eca0953aeca095ebb680ed95a9eb8f99ed8f89eab08020eca7 fk:appliesToTask fk:n553a55303033 .
+fk:n553a55303034 fk:belongsTo fk:n503a503031 .
+fk:n553a55303035 fk:belongsTo fk:n503a503031 .
+fk:n533aed9689eca0953aed86b5ed95a9ebb3b8ebb68020eca1b0eca781c2b7 fk:appliesToTask fk:n553a55303035 .
+fk:n533aed9689eca0953aec9e90ec9ca8ebb0a9ec9eaceb8ba8c2b7ec9db4ec fk:appliesToTask fk:n553a55303035 .
+fk:n553a55303036 fk:belongsTo fk:n503a503031 .
+fk:n553a55303037 fk:belongsTo fk:n503a503031 .
+fk:n533aed9689eca0953aed86b5ed95a9ebb3b8ebb68020eca1b0eca781c2b7 fk:appliesToTask fk:n553a55303037 .
+fk:n553a55303038 fk:belongsTo fk:n503a503031 .
+fk:n533aec9888ebb0a93aec868cebb0a920ebb295eba0b920eab09ceca09520 fk:appliesToTask fk:n553a55303038 .
+fk:n533aed9689eca0953aebb295eba0b9c2b7ec9e90ecb998ebb295eab79c20 fk:appliesToTask fk:n553a55303038 .
+fk:n533aec9888ebb0a93aeca1b0ec82ac20ed9884ec9ea520ebb295eba0b920 fk:appliesToTask fk:n553a55303038 .
+fk:n533aed9689eca0953aeab384ec95bd20eab480eba0a820ebb295eba0b920 fk:appliesToTask fk:n553a55303038 .
+fk:n553a55303039 fk:belongsTo fk:n503a503031 .
+fk:n553a55303130 fk:belongsTo fk:n503a503031 .
+fk:n533aed9994ec9eaceca784ec95953a414920ed9994ec9eac20eb8c80ec9d fk:appliesToTask fk:n553a55303130 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ec8ba0eab3a020ec fk:appliesToTask fk:n553a55303130 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ecb69ceb8f9920eb fk:appliesToTask fk:n553a55303130 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab3b5ebb0b120eca780ec97ad2041 fk:appliesToTask fk:n553a55303130 .
+fk:n533aed9689eca0953aeb8c80ec9b9020ec8898eba9b4c2b7ed94bceba19c fk:appliesToTask fk:n553a55303130 .
+fk:n533aed998debb3b43aec868cebb0a920415820ec84b1eab3bc20eb8c80ec fk:appliesToTask fk:n553a55303130 .
+fk:n533aed998debb3b43aec98a4ebb3b4c2b7ed9788ec9c84eca095ebb3b420 fk:appliesToTask fk:n553a55303130 .
+fk:n533aed9689eca0953aec868cebb0a920ed8ab9ed9788c2b7eab8b0ec88a0 fk:appliesToTask fk:n553a55303130 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ecb69ceb8f9920ec fk:appliesToTask fk:n553a55303130 .
+fk:n533aed998debb3b43aec8b9cebafbc20ec9588eca08420eca09cec958820 fk:appliesToTask fk:n553a55303130 .
+fk:n533aed9689eca0953aec868cebb0a920eca095ecb18520ec9584ec9db4eb fk:appliesToTask fk:n553a55303130 .
+fk:n553a55303131 fk:belongsTo fk:n503a503031 .
+fk:n533aed9689eca0953aeab5aded9a8cc2b7ec9d98ed9a8c20ec9a94eab5ac fk:appliesToTask fk:n553a55303131 .
+fk:n553a55303132 fk:belongsTo fk:n503a503031 .
+fk:n533aed9689eca0953aeca095ecb18520ed9aa8eab3bc20414920ec82aced fk:appliesToTask fk:n553a55303132 .
+fk:n533aed9689eca0953aeb8c80ed9599c2b7ec97b0eab5aceab8b0eab48020 fk:appliesToTask fk:n553a55303132 .
+fk:n533aeab5aceab8893aeab5aceab88920eb8db0ec9db4ed84b020eab09ceb fk:appliesToTask fk:n553a55303132 .
+fk:n553a55303133 fk:belongsTo fk:n503a503031 .
+fk:n533aec9888ebb0a93aed95b4ec99b8eca781eab5ac20ec9c84ed95b420ec fk:appliesToTask fk:n553a55303133 .
+fk:n553a55303134 fk:belongsTo fk:n503a503031 .
+fk:n533aec9888ebb0a93aec9888ebb0a920ebafbcec9b9020ecb298eba6acea fk:appliesToTask fk:n553a55303134 .
+fk:n533aec9888ebb0a93aebb688ec8b9c20eca1b0ec82ac20eb8c80ec838120 fk:appliesToTask fk:n553a55303134 .
+fk:n533aeab5aceab8893aeab5aceab88920ebafbcec9b90c2b7eca69debaa85 fk:appliesToTask fk:n553a55303134 .
+fk:n533aed9689eca0953aec868cebb0a9ec9aa9ed928820ebb688eb9f892041 fk:appliesToTask fk:n553a55303134 .
+fk:n533aed9689eca0953aebafbcec9b9020414920ebb684eba598c2b7eb8bb5 fk:appliesToTask fk:n553a55303134 .
+fk:n533aec8381ed99a9eab480eba6ac3aebb984eab8b4eab88920ec8ba0eab3 fk:appliesToTask fk:n553a55303134 .
+fk:n533aec8381ed99a9eab480eba6ac3aebafbcec9b9020ec9d91eb8c8020eb fk:appliesToTask fk:n553a55303134 .
+fk:n533aed998debb3b43a534e5320eb8c93eab880c2b7ebacb8ec9d98204149 fk:appliesToTask fk:n553a55303134 .
+fk:n533aed998debb3b43aebafbcec9b9020eb8bb5ebb38020414920ecb99cec fk:appliesToTask fk:n553a55303134 .
+fk:n533aed9689eca0953aec868cebb0a920eca095ecb18520ec9584ec9db4eb fk:appliesToTask fk:n553a55303134 .
+fk:n533aed998debb3b43aec868cebb0a920ebafbcec9b9020414920ecb197eb fk:appliesToTask fk:n553a55303134 .
+fk:n533aed9689eca0953aec868cebb0a920eab8b0ec88a020ebafbcec9b9020 fk:appliesToTask fk:n553a55303134 .
+fk:n533aeab5aceca1b03aeab5aceca1b020ebafbcec9b9020414920ec9d91eb fk:appliesToTask fk:n553a55303134 .
+fk:n533aec9888ebb0a93aec868cebb0a920ebafbcec9b9020414920ecb197eb fk:appliesToTask fk:n553a55303134 .
+fk:n553a55303135 fk:belongsTo fk:n503a503031 .
+fk:n553a55303136 fk:belongsTo fk:n503a503031 .
+fk:n533aed998debb3b43aec868cebb0a920eab3b5eab3b5eb8db0ec9db4ed84 fk:appliesToTask fk:n553a55303136 .
+fk:n553a55303137 fk:belongsTo fk:n503a503032 .
+fk:n533aed9689eca0953aec8ab9eca784c2b7ed8f89eca09520ec9e90eba38c fk:appliesToTask fk:n553a55303137 .
+fk:n533aed9689eca0953aeca084ebb3b4c2b7ec9db8ec82ac20414920ebb0b0 fk:appliesToTask fk:n553a55303137 .
+fk:n553a55303138 fk:belongsTo fk:n503a503032 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec9588eca084eab480eba6acec9e90_2 fk:appliesToTask fk:n553a55303138 .
+fk:n533aed9689eca0953aecb184ec9aa9ec8b9ced979820ebacb8ed95ad2041 fk:appliesToTask fk:n553a55303138 .
+fk:n533aed998debb3b43aec868cebb0a9eab3b5ebacb4ec9b9020ecb184ec9a fk:appliesToTask fk:n553a55303138 .
+fk:n553a55303139 fk:belongsTo fk:n503a503032 .
+fk:n533aed9689eca0953aec8ab9eca784c2b7ed8f89eca09520ec9e90eba38c fk:appliesToTask fk:n553a55303139 .
+fk:n553a55303230 fk:belongsTo fk:n503a503032 .
+fk:n533aed9689eca0953aeab7bcebacb4ed919c20414920ec9e90eb8f9920ed fk:appliesToTask fk:n553a55303230 .
+fk:n533aed9689eca0953aebb3b5ebacb4c2b7eab7bced839c20ec9db4ec8381 fk:appliesToTask fk:n553a55303230 .
+fk:n553a55303231 fk:belongsTo fk:n503a503032 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020ed999ceb8f fk:appliesToTask fk:n553a55303231 .
+fk:n553a55303232 fk:belongsTo fk:n503a503032 .
+fk:n533aed9689eca0953aeab3b5eca781eab8b0eab09520eca090eab28020ec fk:appliesToTask fk:n553a55303232 .
+fk:n553a55303233 fk:belongsTo fk:n503a503032 .
+fk:n533aed9994ec9eaceca784ec95953aeb8f84ec8381ed9b88eba0a8203344 fk:appliesToTask fk:n553a55303233 .
+fk:n533aed9689eca0953aec8381ed9b88c2b7ed919cecb0bd20eab3b5eca081 fk:appliesToTask fk:n553a55303233 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595204149 fk:appliesToTask fk:n553a55303233 .
+fk:n533aed998debb3b43aec9ab0ec889820eb8c80ec9b9020414920ec9db8eb fk:appliesToTask fk:n553a55303233 .
+fk:n553a55303234 fk:belongsTo fk:n503a503032 .
+fk:n533aeab5aceab8893aed9599eab590c2b7eca781ec9ea52043505220eab5 fk:appliesToTask fk:n553a55303234 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ec8b9cebafbc20ec9d91eb fk:appliesToTask fk:n553a55303234 .
+fk:n533aeab5aceab8893aeab5aceab88920eab590ec9ca120ec9db4ec889820 fk:appliesToTask fk:n553a55303234 .
+fk:n533aed9689eca0953aeab590ec9ca1ed9b88eba0a820ec9db4ec88982041 fk:appliesToTask fk:n553a55303234 .
+fk:n553a55303235 fk:belongsTo fk:n503a503032 .
+fk:n533aed9994ec9eaceca784ec95953aec8ba0ec9e8420eb8c80ec9b9020ed fk:appliesToTask fk:n553a55303235 .
+fk:n533aeab5aceca1b03aec8ba0ec9e8420eab5aceca1b0eb8c80ec9b902041 fk:appliesToTask fk:n553a55303235 .
+fk:n533aed9689eca0953aec8ba0eab79c20ec9e84ec9aa9ec9e9020414920ec fk:appliesToTask fk:n553a55303235 .
+fk:n533aeab5aceab8893aec8ba0ec9e8420eab5aceab889eb8c80ec9b902041 fk:appliesToTask fk:n553a55303235 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab79c20eca091ec8898ec9a fk:appliesToTask fk:n553a55303235 .
+fk:n553a55303236 fk:belongsTo fk:n503a503032 .
+fk:n533aeab5aceca1b03aec8ba0ec9e8420eab5aceca1b0eb8c80ec9b902041 fk:appliesToTask fk:n553a55303236 .
+fk:n533aed9689eca0953aed87b4eca78120ec9888eca095ec9e9020eb85b8ed fk:appliesToTask fk:n553a55303236 .
+fk:n533aeab5aceab8893aec8ba0ec9e8420eab5aceab889eb8c80ec9b902041 fk:appliesToTask fk:n553a55303236 .
+fk:n553a55303237 fk:belongsTo fk:n503a503032 .
+fk:n533aed9689eca0953aeab2b8eca781c2b7ec99b8ebb680eab095ec9d9820 fk:appliesToTask fk:n553a55303237 .
+fk:n553a55303238 fk:belongsTo fk:n503a503032 .
+fk:n553a55303239 fk:belongsTo fk:n503a503033 .
+fk:n533aed9689eca0953aec9888ec82b020ed8eb8ec84b120eab7bceab1b020 fk:appliesToTask fk:n553a55303239 .
+fk:n533aed9689eca0953aeab5adeab3a0ebb3b4eca1b0eab88820eca095ec82 fk:appliesToTask fk:n553a55303239 .
+fk:n533aed9689eca0953aeab5adeab3a0ebb3b4eca1b020ec9ea5ebb98420ec fk:appliesToTask fk:n553a55303239 .
+fk:n553a55303330 fk:belongsTo fk:n503a503033 .
+fk:n533aed9689eca0953aec9888ec82b020eca791ed9689eba5a020414920ec fk:appliesToTask fk:n553a55303330 .
+fk:n533aed9689eca0953aeca780ecb69ceab2b0ec9d9820414920ec9e90eb8f fk:appliesToTask fk:n553a55303330 .
+fk:n533aed9689eca0953aeab5acec9e8520ed9288ec9d9820414920ec9e90eb fk:appliesToTask fk:n553a55303330 .
+fk:n533aed9689eca0953aec9e90ecb2b4eab090ec82ac20414920ec82aceca0 fk:appliesToTask fk:n553a55303330 .
+fk:n533aed9689eca0953aec9881ec8898eca69dc2b7eca69debb99920414920 fk:appliesToTask fk:n553a55303330 .
+fk:n533aed9689eca0953aec84b8ecb69c20eab3bcebaaa920414920ec9e90eb fk:appliesToTask fk:n553a55303330 .
+fk:n553a55303331 fk:belongsTo fk:n503a503033 .
+fk:n533aed9689eca0953aeca780ecb69ceab2b0ec9d9820414920ec9e90eb8f fk:appliesToTask fk:n553a55303331 .
+fk:n533aed9689eca0953aec9881ec8898eca69dc2b7eca69debb99920414920 fk:appliesToTask fk:n553a55303331 .
+fk:n533aed9689eca0953aeab5adeab3a0ebb3b4eca1b0eab88820eca095ec82 fk:appliesToTask fk:n553a55303331 .
+fk:n533aed9689eca0953aeab090ec82ac20eab2b0eab3bc20ec9db4ed968920 fk:appliesToTask fk:n553a55303331 .
+fk:n533aed9689eca0953aeab3b5ec838120ec8ba0ecb2ad20414920eca780ec fk:appliesToTask fk:n553a55303331 .
+fk:n553a55303332 fk:belongsTo fk:n503a503033 .
+fk:n533aed9689eca0953aec9785ebacb4ecb694eca784ebb98420eca791ed96 fk:appliesToTask fk:n553a55303332 .
+fk:n553a55303333 fk:belongsTo fk:n503a503033 .
+fk:n533aed9689eca0953aeab2b0ec82b020ec9e90eba38c20414920ec9e90eb fk:appliesToTask fk:n553a55303333 .
+fk:n553a55303334 fk:belongsTo fk:n503a503033 .
+fk:n533aed9689eca0953aeab5adeab3a0ebb3b4eca1b0eab88820eca095ec82 fk:appliesToTask fk:n553a55303334 .
+fk:n533aed9689eca0953aeab5adeab3a0ebb3b4eca1b020ec9ea5ebb98420ec fk:appliesToTask fk:n553a55303334 .
+fk:n553a55303335 fk:belongsTo fk:n503a503033 .
+fk:n533aed9689eca0953aeca780ecb69ceab2b0ec9d9820414920ec9e90eb8f fk:appliesToTask fk:n553a55303335 .
+fk:n533aed9689eca0953aeab384ec95bd20ebb0a9ebb295c2b7ec849ceba598 fk:appliesToTask fk:n553a55303335 .
+fk:n533aed9689eca0953aec9e90ecb2b4eab090ec82ac20414920ec82aceca0 fk:appliesToTask fk:n553a55303335 .
+fk:n533aed9689eca0953aed9a8ceab38420eab79ceca09520414920eca788ec fk:appliesToTask fk:n553a55303335 .
+fk:n533aed9689eca0953aeab384ec95bd20ec9db4ed95b4ecb6a9eb8f8c2041 fk:appliesToTask fk:n553a55303335 .
+fk:n533aed9689eca0953aeab384ec95bd20eab480eba0a820ebb295eba0b920 fk:appliesToTask fk:n553a55303335 .
+fk:n553a55303336 fk:belongsTo fk:n503a503033 .
+fk:n533aeab5aceab8893aeab5aceab889ecb0a820ec9d98ec95bded9288c2b7 fk:appliesToTask fk:n553a55303336 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ebb0b0ec86a120ec9d91eab889eb fk:appliesToTask fk:n553a55303336 .
+fk:n533aed9689eca0953aeab5acec9e8520ed9288ec9d9820414920ec9e90eb fk:appliesToTask fk:n553a55303336 .
+fk:n533aed9689eca0953aebacbced928820ec9eaceab3a020414920eab480eb fk:appliesToTask fk:n553a55303336 .
+fk:n533aed9689eca0953aebb688ec9aa9c2b7eba7a4eab08120ebacbced9288 fk:appliesToTask fk:n553a55303336 .
+fk:n553a55303337 fk:belongsTo fk:n503a503033 .
+fk:n533aed9689eca0953aecb2adec82ac20ec8b9cec84a420eab3a0ec9ea520 fk:appliesToTask fk:n553a55303337 .
+fk:n533aed9689eca0953aeab3b5ec82ac20eab090eb8f8520ec9dbceca78020 fk:appliesToTask fk:n553a55303337 .
+fk:n533aed9689eca0953aecb2adec82ac20ec9790eb8488eca78020414920ec fk:appliesToTask fk:n553a55303337 .
+fk:n553a55303338 fk:belongsTo fk:n503a503033 .
+fk:n553a55303339 fk:belongsTo fk:n503a503034 .
+fk:n533aed9689eca0953aec9ea5ebb98420eab5aceba7a420eab79ceab2a920 fk:appliesToTask fk:n553a55303339 .
+fk:n553a55303430 fk:belongsTo fk:n503a503034 .
+fk:n533aed9689eca0953aec868cebb0a9ecb0a8eb9f8920eab3a0ec9ea52041 fk:appliesToTask fk:n553a55303430 .
+fk:n553a55303431 fk:belongsTo fk:n503a503034 .
+fk:n533aed9689eca0953aeab3b5eab8b0ed98b8ed9da1eab8b0c2b7ebb3b4ed fk:appliesToTask fk:n553a55303431 .
+fk:n533aed9994ec9eaceca784ec95953aeab3b5eab8b0ed98b8ed9da1eab8b0 fk:appliesToTask fk:n553a55303431 .
+fk:n533aeab5aceca1b03aeab3b5eab8b0ed98b8ed9da1eab8b020ec9e94eb9f fk:appliesToTask fk:n553a55303431 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab090ec97bcebb39120ec9d98ec8b fk:appliesToTask fk:n553a55303431 .
+fk:n553a55303432 fk:belongsTo fk:n503a503034 .
+fk:n533aeab5aceab8893aeab5aceab889ed999ceb8f99ec9dbceca780204149 fk:appliesToTask fk:n553a55303432 .
+fk:n533aeab5aceca1b03aeab5aceca1b0ec9ea5ebb98420eca090eab2802041 fk:appliesToTask fk:n553a55303432 .
+fk:n533aed9689eca0953aec9ea5ebb98420eca090eab28020414920ec82acec fk:appliesToTask fk:n553a55303432 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec8b9cec84a4eab3b5ec82ac20ecb0 fk:appliesToTask fk:n553a55303432 .
+fk:n533aed9689eca0953aec9ea5ebb98420ed839ceab7b820eab8b0ebb09820 fk:appliesToTask fk:n553a55303432 .
+fk:n533aed9689eca0953aebb3b5ebacb4c2b7eab7bced839c20ec9db4ec8381 fk:appliesToTask fk:n553a55303432 .
+fk:n533aed9689eca0953aeab5adeab3a0ebb3b4eca1b0eab88820eca095ec82 fk:appliesToTask fk:n553a55303432 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca091ec889820ed9288eca7882041 fk:appliesToTask fk:n553a55303432 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab3a020eb8db0ec9db4ed84 fk:appliesToTask fk:n553a55303432 .
+fk:n533aec9888ebb0a93aeab1b4ecb695ed9788eab08020eb8f99ec9d982041 fk:appliesToTask fk:n553a55303432 .
+fk:n553a55303433 fk:belongsTo fk:n503a503034 .
+fk:n533aed9689eca0953aec9ea5ebb98420ebb0b0ecb99820414920ecb59cec fk:appliesToTask fk:n553a55303433 .
+fk:n553a55303434 fk:belongsTo fk:n503a503034 .
+fk:n533aed9689eca0953aeb82b4ebb680eba79d20414920ec9785ebacb420eb fk:appliesToTask fk:n553a55303434 .
+fk:n553a55303435 fk:belongsTo fk:n503a503034 .
+fk:n533aed9689eca0953aeab09cec9db8eca095ebb3b420eb85b8ecb69c2041 fk:appliesToTask fk:n553a55303435 .
+fk:n533aed998debb3b43aecb69ceb8f9920ec82aceba18020414920ec8aa4ed fk:appliesToTask fk:n553a55303435 .
+fk:n533aed9689eca0953aeb82b4ebb680eba79d20414920ec9785ebacb420eb fk:appliesToTask fk:n553a55303435 .
+fk:n533aed9689eca0953aeca095ebb3b4ebb3b4ec958820ec9c84ed98912041 fk:appliesToTask fk:n553a55303435 .
+fk:n533aec8381ed99a9eab480eba6ac3a31313920eb8db0ec9db4ed84b020ea fk:appliesToTask fk:n553a55303435 .
+fk:n553a55303436 fk:belongsTo fk:n503a503034 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20eca780ed9c9820eb fk:appliesToTask fk:n553a55303436 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595ed999c fk:appliesToTask fk:n553a55303436 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5acebaa85ec9ea5ebb98420ed fk:appliesToTask fk:n553a55303436 .
+fk:n533aed9689eca0953aebacb4ec84a0ed86b5ec8ba020ec9d8cec9881eca7 fk:appliesToTask fk:n553a55303436 .
+fk:n533aec8381ed99a9eab480eba6ac3aed9884ec9ea520ebacb4eca0842041 fk:appliesToTask fk:n553a55303436 .
+fk:n533aed9994ec9eaceca784ec95953aebacb4eca08420ec9d8cec98812041 fk:appliesToTask fk:n553a55303436 .
+fk:n533aed9689eca0953a31313920ed86b5ec8ba0ec9ea5ec95a020414920ec fk:appliesToTask fk:n553a55303436 .
+fk:n553a55303437 fk:belongsTo fk:n503a503034 .
+fk:n553a55303438 fk:belongsTo fk:n503a503034 .
+fk:n533aeab5aceca1b03a414920ec8ba4eca285ec9e9020ec8898ec838920ed fk:appliesToTask fk:n553a55303438 .
+fk:n533aed998debb3b43aec8b9ceab5b0ebb38420ec9c84ed979820ed8ab9ec fk:appliesToTask fk:n553a55303438 .
+fk:n533aed998debb3b43aed998debb3b420eca3bceca09c20414920ec9ab0ec fk:appliesToTask fk:n553a55303438 .
+fk:n533aeab5aceca1b03aeab5aceca1b020ecb69ceb8f9920ed86b5eab38420 fk:appliesToTask fk:n553a55303438 .
+fk:n533aec9888ebb0a93aed9994ec9eac20ec9b90ec9db820eb8db0ec9db4ed fk:appliesToTask fk:n553a55303438 .
+fk:n533aed9689eca0953aeab5aded9a8cc2b7ec9d98ed9a8c20ec9a94eab5ac fk:appliesToTask fk:n553a55303438 .
+fk:n533aeab5aceab8893aeab5aceab88920ecb69ceb8f9920ed86b5eab38420 fk:appliesToTask fk:n553a55303438 .
+fk:n533aec8381ed99a9eab480eba6ac3a31313920ec8ba0eab3a020ed86b5ea fk:appliesToTask fk:n553a55303438 .
+fk:n533aed9689eca0953aec84b8ecb69c20eab3bcebaaa920414920ec9e90eb fk:appliesToTask fk:n553a55303438 .
+fk:n533aed998debb3b43aed9994ec9eac20ec9888ebb0a920ecb9b4eb939ceb fk:appliesToTask fk:n553a55303438 .
+fk:n533aec8381ed99a9eab480eba6ac3aecb69ceb8f9920eab2b0eab3bc2041 fk:appliesToTask fk:n553a55303438 .
+fk:n533aed998debb3b43aed9994ec9eac20ed86b5eab38420414920ec8b9ceb fk:appliesToTask fk:n553a55303438 .
+fk:n533aed998debb3b43aeab8b0ec9e9020eca788ec9d9820414920eb8bb5eb fk:appliesToTask fk:n553a55303438 .
+fk:n533aed998debb3b43aebaa85eca088c2b7ec97b0ed9cb420eba79eecb6a4 fk:appliesToTask fk:n553a55303438 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ed86b5eab38420eb fk:appliesToTask fk:n553a55303438 .
+fk:n553a55303439 fk:belongsTo fk:n503a503035 .
+fk:n533aed9689eca0953aec9e90ecb2b4eab090ec82ac20414920ec82aceca0 fk:appliesToTask fk:n553a55303439 .
+fk:n533aed9689eca0953aeab090ec82ac20eca780eca08120ec82aceba18020 fk:appliesToTask fk:n553a55303439 .
+fk:n533aed9689eca0953aeab090ec82ac20eab2b0eab3bc20ec9db4ed968920 fk:appliesToTask fk:n553a55303439 .
+fk:n533aed998debb3b43aec868cebb0a9ecb0a820eab8b8ed84b0eca3bceab8 fk:appliesToTask fk:n553a55303439 .
+fk:n533aed998debb3b43aecb9adecb0acc2b7eab090ec82ac20ec82acec97b0 fk:appliesToTask fk:n553a55303439 .
+fk:n553a55303530 fk:belongsTo fk:n503a503035 .
+fk:n533aed9689eca0953aecb2adeba0b420ec9c84ed979820414920eca784eb fk:appliesToTask fk:n553a55303530 .
+fk:n533aed9689eca0953aecb2adeba0b420eab590ec9ca120414920eba79eec fk:appliesToTask fk:n553a55303530 .
+fk:n553a55303531 fk:belongsTo fk:n503a503035 .
+fk:n533aed9689eca0953aeab384ec95bd20ec9db4ed95b4ecb6a9eb8f8c2041 fk:appliesToTask fk:n553a55303531 .
+fk:n553a55303532 fk:belongsTo fk:n503a503035 .
+fk:n553a55303533 fk:belongsTo fk:n503a503035 .
+fk:n553a55303534 fk:belongsTo fk:n503a503036 .
+fk:n533aec9888ebb0a93aeca080ec9ea5eab095ebb09520eab080eab5ac20ed fk:appliesToTask fk:n553a55303534 .
+fk:n533aed998debb3b43aeb8f85eab1b0eb85b8ec9db820ec9588ebb68020ec fk:appliesToTask fk:n553a55303534 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9eaced839d20eab3a0eba0b9ec9e fk:appliesToTask fk:n553a55303534 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9e90ecb998eb8ba8ecb2b420ebb3 fk:appliesToTask fk:n553a55303534 .
+fk:n533aed9994ec9eaceca784ec95953aed9a8cebb3b5eca780ec9b90204149 fk:appliesToTask fk:n553a55303534 .
+fk:n533aed9689eca0953aebb3b5eca78020ed989ced839d20414920ec9588eb fk:appliesToTask fk:n553a55303534 .
+fk:n553a55303535 fk:belongsTo fk:n503a503036 .
+fk:n533aed9689eca0953aed9884ec9ea520ec9588eca084ec82aceab3a02041 fk:appliesToTask fk:n553a55303535 .
+fk:n533aed9689eca0953aec889ceca781c2b7eab3b5ec838120ec9888ebb0a9 fk:appliesToTask fk:n553a55303535 .
+fk:n533aed9689eca0953aeab3b5ec838120ec8ba0ecb2ad20414920eca780ec fk:appliesToTask fk:n553a55303535 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020ec9588eca0 fk:appliesToTask fk:n553a55303535 .
+fk:n533aed998debb3b43aec889ceca781c2b7eab3b5ec838120ec868cebb0a9 fk:appliesToTask fk:n553a55303535 .
+fk:n553a55303536 fk:belongsTo fk:n503a503036 .
+fk:n533aed9689eca0953aeb8c80ec9b9020eab1b4eab095eab280eca7842041 fk:appliesToTask fk:n553a55303536 .
+fk:n553a55303537 fk:belongsTo fk:n503a503036 .
+fk:n533aed9689eca0953aeb8c80ec9b9020ed8ab8eb9dbcec9ab0eba7882041 fk:appliesToTask fk:n553a55303537 .
+fk:n533aeab5aceca1b03aeab5aceca1b0eb8c80ec9b9020ec99b8ec838120ed fk:appliesToTask fk:n553a55303537 .
+fk:n533aeab5aceab8893aeab5aceab889eb8c80ec9b9020ec99b8ec838120ed fk:appliesToTask fk:n553a55303537 .
+fk:n533aed9994ec9eaceca784ec95953aec868cebb0a9eab48020ec99b8ec83 fk:appliesToTask fk:n553a55303537 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ebaaa9eab2a9ec9e9020ec fk:appliesToTask fk:n553a55303537 .
+fk:n553a55303538 fk:belongsTo fk:n503a503036 .
+fk:n533aed9689eca0953aec889ceca781c2b7eab3b5ec838120ec9888ebb0a9 fk:appliesToTask fk:n553a55303538 .
+fk:n533aed9689eca0953aeab3b5ec838120ec8ba0ecb2ad20414920eca780ec fk:appliesToTask fk:n553a55303538 .
+fk:n533aed998debb3b43aec889ceca781c2b7eab3b5ec838120ec868cebb0a9 fk:appliesToTask fk:n553a55303538 .
+fk:n553a55303539 fk:belongsTo fk:n503a503036 .
+fk:n553a55303630 fk:belongsTo fk:n503a503036 .
+fk:n533aec9888ebb0a93aebb984eb8b90ed9598ec9ab0ec8aa420eb829cebb0 fk:appliesToTask fk:n553a55303630 .
+fk:n533aed998debb3b43aec98a8ec97b4eca788ed999820eab3a0ec9c84ed97 fk:appliesToTask fk:n553a55303630 .
+fk:n533aeab5aceab8893aed8fadec97bcc2b7ed959ced8c8c20eab5aceab889 fk:appliesToTask fk:n553a55303630 .
+fk:n533aed998debb3b43aeab8b0ec838120ec97b0eab38420414920ec9588ec fk:appliesToTask fk:n553a55303630 .
+fk:n533aed9689eca0953aed8fadec97bcc2b7ed959ced8c8c20ed9884ec9ea5 fk:appliesToTask fk:n553a55303630 .
+fk:n533aeab5aceab8893aec9d8ceca3bcc2b7ed959ced8c8c20eb85b8ec8899 fk:appliesToTask fk:n553a55303630 .
+fk:n533aeab5aceab8893aec98a8ec97b4eca788ed999820eab3a0ec9c84ed97 fk:appliesToTask fk:n553a55303630 .
+fk:n533aed9994ec9eaceca784ec95953aed9a8cebb3b5eca780ec9b90204149 fk:appliesToTask fk:n553a55303630 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca091ec8898ec9a94ec9b9020ed94 fk:appliesToTask fk:n553a55303630 .
+fk:n533aeab5aceab8893aec8ba0eab3a020ed8fadeca3bc20ec8b9c20414920 fk:appliesToTask fk:n553a55303630 .
+fk:n553a55303631 fk:belongsTo fk:n503a503036 .
+fk:n553a55303632 fk:belongsTo fk:n503a503037 .
+fk:n553a55303633 fk:belongsTo fk:n503a503037 .
+fk:n533aeab5aceab8893a414920eab080ec8381ed9998ec9e9020eab5aceab8 fk:appliesToTask fk:n553a55303633 .
+fk:n533aeab5aceca1b03a414920eab5aceca1b020ec8b9ceb8298eba6acec98 fk:appliesToTask fk:n553a55303633 .
+fk:n533aed9994ec9eaceca784ec95953aec8ba4ed9994ec9eac20ed9b88eba0 fk:appliesToTask fk:n553a55303633 .
+fk:n533aed9994ec9eaceca784ec95953aeb8f84ec8381ed9b88eba0a8203344 fk:appliesToTask fk:n553a55303633 .
+fk:n533aeab5aceca1b03aed95a9eb8f99ed9b88eba0a820eab2b0eab3bc2041 fk:appliesToTask fk:n553a55303633 .
+fk:n533aeab5aceca1b03a565220eab5aceca1b020ed9b88eba0a820414920ec fk:appliesToTask fk:n553a55303633 .
+fk:n533aeab5aceca1b03aeab5aceca1b020eab8b0ec88a020ec9881ec838120 fk:appliesToTask fk:n553a55303633 .
+fk:n533aec9888ebb0a93aed9599eab59020ed9994ec9eac20eb8c80ed94bced fk:appliesToTask fk:n553a55303633 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eca1b0eca285ec9e9020414920ec fk:appliesToTask fk:n553a55303633 .
+fk:n533aed9689eca0953aeab590ec9ca1ed9b88eba0a820ec9db4ec88982041 fk:appliesToTask fk:n553a55303633 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab79c20eca091ec8898ec9a fk:appliesToTask fk:n553a55303633 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595204149 fk:appliesToTask fk:n553a55303633 .
+fk:n533aec9888ebb0a93aec9e90ec9c84ec868cebb0a9eb8c8020ed9b88eba0 fk:appliesToTask fk:n553a55303633 .
+fk:n533aed998debb3b43aec9c84eab8b020ec868ced86b520414920ec8b9ceb fk:appliesToTask fk:n553a55303633 .
+fk:n553a55303634 fk:belongsTo fk:n503a503037 .
+fk:n533aeab5aceab8893a414920eab080ec8381ed9998ec9e9020eab5aceab8 fk:appliesToTask fk:n553a55303634 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eca1b0eca285ec9e9020414920ec fk:appliesToTask fk:n553a55303634 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab79c20eca091ec8898ec9a fk:appliesToTask fk:n553a55303634 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595204149 fk:appliesToTask fk:n553a55303634 .
+fk:n533aed998debb3b43aec868ced9994eab8b020ec82acec9aa920415220ec fk:appliesToTask fk:n553a55303634 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec9588eca08420414920ecb2b4ed97 fk:appliesToTask fk:n553a55303634 .
+fk:n533aed998debb3b43a414920ec9584eb8298ec9ab4ec849c20ec9588eca0 fk:appliesToTask fk:n553a55303634 .
+fk:n533aed998debb3b43aec9c84eab8b020ec868ced86b520414920ec8b9ceb fk:appliesToTask fk:n553a55303634 .
+fk:n553a55303635 fk:belongsTo fk:n503a503037 .
+fk:n533aed9689eca0953aeab590ec9ca1ed9b88eba0a820ec9db4ec88982041 fk:appliesToTask fk:n553a55303635 .
+fk:n533aed9689eca0953aeca084ebb3b4c2b7ec9db8ec82ac20414920ebb0b0 fk:appliesToTask fk:n553a55303635 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec9588eca084eab480eba6acec9e90_2 fk:appliesToTask fk:n553a55303635 .
+fk:n533aed9689eca0953aec868cebb0a9ec82b0ec978520ec9dbcec9e90eba6 fk:appliesToTask fk:n553a55303635 .
+fk:n553a55303636 fk:belongsTo fk:n503a503037 .
+fk:n533aeab5aceca1b03aeab5aceca1b020eab2bdec97b0eb8c80ed9a8c2041 fk:appliesToTask fk:n553a55303636 .
+fk:n553a55303637 fk:belongsTo fk:n503a503037 .
+fk:n533aeab5aceab8893aeab5aceab889ed999ceb8f99ec9dbceca780204149 fk:appliesToTask fk:n553a55303637 .
+fk:n533aeab5aceca1b03a414920eab5aceca1b020ec8b9ceb8298eba6acec98 fk:appliesToTask fk:n553a55303637 .
+fk:n533aed9689eca0953aeca095ebb680ed95a9eb8f99ed8f89eab08020eca7 fk:appliesToTask fk:n553a55303637 .
+fk:n533aeab5aceca1b03aed95a9eb8f99ed9b88eba0a820eab2b0eab3bc2041 fk:appliesToTask fk:n553a55303637 .
+fk:n533aec9888ebb0a93aed9599eab59020ed9994ec9eac20eb8c80ed94bced fk:appliesToTask fk:n553a55303637 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca091ec889820ed9288eca7882041 fk:appliesToTask fk:n553a55303637 .
+fk:n533aeab5aceab8893aeab5aceab88920eab2bdec97b0c2b7ec9db8eca69d fk:appliesToTask fk:n553a55303637 .
+fk:n533aed9689eca0953aeb939ceba1a0c2b7eba19cebb48720eb93b120ec8b fk:appliesToTask fk:n553a55303637 .
+fk:n553a55303638 fk:belongsTo fk:n503a503038 .
+fk:n533aeab5aceab8893aec99b8eab5adec9db820eab5aceab88920ec8ba0ea fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3aed9884ec9ea520ebacb4eca0842041 fk:appliesToTask fk:n553a55303638 .
+fk:n533aeab5aceca1b03aec99b8eab5adec9db820ec8ba0eab3a020414920ec fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca084eb9dbceb8f8420ec82aced88 fk:appliesToTask fk:n553a55303638 .
+fk:n533aeab5aceca1b03aec8ba4eca285ec9e9020ec98b720ec8389ec838120 fk:appliesToTask fk:n553a55303638 .
+fk:n533aec9888ebb0a93aec9e90ecb2b4eca090eab28020ebb3b4eab3a0ec84 fk:appliesToTask fk:n553a55303638 .
+fk:n533aed998debb3b43aec82aced88aceba6ac20ec9d8cec84b120414920ec fk:appliesToTask fk:n553a55303638 .
+fk:n533aed998debb3b43aec96b4eba5b4ec8ba020414920eca084ed999420ec fk:appliesToTask fk:n553a55303638 .
+fk:n533aeab5aceab8893aebb098ebb3b520ed9788ec9c84c2b7ec9585ec84b1 fk:appliesToTask fk:n553a55303638 .
+fk:n533aed9994ec9eaceca784ec95953aeb8f99ec8b9ceb8ba4ebb09c20ed99 fk:appliesToTask fk:n553a55303638 .
+fk:n533aec9888ebb0a93aec868cebb0a9eb8c80ec8381ebacbc20eca095ebb3 fk:appliesToTask fk:n553a55303638 .
+fk:n533aed998debb3b43aeca084ed86b5ec8b9cec9ea520ec8381ec9db82041 fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3aec99b8eab5adec9db820ec8ba0eab3 fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3a31313920ec8ba0eab3a020414920ec fk:appliesToTask fk:n553a55303638 .
+fk:n533aed9689eca0953aec868cebb0a920eb8db0ec9db4ed84b020ed919cec fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3a414920eca091ec889820eca780ec9b fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca491ebb3b5c2b7eb8f99ec9dbcec fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3aed86b5ec97adc2b7ec82aced88aceb fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab3a020ed8fadeca3bc20ec fk:appliesToTask fk:n553a55303638 .
+fk:n533aeab5aceca1b03aec8ba0eab3a020ed8fadeca3bc20ec8b9c20414920 fk:appliesToTask fk:n553a55303638 .
+fk:n533aed998debb3b43aec98a4ebb3b4c2b7ed9788ec9c84eca095ebb3b420 fk:appliesToTask fk:n553a55303638 .
+fk:n533aed9689eca0953aecb184ec9aa9ec8b9ced979820ebacb8ed95ad2041 fk:appliesToTask fk:n553a55303638 .
+fk:n533aec8381ed99a9eab480eba6ac3aed9788ec9c84c2b7ec9ea5eb829c20 fk:appliesToTask fk:n553a55303638 .
+fk:n533aed9994ec9eaceca784ec95953aec8ba0eab3a020ed8fadeca3bc2041 fk:appliesToTask fk:n553a55303638 .
+fk:n533aeab5aceab8893aec8ba0eab3a020ed8fadeca3bc20ec8b9c20414920 fk:appliesToTask fk:n553a55303638 .
+fk:n533aed9994ec9eaceca784ec95953aec99b8eab5adec9db820ed9994ec9e fk:appliesToTask fk:n553a55303638 .
+fk:n553a55303639 fk:belongsTo fk:n503a503038 .
+fk:n533aeab5aceab8893aec84ac20ec9d91eab889ed9998ec9e9020ed97acea fk:appliesToTask fk:n553a55303639 .
+fk:n533aed9689eca0953aeab7bcebacb4ed919c20414920ec9e90eb8f9920ed fk:appliesToTask fk:n553a55303639 .
+fk:n533aeab5aceab8893aeb868dec96b4ecb48c20eab5aceab88920eab3b5eb fk:appliesToTask fk:n553a55303639 .
+fk:n533aeab5aceca1b03aeab5aceca1b0eb8c8020ebb0b0ecb99820ecb59cec fk:appliesToTask fk:n553a55303639 .
+fk:n533aeab5aceab8893aeb8f99eca08120eab5aceab889ecb0a820ec9eaceb fk:appliesToTask fk:n553a55303639 .
+fk:n533aeab5aceab8893aebb391ec9b9020eb8c80eab8b020eca780ec97b020 fk:appliesToTask fk:n553a55303639 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab3b5ebb0b120eca780ec97ad2041 fk:appliesToTask fk:n553a55303639 .
+fk:n533aeab5aceab8893aeab5aceab88920ecb69ceb8f9920eca780eba0b920 fk:appliesToTask fk:n553a55303639 .
+fk:n533aeab5aceab8893aeab5aceab889eb8c8020ec8ba0ec84a420ec9c84ec fk:appliesToTask fk:n553a55303639 .
+fk:n533aec8381ed99a9eab480eba6ac3aecb59ceca08120ecb69ceb8f99eb8c fk:appliesToTask fk:n553a55303639 .
+fk:n533aed9994ec9eaceca784ec95953aec95bceab08420ec82b0ebb68820ec fk:appliesToTask fk:n553a55303639 .
+fk:n533aed9689eca0953aec9ea5ebb98420ebb0b0ecb99820414920ecb59cec fk:appliesToTask fk:n553a55303639 .
+fk:n533aec8381ed99a9eab480eba6ac3aecb69ceb8f9920eca780eba0b92041 fk:appliesToTask fk:n553a55303639 .
+fk:n533aec8381ed99a9eab480eba6ac3aecb69ceb8f99eb8c8020eb8f84ecb0 fk:appliesToTask fk:n553a55303639 .
+fk:n533aed9994ec9eaceca784ec95953aed9884ec9ea520eca780ed9c98eab4 fk:appliesToTask fk:n553a55303639 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ecb69ceb8f9920ec fk:appliesToTask fk:n553a55303639 .
+fk:n553a55303730 fk:belongsTo fk:n503a503038 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab5adeab080eca780eca090ebb288 fk:appliesToTask fk:n553a55303730 .
+fk:n533aeab5aceca1b03aec82b0ec958520ec82aceab3a020eb8ba4ebb09cec fk:appliesToTask fk:n553a55303730 .
+fk:n533aec8381ed99a9eab480eba6ac3aec84acc2b7ed95b4ec838120ec8ba0 fk:appliesToTask fk:n553a55303730 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb868dec96b4ecb48c20eca780ebb2 fk:appliesToTask fk:n553a55303730 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab3a020ec9c84ecb99820ec fk:appliesToTask fk:n553a55303730 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb939ceba1a020ec9881ec838120ec_2 fk:appliesToTask fk:n553a55303730 .
+fk:n533aeab5aceca1b03aebb695eab4b420eab1b4ebacbc20eab3b5eab08420 fk:appliesToTask fk:n553a55303730 .
+fk:n553a55303731 fk:belongsTo fk:n503a503038 .
+fk:n533aeab5aceab8893a414920ec9d91eab88920ec9d98eba38cec8381eb8b fk:appliesToTask fk:n553a55303731 .
+fk:n533aeab5aceab8893aeab5aceab88920ec9d98eba38ceca780eb8f8420ea fk:appliesToTask fk:n553a55303731 .
+fk:n533aeab5aceab8893aeab5aceab889ecb0a820ec9b90eab2a920ec9d98eb fk:appliesToTask fk:n553a55303731 .
+fk:n533aec8381ed99a9eab480eba6ac3a313139eab5aceab889ec8381ed99a9 fk:appliesToTask fk:n553a55303731 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9d98eba38ceca780eb8f8420eb85 fk:appliesToTask fk:n553a55303731 .
+fk:n533aec8381ed99a9eab480eba6ac3aec95bceab08420ec95bdeab5adc2b7 fk:appliesToTask fk:n553a55303731 .
+fk:n533aeab5aceab8893aeab5aceab88920eca780ecb9a820ecb197ebb487 fk:appliesToTask fk:n553a55303731 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9b90eab2a920ec9d98eba38ceca7 fk:appliesToTask fk:n553a55303731 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca091ec8898ec9a94ec9b9020ed94 fk:appliesToTask fk:n553a55303731 .
+fk:n533aed9689eca0953aeab091eca788c2b7ebb984ec9c8420ec9888ebb0a9 fk:appliesToTask fk:n553a55303731 .
+fk:n553a55303732 fk:belongsTo fk:n503a503038 .
+fk:n533aeab5aceca1b03aeca084eab8b0ecb0a820ec82aceab3a020eab5acec fk:appliesToTask fk:n553a55303732 .
+fk:n533aed9994ec9eaceca784ec95953aed948ceb9e98ec8b9cec98a4ebb284 fk:appliesToTask fk:n553a55303732 .
+fk:n533aeab5aceab8893aeab5aceab889ed999ceb8f99ec9dbceca780204149_2 fk:appliesToTask fk:n553a55303732 .
+fk:n533aeab5aceab8893a414920eca491eca69deb8f8420ebb684eba598c2b7 fk:appliesToTask fk:n553a55303732 .
+fk:n533aeab5aceab8893aed999ceba0a5eca795ed9b8420ec9585ed999420ec fk:appliesToTask fk:n553a55303732 .
+fk:n533aeab5aceca1b03aeb8c80ec9b9020ecb2b4ec98a8c2b7ec8bacebb095 fk:appliesToTask fk:n553a55303732 .
+fk:n533aeab5aceab8893aec9b90eab1b0eba6ac20ec9db4ec86a120eca49120 fk:appliesToTask fk:n553a55303732 .
+fk:n533aeab5aceab8893aeca491eca69dec99b8ec838120414920ec84a0ebb3 fk:appliesToTask fk:n553a55303732 .
+fk:n533aec9888ebb0a93a45535320414920ec9db4ec8381eca795ed9b8420ec fk:appliesToTask fk:n553a55303732 .
+fk:n533aec8381ed99a9eab480eba6ac3a534e53c2b7eb89b4ec8aa420ec9eac fk:appliesToTask fk:n553a55303732 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab480eab384eab8b0eab48020ec83 fk:appliesToTask fk:n553a55303732 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9eaceb829cebacb8ec9e9020ec86 fk:appliesToTask fk:n553a55303732 .
+fk:n533aeab5aceca1b03a534e5320ec9eaceb829c20eca795ed9b8420414920 fk:appliesToTask fk:n553a55303732 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab2bdecb0b02031313220eab3b5eb fk:appliesToTask fk:n553a55303732 .
+fk:n533aed9689eca0953aeca095ebb3b4ebb3b4ec958820ec9c84ed98912041 fk:appliesToTask fk:n553a55303732 .
+fk:n533aed9994ec9eaceca784ec95953aeb8c80ed9895ed9994ec9eac20eca7 fk:appliesToTask fk:n553a55303732 .
+fk:n533aec9888ebb0a93aeca084eab8b0ecb0a820ed9994ec9eac20eca795ed fk:appliesToTask fk:n553a55303732 .
+fk:n553a55303733 fk:belongsTo fk:n503a503038 .
+fk:n533aec9888ebb0a93aed9994ec9eacec9588eca084eca1b0ec82ac20eab2 fk:appliesToTask fk:n553a55303733 .
+fk:n533aed9689eca0953aec9785ebacb4eab384ed9a8dc2b7ec84b1eab3bceb fk:appliesToTask fk:n553a55303733 .
+fk:n533aec9888ebb0a93aec9e90ecb2b4eca090eab28020ebb3b4eab3a0ec84 fk:appliesToTask fk:n553a55303733 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9eaceb829c20ec8381ed99a92041 fk:appliesToTask fk:n553a55303733 .
+fk:n533aed9994ec9eaceca784ec95953aeb939ceba1a020ec9881ec83812041 fk:appliesToTask fk:n553a55303733 .
+fk:n533aed998debb3b43aebb3b4eb8f8420ec84b1eab3bc20414920ec9e90eb fk:appliesToTask fk:n553a55303733 .
+fk:n533aec9888ebb0a93aec9888ebb0a920ed9689eca09520eab3b5ebacb820 fk:appliesToTask fk:n553a55303733 .
+fk:n533aed9689eca0953aeab2b0ec82b020ec9e90eba38c20414920ec9e90eb fk:appliesToTask fk:n553a55303733 .
+fk:n533aed9689eca0953aec9aa9ec97ad20ec84b1eab3bcebacbc20414920ea fk:appliesToTask fk:n553a55303733 .
+fk:n533aed9689eca0953aebb3b4eb8f84ec9e90eba38cc2b7ec9785ebacb4eb fk:appliesToTask fk:n553a55303733 .
+fk:n533aed998debb3b43aeab8b0ec978520ed9891ecb0ac20ec9588eca08420 fk:appliesToTask fk:n553a55303733 .
+fk:n553a55303734 fk:belongsTo fk:n503a503038 .
+fk:n533aec8381ed99a9eab480eba6ac3aed9884ec9ea520ebacb4eca0842041 fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3a4343545620ed9994ec9eacc2b7ec97 fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab491eca3bcc2b7eca084eb82a820 fk:appliesToTask fk:n553a55303734 .
+fk:n533aed9994ec9eaceca784ec95953aeb8f99ec8b9ceb8ba4ebb09c20ed99 fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8381ed99a9ec8ba420eb8c80ec8b fk:appliesToTask fk:n553a55303734 .
+fk:n533aed9994ec9eaceca784ec95953aec82b0ebb68820414920eab090ec8b fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3a534e53c2b7eb89b4ec8aa420ec9eac fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca091ec889820ed9288eca7882041 fk:appliesToTask fk:n553a55303734 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ec9881ec838120ec8ba4ec8b9cea fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca091ec889820eba7a4eb89b4ec96 fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8381ed99a9ec8ba420eab7bcebac fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb939ceba1a020ec9881ec838120ec fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8381ed99a9ec8ba420eab7bcebac_2 fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aed86b5ec97adc2b7ec82aced88aceb fk:appliesToTask fk:n553a55303734 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8381ed99a9ec8ba420ec9ea5ec95 fk:appliesToTask fk:n553a55303734 .
+fk:n553a55303735 fk:belongsTo fk:n503a503038 .
+fk:n533aeab5aceca1b03aec9881ec838120ec8ba0eab3a020414920ebb684ec fk:appliesToTask fk:n553a55303735 .
+fk:n533aed998debb3b43aecb2adeab081ec9ea5ec95a0ec9db820ec8898ec96 fk:appliesToTask fk:n553a55303735 .
+fk:n533aec8381ed99a9eab480eba6ac3aecb2adeab081c2b7ec96b8ec96b4ec fk:appliesToTask fk:n553a55303735 .
+fk:n533aec8381ed99a9eab480eba6ac3aebacb8ec9e90c2b7ec9881ec838120 fk:appliesToTask fk:n553a55303735 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9881ec838120ec8ba0eab3a02041 fk:appliesToTask fk:n553a55303735 .
+fk:n533aeab5aceab8893aec9881ec838120ec8ba0eab3a0eba19c20eca491ec fk:appliesToTask fk:n553a55303735 .
+fk:n533aec8381ed99a9eab480eba6ac3aebb3b4ec9db4eb8a94203131392041 fk:appliesToTask fk:n553a55303735 .
+fk:n533aeab5aceca1b03aecb2adeab081ec9ea5ec95a0ec9db820ebacb8ec9e fk:appliesToTask fk:n553a55303735 .
+fk:n533aeab5aceab8893aecb2adeab081ec9ea5ec95a0ec9db820ec8898ec96 fk:appliesToTask fk:n553a55303735 .
+fk:n553a55303736 fk:belongsTo fk:n503a503039 .
+fk:n533aed9994ec9eaceca784ec95953aec838ceb939cec9c84ecb998ed8ca8 fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aed948ceb9e98ec8b9cec98a4ebb284 fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595ed999c fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aeab3b5ec9ea5c2b7ebacbceba598ec fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aeca084eab8b0ecb0a820ec9eacebb0 fk:appliesToTask fk:n553a55303736 .
+fk:n533aeab5aceca1b03aeab5aceca1b020ec82aceba18020eab280ec838920 fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953a455353c2b7ebb0b0ed84b0eba6ac20 fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aeca084eab8b0ecb0a820ecb0a8eca2 fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20eca084ec88a020ec fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aec8ba0ec9e8420eb8c80ec9b9020ed fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ec9ca0ed95b4ebac fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aeca784ec9595ebb3b520ec98a4ec97 fk:appliesToTask fk:n553a55303736 .
+fk:n533aeab5aceca1b03aeca780ed9c98eab48020414920eca084ec88a020ec fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20eca784ec959520ec fk:appliesToTask fk:n553a55303736 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595204149 fk:appliesToTask fk:n553a55303736 .
+fk:n553a55303737 fk:belongsTo fk:n503a503039 .
+fk:n533aed9994ec9eaceca784ec95953a414920ed9994ec9eac20eb8c80ec9d fk:appliesToTask fk:n553a55303737 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ec8ba0eab3a020ec fk:appliesToTask fk:n553a55303737 .
+fk:n533aeab5aceca1b03aeb8c80ec9b9020ec8ba4eb82b420ec9c84ecb998ec fk:appliesToTask fk:n553a55303737 .
+fk:n533aed9994ec9eaceca784ec95953aeca780ed9c98eab48020ec9d98ec82 fk:appliesToTask fk:n553a55303737 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca780ed9c98eab48020414920ebb8 fk:appliesToTask fk:n553a55303737 .
+fk:n533aeab5aceca1b03aeca780ed9c98eab48020414920eca084ec88a020ec fk:appliesToTask fk:n553a55303737 .
+fk:n533aed9994ec9eaceca784ec95953aed9884ec9ea520eca780ed9c98eab4 fk:appliesToTask fk:n553a55303737 .
+fk:n553a55303738 fk:belongsTo fk:n503a503039 .
+fk:n553a55303739 fk:belongsTo fk:n503a503039 .
+fk:n533aeab5aceca1b03aed95a9eb8f99ed9b88eba0a820eab2b0eab3bc2041 fk:appliesToTask fk:n553a55303739 .
+fk:n553a55303830 fk:belongsTo fk:n503a503039 .
+fk:n533aeab5aceca1b03aeab3b5ec82acec9ea520ebb695eab4b420ec9c84ed fk:appliesToTask fk:n553a55303830 .
+fk:n553a55303831 fk:belongsTo fk:n503a503039 .
+fk:n533aeab5aceca1b03aeab5aceca1b020eca780ec8b9d20ecb197ebb487 fk:appliesToTask fk:n553a55303831 .
+fk:n553a55303832 fk:belongsTo fk:n503a503039 .
+fk:n533aec9888ebb0a93aeab2a8ec9ab8ecb2a020eb829cebb0a9eab8b0eab8 fk:appliesToTask fk:n553a55303832 .
+fk:n533aed9994ec9eaceca784ec95953aeab2a8ec9ab8ecb2a020ed9994ec9e fk:appliesToTask fk:n553a55303832 .
+fk:n533aed998debb3b43aeab2a8ec9ab8ecb2a020eb829cebb0a9eab8b0eab8 fk:appliesToTask fk:n553a55303832 .
+fk:n533aed998debb3b43aebaa85eca088c2b7ec97b0ed9cb420eba79eecb6a4 fk:appliesToTask fk:n553a55303832 .
+fk:n533aed9994ec9eaceca784ec95953aec868ced9994eca08420eb8f99eab2 fk:appliesToTask fk:n553a55303832 .
+fk:n553a55303833 fk:belongsTo fk:n503a503039 .
+fk:n533aec9888ebb0a93aeb8c80ed989520ed9689ec82acc2b7ecb695eca09c fk:appliesToTask fk:n553a55303833 .
+fk:n533aeab5aceab8893aeab5aceab88920ec8898ec9a94ec9888ecb8a12041 fk:appliesToTask fk:n553a55303833 .
+fk:n533aeab5aceab8893aeb8c80ed989520ed9689ec82ac20eab5aceab88920 fk:appliesToTask fk:n553a55303833 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab3a0eb9f8920414920ec98 fk:appliesToTask fk:n553a55303833 .
+fk:n533aed998debb3b43aebb3b4eb8f84ec9e90eba38c20414920ecb488ec95 fk:appliesToTask fk:n553a55303833 .
+fk:n533aed998debb3b43aeca780ec97ad20ecb695eca09c20ec97b0eab38420 fk:appliesToTask fk:n553a55303833 .
+fk:n533aed998debb3b43aecb695eca09cc2b7eb8c80ed989520ed9689ec82ac fk:appliesToTask fk:n553a55303833 .
+fk:n533aed998debb3b43aeab3b5eab09c20ed9689ec82ac20ec8b9cebafbc20 fk:appliesToTask fk:n553a55303833 .
+fk:n553a55303834 fk:belongsTo fk:n503a503039 .
+fk:n533aec8381ed99a9eab480eba6ac3aec868cebb0a9eba0a520eb8f99ec9b fk:appliesToTask fk:n553a55303834 .
+fk:n533aed9994ec9eaceca784ec95953aec868cebb0a9eba0a520ec9d91ec9b fk:appliesToTask fk:n553a55303834 .
+fk:n553a55303835 fk:belongsTo fk:n503a503039 .
+fk:n533aed9994ec9eaceca784ec95953aec9a94ec9691ebb391ec9b9020ed99 fk:appliesToTask fk:n553a55303835 .
+fk:n533aec9888ebb0a93aec9a94ec9691ebb391ec9b90c2b7eb85b8ec9db8ec fk:appliesToTask fk:n553a55303835 .
+fk:n533aed9994ec9eaceca784ec95953aec82b0eab08420ebacb8ed9994ec9e fk:appliesToTask fk:n553a55303835 .
+fk:n533aec9888ebb0a93aec82acecb0b0c2b7ebacb8ed9994ec9eac20ed9994 fk:appliesToTask fk:n553a55303835 .
+fk:n553a55303836 fk:belongsTo fk:n503a503039 .
+fk:n533aed9994ec9eaceca784ec95953aeb868decb48c20ec868cebb0a9ec9a fk:appliesToTask fk:n553a55303836 .
+fk:n533aed998debb3b43aebb688ebb29520eca3bceca095ecb0a820ec868ced fk:appliesToTask fk:n553a55303836 .
+fk:n533aed9994ec9eaceca784ec95953aec868ced9994eca08420ec9c84ecb9 fk:appliesToTask fk:n553a55303836 .
+fk:n533aed9994ec9eaceca784ec95953aec868ced9994eca08420eb8f99eab2 fk:appliesToTask fk:n553a55303836 .
+fk:n533aed9994ec9eaceca784ec95953aec868ced9994eca08420eca3bcebb3 fk:appliesToTask fk:n553a55303836 .
+fk:n553a55303837 fk:belongsTo fk:n503a503039 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020ecb69ceb8f fk:appliesToTask fk:n553a55303837 .
+fk:n533aed998debb3b43aec82b0ebb68820ec9c84ed9798ec9dbc20414920eb fk:appliesToTask fk:n553a55303837 .
+fk:n533aed9994ec9eaceca784ec95953aec82b0ebb68820eca784ed9994eb8c fk:appliesToTask fk:n553a55303837 .
+fk:n533aed9994ec9eaceca784ec95953aec82b0ebb68820ed9995ec82b020ea fk:appliesToTask fk:n553a55303837 .
+fk:n533aed9994ec9eaceca784ec95953aec95bceab08420ec82b0ebb68820ec fk:appliesToTask fk:n553a55303837 .
+fk:n533aec8381ed99a9eab480eba6ac3aec82b0eba6bcecb2ad20ec82b0ebb6 fk:appliesToTask fk:n553a55303837 .
+fk:n533aec8381ed99a9eab480eba6ac3aec82b0ebb68820ed9995ec82b02041 fk:appliesToTask fk:n553a55303837 .
+fk:n533aed9994ec9eaceca784ec95953aec82b0ebb68820414920eab090ec8b fk:appliesToTask fk:n553a55303837 .
+fk:n553a55303838 fk:belongsTo fk:n503a503039 .
+fk:n533aeab5aceca1b03aeca084eab8b0ecb0a820ec82aceab3a020eab5acec fk:appliesToTask fk:n553a55303838 .
+fk:n533aed9994ec9eaceca784ec95953aed839cec9691eab49120ec8b9cec84 fk:appliesToTask fk:n553a55303838 .
+fk:n533aed9994ec9eaceca784ec95953aeca084eab8b0ecb0a820ec9eacebb0 fk:appliesToTask fk:n553a55303838 .
+fk:n533aed9994ec9eaceca784ec95953a455353c2b7ebb0b0ed84b0eba6ac20 fk:appliesToTask fk:n553a55303838 .
+fk:n533aed9994ec9eaceca784ec95953aeca084eab8b0ecb0a820ecb0a8eca2 fk:appliesToTask fk:n553a55303838 .
+fk:n533aec9888ebb0a93aed839cec9691eab49120ec8b9cec84a420ed9994ec fk:appliesToTask fk:n553a55303838 .
+fk:n533aec9888ebb0a93aeca084eab8b0ecb0a820ecb6a9eca084eab5acec97 fk:appliesToTask fk:n553a55303838 .
+fk:n533aec9888ebb0a93aeba6aced8aacebb0b0ed84b0eba6ac20eab3b5ec9e fk:appliesToTask fk:n553a55303838 .
+fk:n533aeab5aceab8893a41454420eab480eba6ac20ec8381ed839c20414920 fk:appliesToTask fk:n553a55303838 .
+fk:n533aec9888ebb0a93a45535320414920ec9db4ec8381eca795ed9b8420ec fk:appliesToTask fk:n553a55303838 .
+fk:n533aec9888ebb0a93aeca084eb8f99ed82a5ebb3b4eb939cc2b7ebb0b0ed fk:appliesToTask fk:n553a55303838 .
+fk:n533aed998debb3b43aeca084eab8b0ecb0a8c2b7ebb0b0ed84b0eba6ac20 fk:appliesToTask fk:n553a55303838 .
+fk:n533aed9994ec9eaceca784ec95953aeca780ed9598eca3bcecb0a8ec9ea5 fk:appliesToTask fk:n553a55303838 .
+fk:n533aed9994ec9eaceca784ec95953aec84a0ebb09520eb82b420eca084ea fk:appliesToTask fk:n553a55303838 .
+fk:n533aec9888ebb0a93aeb8db0ec9db4ed84b0ec84bced84b0c2b7ebb0b0ed fk:appliesToTask fk:n553a55303838 .
+fk:n533aec9888ebb0a93aeca084eab8b0ecb0a820ed9994ec9eac20eca795ed fk:appliesToTask fk:n553a55303838 .
+fk:n533aec9888ebb0a93aeb8db0ec9db4ed84b0ec84bced84b020ed9994ec9e fk:appliesToTask fk:n553a55303838 .
+fk:n553a55303839 fk:belongsTo fk:n503a503039 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca784ec9595ed999c fk:appliesToTask fk:n553a55303839 .
+fk:n553a55303930 fk:belongsTo fk:n503a503130 .
+fk:n533aed9994ec9eaceca784ec95953aeca084eab8b0ecb0a820ec9eacebb0 fk:appliesToTask fk:n553a55303930 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceca1b0ec82ac204149 fk:appliesToTask fk:n553a55303930 .
+fk:n553a55303931 fk:belongsTo fk:n503a503130 .
+fk:n553a55303932 fk:belongsTo fk:n503a503130 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb8ba4ec8898ec82acec8381ec9e90 fk:appliesToTask fk:n553a55303932 .
+fk:n533aec9888ebb0a93aec868cebb0a9ed8ab9ebb384ec82acebb295eab2bd fk:appliesToTask fk:n553a55303932 .
+fk:n533aed9994ec9eaceca784ec95953aec868ced9994eca08420eca3bcebb3 fk:appliesToTask fk:n553a55303932 .
+fk:n553a55303933 fk:belongsTo fk:n503a503130 .
+fk:n553a55303934 fk:belongsTo fk:n503a503131 .
+fk:n553a55303935 fk:belongsTo fk:n503a503131 .
+fk:n533aeab5aceca1b03a414920ecb0a8eb9f89eab5aceca1b020eb8f84ec9a fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceca1b03aeab0afebb28cc2b7ec97b0ec958820eab3a0eba6bd fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceca1b03aeab590ed86b5ec82aceab3a02032ecb0a8ec82acea fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5acebaa85ec9ea5ebb98420ed fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ebb0b0ec86a120ec9d91eab889eb fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceca1b03aec8ab9eab095eab8b020eab087ed9e9820ec9b90ea fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceab8893aeab5aceab889ecb0a820eab590ed86b5ec82aceab3 fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ec8aa4ed94bcecbba420eb8c80ed fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceca1b03aeab3a0ecb8b5eab1b4ebacbc20eab5aceca1b020eb fk:appliesToTask fk:n553a55303935 .
+fk:n533aed998debb3b43aeab0afebb28cc2b7ed95b4ec958820ec9588eca084 fk:appliesToTask fk:n553a55303935 .
+fk:n533aeab5aceca1b03a534e5320ec9eaceb829c20eca795ed9b8420414920 fk:appliesToTask fk:n553a55303935 .
+fk:n553a55303936 fk:belongsTo fk:n503a503131 .
+fk:n533aed9994ec9eaceca784ec95953aeb868decb48c20ec868cebb0a9ec9a fk:appliesToTask fk:n553a55303936 .
+fk:n533aeab5aceca1b03aeab0afebb28cc2b7ec97b0ec958820eab3a0eba6bd fk:appliesToTask fk:n553a55303936 .
+fk:n533aeab5aceca1b03aeca080ec8898eca780c2b7ed9598ecb29c20414920 fk:appliesToTask fk:n553a55303936 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5acebaa85ec9ea5ebb98420ed fk:appliesToTask fk:n553a55303936 .
+fk:n533aed998debb3b43aebacbceb8680ec9db420ec82aceab3a020ec9c84ed fk:appliesToTask fk:n553a55303936 .
+fk:n533aeab5aceca1b03aec95bceab08420ec97b4ed9994ec838120eb939ceb fk:appliesToTask fk:n553a55303936 .
+fk:n533aeab5aceca1b03aec8898eb829ceab5aceca1b020ec9881ec838120ec fk:appliesToTask fk:n553a55303936 .
+fk:n533aed998debb3b43aeab0afebb28cc2b7ed95b4ec958820ec9588eca084 fk:appliesToTask fk:n553a55303936 .
+fk:n533aeab5aceca1b03aed919ceba59820eab2bdeba19c20414920ec9888ec fk:appliesToTask fk:n553a55303936 .
+fk:n553a55303937 fk:belongsTo fk:n503a503131 .
+fk:n533aeab5aceca1b03a414920ec8ba4eca285ec9e9020ec8898ec838920ed fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5aceca1b020eca084ebacb8ea fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aeab0afebb28cc2b7ec97b0ec958820eab3a0eba6bd fk:appliesToTask fk:n553a55303937 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020ecb69ceb8f fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aecb998eba7a420eb85b8ec9db820ec8ba4eca28520 fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aeb93b1ec82b0eba19c20ec9588ec8bac20515220ec fk:appliesToTask fk:n553a55303937 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab5adeab080eca780eca090ebb288 fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aec8898ec838920eab5acec97ad20ebb0b0eca09520 fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aeb93b1ec82b0eab09d20ed9cb4eb8c80ed8fb020ec fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aec8ba4eca285ec9e9020ec98b720ec8389ec838120 fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aec95bceab08420ec97b4ed9994ec838120eb939ceb fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5b0eca79120eab491ec97ad20 fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eca1b0eca285ec9e9020414920ec fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aec82b0ec958520ec82aceab3a020eb8ba4ebb09cec fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aec8898eca49120ec868ceb829820414920ed8c90eb fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aec82b0ec958520eab5aceca1b020ed97aceab8b020 fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aed919ceba59820eab2bdeba19c20414920ec9888ec fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aec96b4eba6b0ec9db420ec8ba4eca2852043435456 fk:appliesToTask fk:n553a55303937 .
+fk:n533aeab5aceca1b03aec9c84ec84b1ec9881ec838120414920ec8ba4eca2 fk:appliesToTask fk:n553a55303937 .
+fk:n553a55303938 fk:belongsTo fk:n503a503131 .
+fk:n533aed9994ec9eaceca784ec95953aec838ceb939cec9c84ecb998ed8ca8 fk:appliesToTask fk:n553a55303938 .
+fk:n533aeab5aceca1b03aeb939ceba1a020334420ed9884ec9ea520eba7a4ed fk:appliesToTask fk:n553a55303938 .
+fk:n533aeab5aceca1b03aeab3b5ec82acec9ea520ebb695eab4b420ec9c84ed fk:appliesToTask fk:n553a55303938 .
+fk:n533aeab5aceca1b03aebb695eab4b420eba7a4ebaab0ec9e9020eba088ec fk:appliesToTask fk:n553a55303938 .
+fk:n533aeab5aceca1b03aebb695eab4b420ec9c84ed979820414920ebaaa8eb fk:appliesToTask fk:n553a55303938 .
+fk:n533aeab5aceca1b03a5553415220ec9e90ec9b90eab480eba6ac204149 fk:appliesToTask fk:n553a55303938 .
+fk:n533aeab5aceca1b03aebb695eab4b420eab1b4ebacbc20eab3b5eab08420 fk:appliesToTask fk:n553a55303938 .
+fk:n533aeab5aceca1b03aec9db8ebaa85eab280ec83892034eca1b120ebb3b4 fk:appliesToTask fk:n553a55303938 .
+fk:n553a55303939 fk:belongsTo fk:n503a503131 .
+fk:n533aec9888ebb0a93aed9994ed9599ebacbceca78820ecb7a8eab88920ec fk:appliesToTask fk:n553a55303939 .
+fk:n553a55313030 fk:belongsTo fk:n503a503131 .
+fk:n533aeab5aceca1b03aebb28ceca791c2b7eb8f99ebacbc20ecb69ceb8f99 fk:appliesToTask fk:n553a55313030 .
+fk:n533aec8381ed99a9eab480eba6ac3a31313920ec839ded999cec9588eca0 fk:appliesToTask fk:n553a55313030 .
+fk:n533aed998debb3b43aebb28cec8f98ec9e8420ec9c84ed979820ec8b9cea fk:appliesToTask fk:n553a55313030 .
+fk:n553a55313031 fk:belongsTo fk:n503a503131 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab090eca095c2b7ec9c84eab8b020 fk:appliesToTask fk:n553a55313031 .
+fk:n553a55313032 fk:belongsTo fk:n503a503131 .
+fk:n533aeab5aceca1b03aeab5aceca1b0ed999ceb8f99ec9dbceca780204149 fk:appliesToTask fk:n553a55313032 .
+fk:n553a55313033 fk:belongsTo fk:n503a503131 .
+fk:n533aeab5aceca1b03aeab5aceca1b0ec9ea5ebb98420eca090eab2802041 fk:appliesToTask fk:n553a55313033 .
+fk:n553a55313034 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893aec84ac20eca780ec97ad20ec9b90eab2a920ec9d91 fk:appliesToTask fk:n553a55313034 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9d91eab889ecb298ecb99820eca7 fk:appliesToTask fk:n553a55313034 .
+fk:n553a55313035 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ec8ba0eab3a020414920ec fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aec9881ec8381ec8ba0eab3a02041492043505220ed fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aeb939ceba1a02041454420ebb0b0ec86a1 fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893a34eb8c8020eca491eca69d20eca781ed968920ec9d fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ebb0b0ec86a120ec9d91eab889eb fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aed9599eab590c2b7eca781ec9ea52043505220eab5 fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893a43505220eab590ec9ca120414920ed94bceb939ceb fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aec8baceca095eca78020eab3a0ec9c84ed979820ea fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ec8b9cebafbc20ec9d91eb fk:appliesToTask fk:n553a55313035 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8baceca095eca78020ec8ba0eab3 fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893a41454420eab480eba6ac20ec8381ed839c20414920 fk:appliesToTask fk:n553a55313035 .
+fk:n533aed998debb3b43aec8baced8f90ec868cec839dec88a020414920ec9e fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ebaaa9eab2a9ec9e9020ec fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ecb298ecb99820eca78820 fk:appliesToTask fk:n553a55313035 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9881ec83812043505220eca780eb fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ec82aced9b8420eb8db0ec fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893a41454420ec9c84ecb99820414920ec9588eb82b4 fk:appliesToTask fk:n553a55313035 .
+fk:n533aed998debb3b43a43505220ec849ced8faced84b0eca68820414920eb fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ec868cec839d20ec9888ec fk:appliesToTask fk:n553a55313035 .
+fk:n533aeab5aceab8893aeb939ceba1a02041454420ecb0a9eca780eca09020 fk:appliesToTask fk:n553a55313035 .
+fk:n553a55313036 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893a414920eca491eca69deb8f8420ebb684eba598c2b7 fk:appliesToTask fk:n553a55313036 .
+fk:n533aeab5aceab8893aec9db4ec86a120eab1b0ebb68020ec82acec9ca020 fk:appliesToTask fk:n553a55313036 .
+fk:n533aeab5aceab8893aebb391ec9b9020ec8898ec9aa920eab080eb8aa520 fk:appliesToTask fk:n553a55313036 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb8ba4ec8898ec82acec8381ec9e90 fk:appliesToTask fk:n553a55313036 .
+fk:n533aec8381ed99a9eab480eba6ac3aebb391ec9b9020ec8898ec9aa920ea fk:appliesToTask fk:n553a55313036 .
+fk:n553a55313037 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893aec9881ec8381ec8ba0eab3a02041492043505220ed fk:appliesToTask fk:n553a55313037 .
+fk:n533aeab5aceab8893aeab5aceab889ed999ceb8f99ec9dbceca780204149 fk:appliesToTask fk:n553a55313037 .
+fk:n533aeab5aceab8893aeab5aceab889ed999ceb8f99ec9dbceca780204149_2 fk:appliesToTask fk:n553a55313037 .
+fk:n533aed9689eca0953aebacb4ec84a0ed86b5ec8ba020ec9d8cec9881eca7 fk:appliesToTask fk:n553a55313037 .
+fk:n533aeab5aceab8893aeab5aceab88920ed9288eca788eca780ed919c20ec fk:appliesToTask fk:n553a55313037 .
+fk:n533aed9689eca0953aebafbcec9b9020414920ebb684eba598c2b7eb8bb5 fk:appliesToTask fk:n553a55313037 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca091ec889820ed9288eca7882041 fk:appliesToTask fk:n553a55313037 .
+fk:n533aed9689eca0953aec868cebb0a9ec8b9cec84a4eab480eba6acec9785 fk:appliesToTask fk:n553a55313037 .
+fk:n553a55313038 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893a414920eab080ec8381ed9998ec9e9020eab5aceab8 fk:appliesToTask fk:n553a55313038 .
+fk:n533aed9689eca0953aed86b5ed95a9ebb3b8ebb68020eca1b0eca781c2b7 fk:appliesToTask fk:n553a55313038 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eca1b0eca285ec9e9020414920ec fk:appliesToTask fk:n553a55313038 .
+fk:n533aeab5aceab8893aeab5aceab88920eab590ec9ca120ec9db4ec889820 fk:appliesToTask fk:n553a55313038 .
+fk:n533aed998debb3b43aed9994ec9eac20ec9eaced988420414920ec8b9ceb fk:appliesToTask fk:n553a55313038 .
+fk:n533aec9888ebb0a93aec84b1eb8aa5ec9c84eca3bcec84a4eab384204149 fk:appliesToTask fk:n553a55313038 .
+fk:n533aeab5aceca1b03aeb8c80ed9895ecb0a8eb9f8920ed9891ecb0a920ea fk:appliesToTask fk:n553a55313038 .
+fk:n533aec8381ed99a9eab480eba6ac3aec868cebb0a9eba0a520eb8f99ec9b fk:appliesToTask fk:n553a55313038 .
+fk:n533aed998debb3b43aec9c84eab8b020ec868ced86b520414920ec8b9ceb fk:appliesToTask fk:n553a55313038 .
+fk:n553a55313039 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893aeab5aceab889ecb0a820ec9d98ec95bded9288c2b7 fk:appliesToTask fk:n553a55313039 .
+fk:n533aed9689eca0953aebacbced928820ec9eaceab3a020414920eab480eb fk:appliesToTask fk:n553a55313039 .
+fk:n533aeab5aceab8893aec84ac20eca780ec97ad20ec9d91eab88920ec9d98 fk:appliesToTask fk:n553a55313039 .
+fk:n553a55313130 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893aeab5aceab88920eab090ec97bc20eb85b8ecb69c20 fk:appliesToTask fk:n553a55313130 .
+fk:n533aeab5aceab8893aeab5aceab889ecb0a820eb82b420eab090ec97bc20 fk:appliesToTask fk:n553a55313130 .
+fk:n533aeab5aceab8893aeab090ec97bcebb39120ec9ca0ed968920eab5acea fk:appliesToTask fk:n553a55313130 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab090ec97bcebb39120ec9d98ec8b fk:appliesToTask fk:n553a55313130 .
+fk:n553a55313131 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893aeb8f84ec849ceca780ec97ad20ec9d91eab889ed99 fk:appliesToTask fk:n553a55313131 .
+fk:n533aed9994ec9eaceca784ec95953aec84ac20ed9994ec9eac20ec9d98ec fk:appliesToTask fk:n553a55313131 .
+fk:n533aeab5aceab8893aec84ac20ec9d91eab889ed9998ec9e9020ed97acea fk:appliesToTask fk:n553a55313131 .
+fk:n533aec9888ebb0a93aec84ac20eca780ec97ad20ed9994ec9eac20ec9888 fk:appliesToTask fk:n553a55313131 .
+fk:n533aed998debb3b43aec84ac20eca3bcebafbc20414920ec9588eca08420 fk:appliesToTask fk:n553a55313131 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ebb0b0ec86a120ec9d91eab889eb fk:appliesToTask fk:n553a55313131 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9b90eab1b0eba6ac20ec84ac20ec fk:appliesToTask fk:n553a55313131 .
+fk:n533aeab5aceab8893aeb8f84ec849ceca780ec97ad20ec9d91eab88920ec fk:appliesToTask fk:n553a55313131 .
+fk:n533aeab5aceca1b03aec84ac20eca780ec97ad20ec9b90eab2a920eab5ac fk:appliesToTask fk:n553a55313131 .
+fk:n533aeab5aceab8893aec84ac20eca780ec97ad20ec9b90eab2a920ec9d91 fk:appliesToTask fk:n553a55313131 .
+fk:n533aec8381ed99a9eab480eba6ac3aec84acc2b7ed95b4ec838120ec8ba0 fk:appliesToTask fk:n553a55313131 .
+fk:n533aeab5aceca1b03aec82b0ec958520eab5aceca1b020ed97aceab8b020 fk:appliesToTask fk:n553a55313131 .
+fk:n533aeab5aceab8893aec84ac20eca780ec97ad20ec9d91eab88920ec9d98 fk:appliesToTask fk:n553a55313131 .
+fk:n533aed9994ec9eaceca784ec95953aec95bceab08420ec82b0ebb68820ec fk:appliesToTask fk:n553a55313131 .
+fk:n533aec8381ed99a9eab480eba6ac3aed95b4eab2bd20ed95b4ec838120ec fk:appliesToTask fk:n553a55313131 .
+fk:n553a55313132 fk:belongsTo fk:n503a503132 .
+fk:n533aeab5aceab8893aeab5aceab889ecb0a820ec9b90eab2a920ec9d98eb fk:appliesToTask fk:n553a55313132 .
+fk:n553a55313133 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aed9994ec9eacec9588eca084eca1b0ec82ac20eab2 fk:appliesToTask fk:n553a55313133 .
+fk:n533aec9888ebb0a93aed9994ec9eacec9588eca084eca1b0ec82ac20ec9d fk:appliesToTask fk:n553a55313133 .
+fk:n533aec9888ebb0a93aec868cebb0a9eab280ec82ac20ec82aceca7842041 fk:appliesToTask fk:n553a55313133 .
+fk:n533aec9888ebb0a93aed9994ec9eacec9588eca084eca1b0ec82ac20eb8c fk:appliesToTask fk:n553a55313133 .
+fk:n533aed9994ec9eaceca784ec95953aec868cebb0a9eab280ec82ac20ec97 fk:appliesToTask fk:n553a55313133 .
+fk:n533aec9888ebb0a93aed9994ec9eacec9588eca084eca1b0ec82ac20eab2_2 fk:appliesToTask fk:n553a55313133 .
+fk:n553a55313134 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aec9aa9eb8f84ebb380eab2bd20ec868cebb0a9ec8b fk:appliesToTask fk:n553a55313134 .
+fk:n533aec9888ebb0a93aeab1b4ecb695ed9788eab08020eb8f99ec9d9820ed fk:appliesToTask fk:n553a55313134 .
+fk:n533aec9888ebb0a93aec9984eab3b5eab280ec82ac20ec82aceca7842041 fk:appliesToTask fk:n553a55313134 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec8b9cec84a4eab3b5ec82ac20ecb0 fk:appliesToTask fk:n553a55313134 .
+fk:n533aec9888ebb0a93aeab1b4ecb695ed9788eab08020eb8f99ec9d982041 fk:appliesToTask fk:n553a55313134 .
+fk:n553a55313135 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec9588eca084eab480eba6acec9e90 fk:appliesToTask fk:n553a55313135 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec8b9cec84a420eab3a0ec9ea520ec fk:appliesToTask fk:n553a55313135 .
+fk:n533aec9888ebb0a93aebb984ec8381eab5acc2b7ed94bceb829ced86b5eb fk:appliesToTask fk:n553a55313135 .
+fk:n533aec9888ebb0a93aec9e90ecb2b4eca090eab28020ec9db4ed96892041 fk:appliesToTask fk:n553a55313135 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec9588eca084eab480eba6acec9e90_2 fk:appliesToTask fk:n553a55313135 .
+fk:n533aec9888ebb0a93aeab480eab384ec9db820ec868cebb0a9ec9588eca0 fk:appliesToTask fk:n553a55313135 .
+fk:n553a55313136 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aec9e90ecb2b4eca090eab28020ebb3b4eab3a0ec84 fk:appliesToTask fk:n553a55313136 .
+fk:n533aed9689eca0953aec868cebb0a9ec8b9cec84a4ec9785ecb2b420ebb6 fk:appliesToTask fk:n553a55313136 .
+fk:n533aec9888ebb0a93aec9e90ecb2b4eca090eab28020ec9db4ed96892041 fk:appliesToTask fk:n553a55313136 .
+fk:n533aed9994ec9eaceca784ec95953aeb8ba4eca491ec9db4ec9aa9ec9785 fk:appliesToTask fk:n553a55313136 .
+fk:n553a55313137 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aeb8ba4eca491ec9db4ec9aa9ec9785ec868c20ec95 fk:appliesToTask fk:n553a55313137 .
+fk:n533aec9888ebb0a93aebacb4ec9db820ec8899ebb095c2b7ebacb4ec9db8 fk:appliesToTask fk:n553a55313137 .
+fk:n533aec9888ebb0a93aeb85b8eb9e98ebb0a9c2b75043ebb0a920ebb080ec fk:appliesToTask fk:n553a55313137 .
+fk:n533aec9888ebb0a93aec8899ebb095ec8b9cec84a420ed9994ec9eacec95 fk:appliesToTask fk:n553a55313137 .
+fk:n533aed9994ec9eaceca784ec95953aeb8ba4eca491ec9db4ec9aa9ec9785 fk:appliesToTask fk:n553a55313137 .
+fk:n553a55313138 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aeca3bced839ded9994ec9eac20ec82aceba79d20ea fk:appliesToTask fk:n553a55313138 .
+fk:n533aec9888ebb0a93aeb868dec96b4ecb48cebafbcebb095c2b7ed8e9cec fk:appliesToTask fk:n553a55313138 .
+fk:n533aec9888ebb0a93aeca3bced839dec9aa920ec868cebb0a9ec8b9cec84 fk:appliesToTask fk:n553a55313138 .
+fk:n533aec9888ebb0a93aec9984eab3b5eab280ec82ac20ec82aceca7842041 fk:appliesToTask fk:n553a55313138 .
+fk:n533aed998debb3b43aec9588eca08420ed9689eb8f9920ebb380ed999420 fk:appliesToTask fk:n553a55313138 .
+fk:n533aed9994ec9eaceca784ec95953aeca3bced839dec9aa920ec868cebb0 fk:appliesToTask fk:n553a55313138 .
+fk:n533aec9888ebb0a93aeb8ba4eab080eab5acc2b7eb8ba8eb8f85eca3bced fk:appliesToTask fk:n553a55313138 .
+fk:n533aec8381ed99a9eab480eba6ac3aec82acebacbcec9db8ed84b0eb84b7 fk:appliesToTask fk:n553a55313138 .
+fk:n533aeab5aceca1b03aeab5aceca1b020eb8ba4ebb09c20eca3bced839d20 fk:appliesToTask fk:n553a55313138 .
+fk:n533aed9994ec9eaceca784ec95953aec82b0eba6bc20ec9db8eca09120ec fk:appliesToTask fk:n553a55313138 .
+fk:n533aec9888ebb0a93aeab3b5eb8f99eca3bced839d20ec84b8eb8c8020ec fk:appliesToTask fk:n553a55313138 .
+fk:n533aec9888ebb0a93aeb85b8ed9b8420ec9584ed8c8ced8ab820ec97b0ea fk:appliesToTask fk:n553a55313138 .
+fk:n533aed9994ec9eaceca784ec95953aeca084eab8b0ed9994ec9eac204149 fk:appliesToTask fk:n553a55313138 .
+fk:n553a55313139 fk:belongsTo fk:n503a503133 .
+fk:n533aeab5aceab8893aeab3a0ec9c84ed979820eb8f85eab1b0eb85b8ec9d fk:appliesToTask fk:n553a55313139 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ecb69ceb8f9920eb fk:appliesToTask fk:n553a55313139 .
+fk:n533aed998debb3b43aec98a8ec97b4eca788ed999820eab3a0ec9c84ed97 fk:appliesToTask fk:n553a55313139 .
+fk:n533aec8381ed99a9eab480eba6ac3aeca084eb9dbceb8f8420ec82aced88 fk:appliesToTask fk:n553a55313139 .
+fk:n533aeab5aceab8893aecb7a8ec95bdeca78020eab5aceab889ecb0a820ea fk:appliesToTask fk:n553a55313139 .
+fk:n533aed998debb3b43aeb8f85eab1b0eb85b8ec9db820ec9588ebb68020ec fk:appliesToTask fk:n553a55313139 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb8f85eab1b0eb85b8ec9db820ec9d fk:appliesToTask fk:n553a55313139 .
+fk:n533aeab5aceca1b03aeb8f85eab1b0eb85b8ec9db820414920ec9d91eab8 fk:appliesToTask fk:n553a55313139 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ecb7a8ec95bd20eb fk:appliesToTask fk:n553a55313139 .
+fk:n533aed998debb3b43aecb2adeab081ec9ea5ec95a0ec9db820ec8898ec96 fk:appliesToTask fk:n553a55313139 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9eaced839d20eab3a0eba0b9ec9e fk:appliesToTask fk:n553a55313139 .
+fk:n533aec8381ed99a9eab480eba6ac3aecb2adeab081c2b7ec96b8ec96b4ec fk:appliesToTask fk:n553a55313139 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8aa4eba788ed8ab8ec9b8cecb998 fk:appliesToTask fk:n553a55313139 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9e90ecb998eb8ba8ecb2b420ebb3 fk:appliesToTask fk:n553a55313139 .
+fk:n533aed9994ec9eaceca784ec95953aec9ea5ec95a0ec9db820eab080eab5 fk:appliesToTask fk:n553a55313139 .
+fk:n533aed9994ec9eaceca784ec95953aeb8f85eab1b0eb85b8ec9db820ed99 fk:appliesToTask fk:n553a55313139 .
+fk:n533aed998debb3b43aec8b9ceab081ec9ea5ec95a0ec9db820ec9d8cec84 fk:appliesToTask fk:n553a55313139 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ec9c84ed979820ec fk:appliesToTask fk:n553a55313139 .
+fk:n533aec9888ebb0a93aec9ea5ec95a0ec9db820eab080eab5ac20ed9994ec fk:appliesToTask fk:n553a55313139 .
+fk:n533aed998debb3b43aebb09ceb8bacec9ea5ec95a0ec9db820ec89acec9a fk:appliesToTask fk:n553a55313139 .
+fk:n533aed9689eca0953aeab3b5eca781eab8b0eab09520eca090eab28020ec fk:appliesToTask fk:n553a55313139 .
+fk:n533aec9888ebb0a93aeb8f85eab1b0eb85b8ec9db820ed9994ec9eac20ea fk:appliesToTask fk:n553a55313139 .
+fk:n533aeab5aceca1b03aecb2adeab081ec9ea5ec95a0ec9db820ebacb8ec9e fk:appliesToTask fk:n553a55313139 .
+fk:n533aec9888ebb0a93aed9994ec9eaceb8c80ed94bc20ec9588ec8bacecbd fk:appliesToTask fk:n553a55313139 .
+fk:n533aeab5aceab8893aecb2adeab081ec9ea5ec95a0ec9db820ec8898ec96 fk:appliesToTask fk:n553a55313139 .
+fk:n553a55313230 fk:belongsTo fk:n503a503133 .
+fk:n533aed998debb3b43aeca084ed86b5ec8b9cec9ea520ec8381ec9db82041 fk:appliesToTask fk:n553a55313230 .
+fk:n533aed9994ec9eaceca784ec95953aeca084ed86b5ec8b9cec9ea520ed99 fk:appliesToTask fk:n553a55313230 .
+fk:n533aec9888ebb0a93aeca084ed86b5ec8b9cec9ea52041496f5420ed9994 fk:appliesToTask fk:n553a55313230 .
+fk:n553a55313231 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aebb984eb8b90ed9598ec9ab0ec8aa420eb829cebb0 fk:appliesToTask fk:n553a55313231 .
+fk:n533aec9888ebb0a93aec99b8eab5adec9db820eab7bceba19cec9e9020ec fk:appliesToTask fk:n553a55313231 .
+fk:n533aec9888ebb0a93aeba788ec9d84ed9a8ceab480c2b7eab2bdeba19ceb fk:appliesToTask fk:n553a55313231 .
+fk:n533aec9888ebb0a93aeab2a8ec9ab8ecb2a020eb829cebb0a9eab8b0eab8 fk:appliesToTask fk:n553a55313231 .
+fk:n533aed9994ec9eaceca784ec95953aebb984eb8b90ed9598ec9ab0ec8aa4 fk:appliesToTask fk:n553a55313231 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ebaaa9ebb3b4ec9dbceb9fac fk:appliesToTask fk:n553a55313231 .
+fk:n533aec9888ebb0a93aed9994ebaaa9ebb3b4ec9dbceb9fac20eab080eab5 fk:appliesToTask fk:n553a55313231 .
+fk:n533aed9994ec9eaceca784ec95953aeab2a8ec9ab8ecb2a020ed9994ec9e fk:appliesToTask fk:n553a55313231 .
+fk:n533aed998debb3b43aeab780eb868dc2b7eab780ecb48cec9db820414920 fk:appliesToTask fk:n553a55313231 .
+fk:n533aed998debb3b43aeab2a8ec9ab8ecb2a020eb829cebb0a9eab8b0eab8 fk:appliesToTask fk:n553a55313231 .
+fk:n533aec9888ebb0a93aecbaa0ed9591ec9ea520ed9994ec9eac20ec9c84ed fk:appliesToTask fk:n553a55313231 .
+fk:n533aed9689eca0953aecb2adec82ac20ec9790eb8488eca78020414920ec fk:appliesToTask fk:n553a55313231 .
+fk:n533aed9994ec9eaceca784ec95953aec868ced9994eca08420eb8f99eab2 fk:appliesToTask fk:n553a55313231 .
+fk:n553a55313232 fk:belongsTo fk:n503a503133 .
+fk:n533aed9994ec9eaceca784ec95953aec838ceb939cec9c84ecb998ed8ca8 fk:appliesToTask fk:n553a55313232 .
+fk:n533aed9994ec9eaceca784ec95953aeab3b5ec9ea5c2b7ebacbceba598ec fk:appliesToTask fk:n553a55313232 .
+fk:n533aec9888ebb0a93aeab3b5ec9ea5c2b7ecb0bdeab3a020ed9994ec9eac fk:appliesToTask fk:n553a55313232 .
+fk:n533aec9888ebb0a93aebacbceba598ecb0bdeab3a020eb9e99c2b7eca081 fk:appliesToTask fk:n553a55313232 .
+fk:n533aec9888ebb0a93aeba6aced8aacebb0b0ed84b0eba6ac20eab3b5ec9e fk:appliesToTask fk:n553a55313232 .
+fk:n533aec9888ebb0a93aeab3b5ec9ea520ec9aa9eca091c2b7ec9aa9eb8ba8 fk:appliesToTask fk:n553a55313232 .
+fk:n533aeab5aceab8893aeab3b5eab3b5ec9ea5ec868c20414920ec93b0eb9f fk:appliesToTask fk:n553a55313232 .
+fk:n533aed9994ec9eaceca784ec95953aec82b0ec9785eb8ba8eca78020ed99 fk:appliesToTask fk:n553a55313232 .
+fk:n533aec9888ebb0a93aec82b0ec9785eb8ba8eca78020414920ed9994ec9e fk:appliesToTask fk:n553a55313232 .
+fk:n553a55313233 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aebb984eb8b90ed9598ec9ab0ec8aa420eb829cebb0 fk:appliesToTask fk:n553a55313233 .
+fk:n533aec9888ebb0a93aec99b8eab5adec9db820eab7bceba19cec9e9020ec fk:appliesToTask fk:n553a55313233 .
+fk:n533aeab5aceab8893aeb868dec96b4ecb48c20eab5aceab88920eab3b5eb fk:appliesToTask fk:n553a55313233 .
+fk:n533aed9994ec9eaceca784ec95953aebb984eb8b90ed9598ec9ab0ec8aa4 fk:appliesToTask fk:n553a55313233 .
+fk:n533aec9888ebb0a93aeb868dec96b4ecb48cebafbcebb095c2b7ed8e9cec fk:appliesToTask fk:n553a55313233 .
+fk:n533aec9888ebb0a93aecb695ec82ac20eca084eab8b0ed9994ec9eac2041 fk:appliesToTask fk:n553a55313233 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb868dec96b4ecb48c20eca780ebb2 fk:appliesToTask fk:n553a55313233 .
+fk:n533aed9994ec9eaceca784ec95953aecb695ec82ac20ed9994ec9eac2041 fk:appliesToTask fk:n553a55313233 .
+fk:n553a55313234 fk:belongsTo fk:n503a503133 .
+fk:n553a55313235 fk:belongsTo fk:n503a503133 .
+fk:n533aec9888ebb0a93aeca3bced839ded9994ec9eac20ec82aceba79d20ea fk:appliesToTask fk:n553a55313235 .
+fk:n533aec9888ebb0a93aebb984eb8b90ed9598ec9ab0ec8aa420eb829cebb0 fk:appliesToTask fk:n553a55313235 .
+fk:n533aeab5aceab8893aeab3a0ec9c84ed979820eb8f85eab1b0eb85b8ec9d fk:appliesToTask fk:n553a55313235 .
+fk:n533aeab5aceca1b03aebb28ceca791c2b7eb8f99ebacbc20ecb69ceb8f99 fk:appliesToTask fk:n553a55313235 .
+fk:n533aeab5aceab8893aeb8299ec838120eab3a0ec9c84ed979820eb85b8ec fk:appliesToTask fk:n553a55313235 .
+fk:n533aed998debb3b43aec98a8ec97b4eca788ed999820eab3a0ec9c84ed97 fk:appliesToTask fk:n553a55313235 .
+fk:n533aeab5aceca1b03aeab889eba59820eab5aceca1b020ec9c84ed9798eb fk:appliesToTask fk:n553a55313235 .
+fk:n533aeab5aceab8893aec8baceca095eca78020eab3a0ec9c84ed979820ea fk:appliesToTask fk:n553a55313235 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ebb984ed9689ec9c84ed97982041 fk:appliesToTask fk:n553a55313235 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ecb7a8ec95bd20eb fk:appliesToTask fk:n553a55313235 .
+fk:n533aec9888ebb0a93aec9c84ed9798ebacbc20ed86b5ed95a9eca095ebb3 fk:appliesToTask fk:n553a55313235 .
+fk:n533aeab5aceab8893aec98a8ec97b4eca788ed999820eab3a0ec9c84ed97 fk:appliesToTask fk:n553a55313235 .
+fk:n533aeab5aceca1b03aec8ba0eab3a020ed8fadeca3bc20ec8b9c20414920 fk:appliesToTask fk:n553a55313235 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ec9c84ed979820ec fk:appliesToTask fk:n553a55313235 .
+fk:n553a55313236 fk:belongsTo fk:n503a503134 .
+fk:n553a55313237 fk:belongsTo fk:n503a503134 .
+fk:n533aed9994ec9eaceca784ec95953aecb69ceb8f9920eca49120eb8c80ec fk:appliesToTask fk:n553a55313237 .
+fk:n533aeab5aceca1b03aeab1b4ebacbc20eb82b4ebb68020eca095ebb3b420 fk:appliesToTask fk:n553a55313237 .
+fk:n533aed9994ec9eaceca784ec95953aec9c84ed9798ebacbc20ed9994ec9e fk:appliesToTask fk:n553a55313237 .
+fk:n533aec8381ed99a9eab480eba6ac3aecb69ceb8f9920eca095ebb3b42041 fk:appliesToTask fk:n553a55313237 .
+fk:n533aec9888ebb0a93aec9c84ed9798ebacbc20eca080ec9ea5eb9f8920ec fk:appliesToTask fk:n553a55313237 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb8c80ec8381ebacbc20ec9c84ed97 fk:appliesToTask fk:n553a55313237 .
+fk:n533aed9994ec9eaceca784ec95953a334420eab1b4ebacbc20eb9494eca7 fk:appliesToTask fk:n553a55313237 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9c84ed9798ebacbc20ec82aceab3 fk:appliesToTask fk:n553a55313237 .
+fk:n533aec9888ebb0a93aec9c84ed9798ebacbc20ed86b5ed95a9eca095ebb3 fk:appliesToTask fk:n553a55313237 .
+fk:n533aec9888ebb0a93aec9c84ed9798ebacbc20ec9ab4ebb098ecb0a8eb9f fk:appliesToTask fk:n553a55313237 .
+fk:n553a55313238 fk:belongsTo fk:n503a503134 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9c84ed9798ebacbc20ec82aceab3 fk:appliesToTask fk:n553a55313238 .
+fk:n553a55313239 fk:belongsTo fk:n503a503134 .
+fk:n553a55313330 fk:belongsTo fk:n503a503135 .
+fk:n533aed998debb3b43aec9588eca084eab590ec9ca120ed9aa8eab3bc2041 fk:appliesToTask fk:n553a55313330 .
+fk:n533aed998debb3b43a414920eba79eecb6a420ec868cebb0a9ec9588eca0 fk:appliesToTask fk:n553a55313330 .
+fk:n533aed998debb3b43aec99b8eab5adec9db820eab7bceba19cec9e9020eb fk:appliesToTask fk:n553a55313330 .
+fk:n533aed998debb3b43aec96b4eba6b0ec9db420414920ecba90eba6aded84 fk:appliesToTask fk:n553a55313330 .
+fk:n533aec9888ebb0a93aeab480eab384ec9db820ec868cebb0a9ec9588eca0 fk:appliesToTask fk:n553a55313330 .
+fk:n533aed998debb3b43aed9599eab59020ec97b0eab38420414920ec9588ec fk:appliesToTask fk:n553a55313330 .
+fk:n553a55313331 fk:belongsTo fk:n503a503135 .
+fk:n533aed998debb3b43aeca780ec97ad20ecb695eca09c20ec97b0eab38420 fk:appliesToTask fk:n553a55313331 .
+fk:n533aed998debb3b43aec868ced9994eab8b020ec82acec9aa920415220ec fk:appliesToTask fk:n553a55313331 .
+fk:n533aec9888ebb0a93aec868cebb0a9ec9588eca08420414920ecb2b4ed97 fk:appliesToTask fk:n553a55313331 .
+fk:n533aed998debb3b43aec868cebb0a920eca781ec978520ecb2b4ed979820 fk:appliesToTask fk:n553a55313331 .
+fk:n533aed998debb3b43aecb0beec9584eab080eb8a9420565220ed9994ec9e fk:appliesToTask fk:n553a55313331 .
+fk:n533aed998debb3b43a313139ec9588eca084ecb2b4ed9798eab480204149 fk:appliesToTask fk:n553a55313331 .
+fk:n553a55313332 fk:belongsTo fk:n503a503135 .
+fk:n533aec9888ebb0a93aeb8c80ed989520ed9689ec82acc2b7ecb695eca09c fk:appliesToTask fk:n553a55313332 .
+fk:n533aeab5aceab8893aeab5aceab88920ec8898ec9a94ec9888ecb8a12041 fk:appliesToTask fk:n553a55313332 .
+fk:n533aeab5aceab8893aeb8c80ed989520ed9689ec82ac20eab5aceab88920 fk:appliesToTask fk:n553a55313332 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8ba0eab3a0eb9f8920414920ec98 fk:appliesToTask fk:n553a55313332 .
+fk:n533aed998debb3b43aec96b4eba6b0ec9db420414920ecba90eba6aded84 fk:appliesToTask fk:n553a55313332 .
+fk:n533aed998debb3b43aebb3b4eb8f84ec9e90eba38c20414920ecb488ec95 fk:appliesToTask fk:n553a55313332 .
+fk:n533aed998debb3b43aeca780ec97ad20ed8ab9ec82b0ebacbc20ec97b0ea fk:appliesToTask fk:n553a55313332 .
+fk:n533aed998debb3b43aecb695eca09cc2b7eb8c80ed989520ed9689ec82ac fk:appliesToTask fk:n553a55313332 .
+fk:n533aed998debb3b43a31313920ec98a4ec9db8c2b7ebb984eab8b4eab889 fk:appliesToTask fk:n553a55313332 .
+fk:n533aed998debb3b43aeab8b0ec978520ed9891ecb0ac20ec9588eca08420 fk:appliesToTask fk:n553a55313332 .
+fk:n533aed998debb3b43aeab3b5eab09c20ed9689ec82ac20ec8b9cebafbc20 fk:appliesToTask fk:n553a55313332 .
+fk:n553a55313333 fk:belongsTo fk:n503a503135 .
+fk:n533aed998debb3b43aec8b9ceab5b0ebb38420ec9c84ed979820ed8ab9ec fk:appliesToTask fk:n553a55313333 .
+fk:n533aed998debb3b43aeb8c80ed989520ec9eaceb829c20ec96b8eba1a020 fk:appliesToTask fk:n553a55313333 .
+fk:n533aed998debb3b43aed998debb3b420ec84b1eab3bc20ed86b5ed95a920 fk:appliesToTask fk:n553a55313333 .
+fk:n533aed998debb3b43aebb3b4eb8f84ec9e90eba38c20414920ecb488ec95 fk:appliesToTask fk:n553a55313333 .
+fk:n533aed998debb3b43aeca780ec97ad20ec96b8eba1a020eba79eecb6a420 fk:appliesToTask fk:n553a55313333 .
+fk:n533aed998debb3b43aec868cebb0a920ec96b8eba1a020ebb3b4eb8f8420 fk:appliesToTask fk:n553a55313333 .
+fk:n533aed9689eca0953aebb3b4eb8f84ec9e90eba38cc2b7ec9785ebacb4eb fk:appliesToTask fk:n553a55313333 .
+fk:n553a55313334 fk:belongsTo fk:n503a503135 .
+fk:n533aec9888ebb0a93aed9994ec9eac20ec9888ebb0a920414920ec9881ec fk:appliesToTask fk:n553a55313334 .
+fk:n533aed998debb3b43aed998debb3b420ec84b1eab3bc20ed86b5ed95a920 fk:appliesToTask fk:n553a55313334 .
+fk:n533aed998debb3b43aecb69ceb8f9920ec9881ec838120414920ec888fed fk:appliesToTask fk:n553a55313334 .
+fk:n533aed998debb3b43aec9ca0ed8a9cebb88c20ec9881ec838120414920eb fk:appliesToTask fk:n553a55313334 .
+fk:n533aec8381ed99a9eab480eba6ac3a534e53c2b7eb89b4ec8aa420ec9eac fk:appliesToTask fk:n553a55313334 .
+fk:n533aeab5aceca1b03a534e5320ec9eaceb829c20eca795ed9b8420414920 fk:appliesToTask fk:n553a55313334 .
+fk:n533aed998debb3b43a534e5320ed998debb3b420ed9aa8eab3bc20414920 fk:appliesToTask fk:n553a55313334 .
+fk:n533aed998debb3b43a534e5320eb8c93eab880c2b7ebacb8ec9d98204149 fk:appliesToTask fk:n553a55313334 .
+fk:n553a55313335 fk:belongsTo fk:n503a503135 .
+fk:n533aec9888ebb0a93aec99b8eab5adec9db820eab7bceba19cec9e9020ec fk:appliesToTask fk:n553a55313335 .
+fk:n533aeab5aceab8893aec99b8eab5adec9db820eab5aceab88920ec8ba0ea fk:appliesToTask fk:n553a55313335 .
+fk:n533aeab5aceca1b03aec99b8eab5adec9db820ec8ba0eab3a020414920ec fk:appliesToTask fk:n553a55313335 .
+fk:n533aeab5aceab8893aeab780ec96b4eab780eb868d20ec99b8eab5adec9d fk:appliesToTask fk:n553a55313335 .
+fk:n533aec9888ebb0a93aec99b8eab5adec9db820eab7bceba19cec9e9020eb fk:appliesToTask fk:n553a55313335 .
+fk:n533aed998debb3b43aec99b8eab5adec9db820eab7bceba19cec9e9020eb fk:appliesToTask fk:n553a55313335 .
+fk:n533aed998debb3b43aec9ca0ed8a9cebb88c20ec9881ec838120414920eb fk:appliesToTask fk:n553a55313335 .
+fk:n533aed998debb3b43aeb8ba4ebacb8ed999420eab080eca09520414920eb fk:appliesToTask fk:n553a55313335 .
+fk:n533aec9888ebb0a93aed9994ec9eac20ec9888ebb0a920eab590ec9ca120 fk:appliesToTask fk:n553a55313335 .
+fk:n533aec8381ed99a9eab480eba6ac3aec99b8eab5adec9db820ec8ba0eab3 fk:appliesToTask fk:n553a55313335 .
+fk:n533aec9888ebb0a93aec99b8eab5adec9db820ed88acec8899eab09d20eb fk:appliesToTask fk:n553a55313335 .
+fk:n533aed9994ec9eaceca784ec95953aec99b8eab5adec9db820ed9994ec9e fk:appliesToTask fk:n553a55313335 .
+fk:n533aec9888ebb0a93aeb8ba4ebacb8ed999420eab080eca09520ed9994ec fk:appliesToTask fk:n553a55313335 .
+fk:n553a55313336 fk:belongsTo fk:n503a503135 .
+fk:n553a55313337 fk:belongsTo fk:n503a503135 .
+fk:n533aeab5aceab8893aeb8299ec838120eab3a0ec9c84ed979820eb85b8ec fk:appliesToTask fk:n553a55313337 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9e90eb8f9920eb8299ec8381c2b7 fk:appliesToTask fk:n553a55313337 .
+fk:n553a55313338 fk:belongsTo fk:n503a503136 .
+fk:n533aeab5aceab8893aeb8f84ec849ceca780ec97ad20ec9d91eab889ed99 fk:appliesToTask fk:n553a55313338 .
+fk:n533aeab5aceab8893aec84ac20ec9d91eab889ed9998ec9e9020ed97acea fk:appliesToTask fk:n553a55313338 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9b90eab1b0eba6ac20ec84ac20ec fk:appliesToTask fk:n553a55313338 .
+fk:n533aeab5aceca1b03aec82b0ec958520eab5aceca1b020ed97aceab8b020 fk:appliesToTask fk:n553a55313338 .
+fk:n533aed9994ec9eaceca784ec95953aec95bceab08420ec82b0ebb68820ec fk:appliesToTask fk:n553a55313338 .
+fk:n553a55313339 fk:belongsTo fk:n503a503136 .
+fk:n553a55313430 fk:belongsTo fk:n503a503136 .
+fk:n533aeab5aceca1b03a414920eb939ceba1a020ec84a0ebb09ceb8c8028eb fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceab8893aeb939ceba1a02041454420ebb0b0ec86a1 fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5aceca1b020eca084ebacb8ea fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeab0afebb28cc2b7ec97b0ec958820eab3a0eba6bd fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeab590ed86b5ec82aceab3a02032ecb0a8ec82acea fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5acebaa85ec9ea5ebb98420ed fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9994ec9eaceca784ec95953aeb939ceba1a020ec8aa4ed858cec9d fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ec9881ec838120414920ec9db8eb fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020334420ed9884ec9ea520eba7a4ed fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ebb0b0ec86a120ec9d91eab889eb fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aec8898ec838920eab5acec97ad20ebb0b0eca09520 fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9994ec9eaceca784ec95953aeab3a0ecb8b520ed9994ec9eac20eb fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aec8ba4eca285ec9e9020ec98b720ec8389ec838120 fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aec95bceab08420ec97b4ed9994ec838120eb939ceb fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9994ec9eaceca784ec95953aebacb4eca08420ec9d8cec98812041 fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eab5b0eca79120eab491ec97ad20 fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeab5aceca1b0eab2acc2b7eb939ceba1a020ed95a9 fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eca1b0eca285ec9e9020414920ec fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20eb939ceba1a020ec fk:appliesToTask fk:n553a55313430 .
+fk:n533aed998debb3b43aecb69ceb8f9920ec9881ec838120414920ec888fed fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ebb984ed9689ec9c84ed97982041 fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ec8aa4ed94bcecbba420eb8c80ed fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceab8893aec84ac20eca780ec97ad20ec9d91eab88920ec9d98 fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9994ec9eaceca784ec95953aeb939ceba1a020ec9881ec83812041 fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9994ec9eaceca784ec95953aec95bceab08420ec82b0ebb68820ec fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aeb939ceba1a020ec9881ec838120ec8ba4ec8b9cea fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aed95b4ec8898ec9a95ec9ea520414920eab090ec8b fk:appliesToTask fk:n553a55313430 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb939ceba1a020ec9881ec838120ec fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceab8893aeb939ceba1a02041454420ecb0a9eca780eca09020 fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9689eca0953aeb939ceba1a0c2b7eba19cebb48720eb93b120ec8b fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9994ec9eaceca784ec95953aed858ceb8d94eb939ceba1a020ec95 fk:appliesToTask fk:n553a55313430 .
+fk:n533aec8381ed99a9eab480eba6ac3aeb939ceba1a020ec9881ec838120ec_2 fk:appliesToTask fk:n553a55313430 .
+fk:n533aeab5aceca1b03aebb695eab4b420eab1b4ebacbc20eab3b5eab08420 fk:appliesToTask fk:n553a55313430 .
+fk:n533aed9994ec9eaceca784ec95953aeca491eb9f89ebacbc20eb939ceba1 fk:appliesToTask fk:n553a55313430 .
+fk:n553a55313431 fk:belongsTo fk:n503a503136 .
+fk:n533aeab5aceca1b03aeb939ceba1a020eca1b0eca285ec9e9020414920ec fk:appliesToTask fk:n553a55313431 .
+fk:n553a55313432 fk:belongsTo fk:n503a503137 .
+fk:n533aed9689eca0953aeca780ec97ad20ec868cebb0a9ec82b0ec97852041 fk:appliesToTask fk:n553a55313432 .
+fk:n533aed9689eca0953aeab8b0ec978520ec82aced9a8ceab3b5ed978c2041 fk:appliesToTask fk:n553a55313432 .
+fk:n533aed998debb3b43aeab8b0ec978520ed9891ecb0ac20ec9588eca08420 fk:appliesToTask fk:n553a55313432 .
+fk:n533aed9689eca0953aec868cebb0a9ec82b0ec978520ec9dbcec9e90eba6 fk:appliesToTask fk:n553a55313432 .
+fk:n553a55313433 fk:belongsTo fk:n503a503137 .
+fk:n533aed9689eca0953aec868cebb0a9ec9aa9ed928820ebb688eb9f892041 fk:appliesToTask fk:n553a55313433 .
+fk:n553a55313434 fk:belongsTo fk:n503a503137 .
+fk:n533aed9689eca0953aec868cebb0a9ec8b9cec84a4ec9785ecb2b420ebb6 fk:appliesToTask fk:n553a55313434 .
+fk:n533aed9689eca0953aec868cebb0a920eab8b0ec88a020ebafbcec9b9020 fk:appliesToTask fk:n553a55313434 .
+fk:n553a55313435 fk:belongsTo fk:n503a503137 .
+fk:n533aec9888ebb0a93aec9e90ecb2b4eca090eab28020ebb3b4eab3a0ec84 fk:appliesToTask fk:n553a55313435 .
+fk:n533aed9689eca0953aec868cebb0a9ec8b9cec84a4eab480eba6acec9785 fk:appliesToTask fk:n553a55313435 .
+fk:n533aed998debb3b43aec9584ed8c8ced8ab820eab480eba6acec82acebac fk:appliesToTask fk:n553a55313435 .
+fk:n553a55313436 fk:belongsTo fk:n503a503137 .
+fk:n533aed9689eca0953aeb939ceba1a0c2b7eba19cebb48720eb93b120ec8b fk:appliesToTask fk:n553a55313436 .
+fk:n533aed9689eca0953aec868cebb0a92052264420ec8898ec9a9420414920 fk:appliesToTask fk:n553a55313436 .
+fk:n553a55313437 fk:belongsTo fk:n503a503138 .
+fk:n533aed9994ec9eaceca784ec95953aec84ac20ed9994ec9eac20ec9d98ec fk:appliesToTask fk:n553a55313437 .
+fk:n533aec9888ebb0a93aec84ac20eca780ec97ad20ed9994ec9eac20ec9888 fk:appliesToTask fk:n553a55313437 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020ecb69ceb8f fk:appliesToTask fk:n553a55313437 .
+fk:n533aed9994ec9eaceca784ec95953aec9d98ec9aa9ec868cebb0a9eb8c80 fk:appliesToTask fk:n553a55313437 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9b90eab1b0eba6ac20ec84ac20ec fk:appliesToTask fk:n553a55313437 .
+fk:n533aeab5aceab8893aec8baceca095eca78020ec8b9cebafbc20ec9d91eb fk:appliesToTask fk:n553a55313437 .
+fk:n533aed998debb3b43aec9d98ec9aa9ec868cebb0a9eb8c8020414920ed99 fk:appliesToTask fk:n553a55313437 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020ed999ceb8f fk:appliesToTask fk:n553a55313437 .
+fk:n533aeab5aceca1b03aec84ac20eca780ec97ad20ec9b90eab2a920eab5ac fk:appliesToTask fk:n553a55313437 .
+fk:n533aeab5aceab8893aec84ac20eca780ec97ad20ec9b90eab2a920ec9d91 fk:appliesToTask fk:n553a55313437 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020414920eab5 fk:appliesToTask fk:n553a55313437 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020ec9588eca0 fk:appliesToTask fk:n553a55313437 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020ebaaa8eca7 fk:appliesToTask fk:n553a55313437 .
+fk:n553a55313438 fk:belongsTo fk:n503a503138 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9db4ec9ea5c2b7ec9e90ec9ca8eb fk:appliesToTask fk:n553a55313438 .
+fk:n533aed998debb3b43aeba788ec9d8420ec9db4ec9ea520414920ec9588ec fk:appliesToTask fk:n553a55313438 .
+fk:n533aed9689eca0953aec9e90ec9ca8ebb0a9ec9eaceb8ba8c2b7ec9db4ec fk:appliesToTask fk:n553a55313438 .
+fk:n533aec8381ed99a9eab480eba6ac3a31313920ec839ded999cec9588eca0 fk:appliesToTask fk:n553a55313438 .
+fk:n533aed9689eca0953aebafbceab08420ed9891eba0a5eab8b0eab4802041 fk:appliesToTask fk:n553a55313438 .
+fk:n533aeab5aceca1b03aeab5aceca1b020eb8db0ec9db4ed84b020eab09ceb fk:appliesToTask fk:n553a55313438 .
+fk:n553a55313439 fk:belongsTo fk:n503a503138 .
+fk:n533aec8381ed99a9eab480eba6ac3aec9eaced839d20eab3a0eba0b9ec9e fk:appliesToTask fk:n553a55313439 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eaceb8c80ed94bc20ec95 fk:appliesToTask fk:n553a55313439 .
+fk:n533aec9888ebb0a93aed9994ec9eaceb8c80ed94bc20ec9588ec8bacecbd fk:appliesToTask fk:n553a55313439 .
+fk:n553a55313530 fk:belongsTo fk:n503a503138 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab480eab384eab8b0eab48020ec83 fk:appliesToTask fk:n553a55313530 .
+fk:n533aec8381ed99a9eab480eba6ac3aeab2bdecb0b02031313220eab3b5eb fk:appliesToTask fk:n553a55313530 .
+fk:n533aed9689eca0953aebafbceab08420ed9891eba0a5eab8b0eab4802041 fk:appliesToTask fk:n553a55313530 .
+fk:n533aec9888ebb0a93aec868cebb0a9ed8ab9ebb384ec82acebb295eab2bd fk:appliesToTask fk:n553a55313530 .
+fk:n533aed9689eca0953aeb8c80ed9599c2b7ec97b0eab5aceab8b0eab48020 fk:appliesToTask fk:n553a55313530 .
+fk:n553a55313531 fk:belongsTo fk:n503a503139 .
+fk:n533aed9689eca0953aec868cebb0a920415820eab3bceca09c20eab480eb fk:appliesToTask fk:n553a55313531 .
+fk:n533aed998debb3b43aec868cebb0a920415820ec84b1eab3bc20eb8c80ec fk:appliesToTask fk:n553a55313531 .
+fk:n553a55313532 fk:belongsTo fk:n503a503139 .
+fk:n533aeab5aceca1b03aeab5aceca1b0ed999ceb8f99ec9dbceca780204149 fk:appliesToTask fk:n553a55313532 .
+fk:n533aeab5aceca1b03aeab5aceca1b020ecb69ceb8f9920ed86b5eab38420 fk:appliesToTask fk:n553a55313532 .
+fk:n533aed9689eca0953aec868cebb0a920415820eab3bceca09c20eab480eb fk:appliesToTask fk:n553a55313532 .
+fk:n533aeab5aceab8893aeab5aceab88920ecb69ceb8f9920ed86b5eab38420 fk:appliesToTask fk:n553a55313532 .
+fk:n533aed998debb3b43aed998debb3b420ec84b1eab3bc20ed86b5ed95a920 fk:appliesToTask fk:n553a55313532 .
+fk:n533aec8381ed99a9eab480eba6ac3aec8381ed99a9ec8ba420eb8c80ec8b fk:appliesToTask fk:n553a55313532 .
+fk:n533aec9888ebb0a93aec9888ebb0a920ec9785ebacb420ed86b5ed95a920 fk:appliesToTask fk:n553a55313532 .
+fk:n533aed9994ec9eaceca784ec95953aed9994ec9eac20ed86b5eab38420eb fk:appliesToTask fk:n553a55313532 .
+fk:n553a55313533 fk:belongsTo fk:n503a503139 .
+fk:n533aeab5aceab8893aeab5aceab88920ec82aceba18020414920eab590ec fk:appliesToTask fk:n553a55313533 .
+fk:n533aec9888ebb0a93aec96b4eba6b0ec9db420ed9994ec9eacec9588eca0 fk:appliesToTask fk:n553a55313533 .
+fk:n533aec9888ebb0a93aec99b8eab5adec9db820eab7bceba19cec9e9020eb fk:appliesToTask fk:n553a55313533 .
+fk:n533aed9689eca0953aec9d98ec9aa9ec868cebb0a9eb8c8020414920eab5 fk:appliesToTask fk:n553a55313533 .
+fk:n533aed998debb3b43aeca781ec9ea520ec9e90ec9c84ec868cebb0a9eb8c fk:appliesToTask fk:n553a55313533 .
+fk:n533aed998debb3b43aeb8c80ec9b9020ed998debb3b420ec97adeb9f8920 fk:appliesToTask fk:n553a55313533 .
+fk:n533aed9689eca0953a414920ed999cec9aa920eca780ecb9a8c2b7ec9c84 fk:appliesToTask fk:n553a55313533 .
+fk:n533aed998debb3b43aec868cebb0a920eab3b5eab3b5eb8db0ec9db4ed84 fk:appliesToTask fk:n553a55313533 .
+fk:n533aed9994ec9eaceca784ec95953aec868cebb0a920eb8db0ec9db4ed84 fk:appliesToTask fk:n553a55313533 .
+fk:n553a55313534 fk:belongsTo fk:n503a503139 .
