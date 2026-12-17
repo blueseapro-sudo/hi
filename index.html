@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>소방 지식그래프</title>
-<meta name="claude:search" content="한 장 보고서 140건, 분야별 100선 PDF, 통합 50선 한글 보고서, 차에서 듣는 MP3 자료실을 함께 담았습니다. 소방 업무와 AI 특수시책 700건을 업무파트, 법령, 선행사례 기관, 지역 특성, AI 기술로 연결한 지식그래프 탐색기입니다. 노드를 눌러 연결 관계를 따라가고, 검색과 필터, 미리 만든 질문으로 그래프를 좁혀 볼 수 있습니다. 어두운 바탕 위 색깔 점과 선으로 된 네트워크 그림 형태이며, 온톨로지 또는 관계망 뷰어라고도 부릅니다.">
+<meta name="claude:search" content="한 장 보고서 140건, 분야별 100선 PDF, 통합 50선 한글 보고서, 차에서 듣는 MP3 자료실을 함께 담았습니다. 소방 업무와 AI 특수시책 1,500건을 업무파트, 법령, 선행사례 기관, 지역 특성, AI 기술로 연결한 지식그래프 탐색기입니다. 노드를 눌러 연결 관계를 따라가고, 검색과 필터, 미리 만든 질문으로 그래프를 좁혀 볼 수 있습니다. 어두운 바탕 위 색깔 점과 선으로 된 네트워크 그림 형태이며, 온톨로지 또는 관계망 뷰어라고도 부릅니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap">
 <style>
 dialog#lib{max-width:640px;width:92vw;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:20px}dialog#lib::backdrop{background:rgba(0,0,0,.6)}dialog#lib li{margin:4px 0}.lh{font-size:15px;color:var(--mut);margin:14px 0 6px}.au{display:flex;align-items:center;gap:10px;margin:4px 0;flex-wrap:wrap}.au span{min-width:120px;font-size:14px}.au audio{flex:1;min-width:220px;height:40px}dialog#lib .row{display:flex;flex-wrap:wrap;gap:6px}dialog#lib .pv{width:auto;margin:0}.rep{border-top:1px solid var(--ln);margin-top:10px;padding-top:6px}
@@ -12,7 +12,7 @@ h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-serif;line-height
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div id="nebw" aria-hidden="true"><canvas id="neb"></canvas></div><canvas id="sky" aria-hidden="true"></canvas><div id="vtip" role="tooltip" hidden></div><audio id="bgm" loop preload="none" src="files/소방우주테마v1_20261217.mp3"></audio><button id="bgmb" type="button" aria-pressed="false" title="배경음악 켜기·끄기"><i><b></b><b></b><b></b></i><span>음악 켜기</span></button>
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icon-192.png"></head><body><div id="nebw" aria-hidden="true"><canvas id="neb"></canvas></div><canvas id="sky" aria-hidden="true"></canvas><div id="vtip" role="tooltip" hidden></div><audio id="bgm" loop preload="none" src="files/소방우주테마v1_20261217.mp3"></audio><button id="bgmb" type="button" aria-pressed="false" title="배경음악 켜기·끄기"><i><b></b><b></b><b></b></i><span>음악 켜기</span></button>
 <style>
 header{padding:18px 20px 12px;border-bottom:1px solid var(--ln)}
 header h1{font-size:clamp(28px,4.4vw,44px)}
@@ -20,7 +20,7 @@ header p{margin:6px 0 0;color:var(--mut);font-size:15px}
 header b{color:var(--acc)}
 </style>
 <header><h1>소방 지식그래프 <span class="shine">Fire-KG</span></h1>
-<p>특수시책 <b>700</b>건을 단위업무 <b>169</b>개·업무파트·법령·선행사례·전남광주 특성·AI 기술로 이었어. 점을 누르면 연결과 한 장 보고서가 따라와. <a href="#lib" id="libbtn" style="color:var(--acc)">자료실(PDF·한글·MP3) 열기</a> <a href="files/AI특수시책한장보고서모음v1_20261217.pdf" download class="hbtn">한 장 보고서 140건 PDF 받기</a></p></header>
+<p>특수시책 <b>1,500</b>건(15개 분야)을 단위업무 <b>169</b>개·업무파트·법령·선행사례·전남광주 특성·AI 기술로 이었어. 시책 없는 업무는 <b style="color:#ff9f1c">주황 점선</b>으로 따로 모았어. 점을 누르면 연결과 한 장 보고서가 따라와. <a href="#lib" id="libbtn" style="color:var(--acc)">자료실(PDF·한글·MP3) 열기</a> <a href="files/AI특수시책한장보고서모음v1_20261217.pdf" download class="hbtn">한 장 보고서 140건 PDF 받기</a></p></header>
 <style>
 main{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;height:calc(100vh - 104px);min-height:560px}
 aside{background:var(--pn);padding:14px;overflow:auto;border-right:1px solid var(--ln)}
@@ -34,7 +34,7 @@ aside{background:var(--pn);padding:14px;overflow:auto;border-right:1px solid var
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #nebw{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:#070d26}#neb{position:absolute;left:50%;top:50%;width:var(--ns);height:var(--ns);margin:calc(var(--ns)/-2) 0 0 calc(var(--ns)/-2)}#bgmb{position:fixed;top:12px;right:12px;z-index:5;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(7,13,38,.8);color:var(--acc);font:600 14px/1 inherit;cursor:pointer}#bgmb i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}#bgmb i b{width:3px;height:4px;background:var(--acc);border-radius:1px}#bgmb.on i b{animation:eq .9s ease-in-out infinite alternate}#bgmb.on i b:nth-child(2){animation-delay:-.3s}#bgmb.on i b:nth-child(3){animation-delay:-.6s}@keyframes eq{to{height:14px}}
 @media(max-width:900px){#bgmb{top:auto;bottom:14px;right:14px}}
-body.vtip-on .vis-tooltip{display:none!important}#vtip{position:fixed;z-index:6;max-width:290px;padding:12px 14px;border-radius:14px;border:1px solid var(--acc);background:rgba(8,15,42,.96);color:#e8eefc;font-size:13px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.45)}#vtip b{font-size:16px;color:var(--acc);margin-right:6px}#vtip small{color:#9fb3d9}#vtip ul{margin:6px 0 8px;padding-left:18px}#vtip button{min-height:36px;padding:4px 12px;border-radius:99px;border:0;background:var(--acc);color:#0b1433;font-weight:700;cursor:pointer}#vtip em{display:block;margin-top:6px;font-size:11px;color:#8fa3c8;font-style:normal}
+body.vtip-on .vis-tooltip{display:none!important}a.gap{display:inline-block;margin-left:6px;padding:2px 10px;border:1px dashed #ff9f1c;border-radius:99px;color:#ff9f1c!important;font-weight:700;cursor:pointer;text-decoration:none}.gapbox{border:1px dashed #ff9f1c!important}.gapbox li{margin-bottom:8px}#vtip{position:fixed;z-index:6;max-width:290px;padding:12px 14px;border-radius:14px;border:1px solid var(--acc);background:rgba(8,15,42,.96);color:#e8eefc;font-size:13px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.45)}#vtip b{font-size:16px;color:var(--acc);margin-right:6px}#vtip small{color:#9fb3d9}#vtip ul{margin:6px 0 8px;padding-left:18px}#vtip button{min-height:36px;padding:4px 12px;border-radius:99px;border:0;background:var(--acc);color:#0b1433;font-weight:700;cursor:pointer}#vtip em{display:block;margin-top:6px;font-size:11px;color:#8fa3c8;font-style:normal}
 #sky{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}header,main{position:relative;z-index:1}html{background:#070d26}body{background:transparent!important}aside{background:rgba(17,28,68,.78)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#vn{position:absolute;inset:0;z-index:1}#tree{position:absolute;left:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid #6fe08a;background:rgba(11,40,24,.8);color:#bff5c9;font-size:14px;cursor:pointer}#spin{position:absolute;right:10px;bottom:10px;z-index:2;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--acc);background:rgba(11,20,51,.75);color:var(--acc);font-size:14px;cursor:pointer}
 
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
@@ -90,18 +90,18 @@ input[type=range]{width:100%}
 <div id="net"><div id="wait">그래프 불러오는 중…</div><div id="vn"></div><button id="spin" type="button" hidden>회전 멈춤</button><button id="tree" type="button" hidden>크리스마스 트리</button></div>
 <aside id="det"><p class="m">질문 버튼을 누르거나 그래프의 점을 눌러 봐.</p>
 <p class="m">색: <span id="leg"></span></p>
-<p class="m" style="margin-top:14px">2026. 12. 17. 제작한 100선 7종(구조·구급·화재진압·예방·홍보·행정·상황관리)과 소방업무분류체계·단위업무 169개(소방청 직제 분장사무·소방학교 운영 규칙 기준) 기준. 지역특성·AI기술·선행기관 연결은 낱말 일치로 자동 생성해 검수가 필요해.</p></aside>
-</main><dialog id="lib"><h2 style="margin-top:0;color:var(--ink)">자료실</h2><h3 class="lh">차에서 듣기 (분야별 상위 10)</h3><div class="au"><span>통합상위10</span><audio controls preload="none" src="files/AI특수시책_00_통합상위10_v1_20261217.mp3"></audio></div><div class="au"><span>구조</span><audio controls preload="none" src="files/AI특수시책_01_구조_v1_20261217.mp3"></audio></div><div class="au"><span>구급</span><audio controls preload="none" src="files/AI특수시책_02_구급_v1_20261217.mp3"></audio></div><div class="au"><span>화재진압</span><audio controls preload="none" src="files/AI특수시책_03_화재진압_v1_20261217.mp3"></audio></div><div class="au"><span>화재예방</span><audio controls preload="none" src="files/AI특수시책_04_화재예방_v1_20261217.mp3"></audio></div><div class="au"><span>소방홍보</span><audio controls preload="none" src="files/AI특수시책_05_소방홍보_v1_20261217.mp3"></audio></div><div class="au"><span>소방행정</span><audio controls preload="none" src="files/AI특수시책_06_소방행정_v1_20261217.mp3"></audio></div><div class="au"><span>119상황관리</span><audio controls preload="none" src="files/AI특수시책_07_119상황관리_v1_20261217.mp3"></audio></div><h3 class="lh">분야별 100선 PDF (각 25쪽)</h3><div class="row"><button class="q pv" data-f="files/AI특수시책한장보고서모음v1_20261217.pdf">한 장 보고서 140건 모음</button><button class="q pv" data-f="files/AI119상황관리특수시책100선v1_20261217.pdf">AI119상황관리특수시책100선</button><button class="q pv" data-f="files/AI구급특수시책100선v2_20261217.pdf">AI구급특수시책100선</button><button class="q pv" data-f="files/AI구조특수시책100선v3_20261217.pdf">AI구조특수시책100선</button><button class="q pv" data-f="files/AI소방행정특수시책100선v1_20261217.pdf">AI소방행정특수시책100선</button><button class="q pv" data-f="files/AI소방홍보특수시책100선v1_20261217.pdf">AI소방홍보특수시책100선</button><button class="q pv" data-f="files/AI화재예방특수시책100선v1_20261217.pdf">AI화재예방특수시책100선</button><button class="q pv" data-f="files/AI화재진압특수시책100선v1_20261217.pdf">AI화재진압특수시책100선</button></div><iframe id="pdfv" title="PDF 보기" style="display:none;width:100%;height:70vh;border:1px solid var(--ln);border-radius:8px;margin-top:10px;background:#fff"></iframe><h3 class="lh">내려받기</h3><ul><li><a href="files/AI특수시책한장보고서모음v1_20261217.pdf" download style="color:var(--acc)"><b>AI특수시책한장보고서모음v1_20261217.pdf (140건, 145쪽)</b></a></li><li><a href="files/AI119상황관리특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI119상황관리특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI구급특수시책100선v2_20261217.pdf" download style="color:var(--ink)">AI구급특수시책100선v2_20261217.pdf</a></li><li><a href="files/AI구조특수시책100선v3_20261217.pdf" download style="color:var(--ink)">AI구조특수시책100선v3_20261217.pdf</a></li><li><a href="files/AI소방특수시책통합상위50선보고v1_20261217.hwpx" download style="color:var(--ink)">AI소방특수시책통합상위50선보고v1_20261217.hwpx</a></li><li><a href="files/AI소방행정특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI소방행정특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI소방홍보특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI소방홍보특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI특수시책_00_통합상위10_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_00_통합상위10_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_01_구조_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_01_구조_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_02_구급_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_02_구급_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_03_화재진압_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_03_화재진압_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_04_화재예방_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_04_화재예방_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_05_소방홍보_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_05_소방홍보_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_06_소방행정_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_06_소방행정_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_07_119상황관리_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_07_119상황관리_v1_20261217.mp3</a></li><li><a href="files/AI화재예방특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI화재예방특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI화재진압특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI화재진압특수시책100선v1_20261217.pdf</a></li><li><a href="files/소방지식그래프v3_20261217.ttl" download style="color:var(--ink)">소방지식그래프v3_20261217.ttl</a></li><li><a href="files/소방지식그래프v3_20261217.zip" download style="color:var(--ink)">소방지식그래프v3_20261217.zip</a></li><li><a href="graph.json" download style="color:var(--ink)">graph.json</a></li></ul><p class="m">hwpx는 한글, zip은 풀어서 옵시디언 볼트에 넣으면 돼.</p><button class="btn" id="libx">닫기</button></dialog>
+<p class="m" style="margin-top:14px">2026. 12. 17.~18. 제작한 100선 15종(구조·구급·화재진압·예방·홍보·행정·상황관리·긴급구조종합훈련·감사·정책기획·교육훈련(소방학교)·위험물·화재조사·항공드론·소방산업)과 소방업무분류체계·단위업무 169개(소방청 직제 분장사무·소방학교 운영 규칙 기준) 기준. 지역특성·AI기술·선행기관 연결은 낱말 일치로 자동 생성해 검수가 필요해.</p></aside>
+</main><dialog id="lib"><h2 style="margin-top:0;color:var(--ink)">자료실</h2><h3 class="lh">차에서 듣기 (분야별 상위 10)</h3><div class="au"><span>통합상위10</span><audio controls preload="none" src="files/AI특수시책_00_통합상위10_v1_20261217.mp3"></audio></div><div class="au"><span>구조</span><audio controls preload="none" src="files/AI특수시책_01_구조_v1_20261217.mp3"></audio></div><div class="au"><span>구급</span><audio controls preload="none" src="files/AI특수시책_02_구급_v1_20261217.mp3"></audio></div><div class="au"><span>화재진압</span><audio controls preload="none" src="files/AI특수시책_03_화재진압_v1_20261217.mp3"></audio></div><div class="au"><span>화재예방</span><audio controls preload="none" src="files/AI특수시책_04_화재예방_v1_20261217.mp3"></audio></div><div class="au"><span>소방홍보</span><audio controls preload="none" src="files/AI특수시책_05_소방홍보_v1_20261217.mp3"></audio></div><div class="au"><span>소방행정</span><audio controls preload="none" src="files/AI특수시책_06_소방행정_v1_20261217.mp3"></audio></div><div class="au"><span>119상황관리</span><audio controls preload="none" src="files/AI특수시책_07_119상황관리_v1_20261217.mp3"></audio></div><h3 class="lh">분야별 100선 PDF (각 25쪽)</h3><div class="row"><button class="q pv" data-f="files/AI특수시책한장보고서모음v1_20261217.pdf">한 장 보고서 140건 모음</button><button class="q pv" data-f="files/AI119상황관리특수시책100선v1_20261217.pdf">AI119상황관리특수시책100선</button><button class="q pv" data-f="files/AI구급특수시책100선v2_20261217.pdf">AI구급특수시책100선</button><button class="q pv" data-f="files/AI구조특수시책100선v3_20261217.pdf">AI구조특수시책100선</button><button class="q pv" data-f="files/AI소방행정특수시책100선v1_20261217.pdf">AI소방행정특수시책100선</button><button class="q pv" data-f="files/AI소방홍보특수시책100선v1_20261217.pdf">AI소방홍보특수시책100선</button><button class="q pv" data-f="files/AI화재예방특수시책100선v1_20261217.pdf">AI화재예방특수시책100선</button><button class="q pv" data-f="files/AI화재진압특수시책100선v1_20261217.pdf">AI화재진압특수시책100선</button><button class="q pv" data-f="files/AI긴급구조종합훈련특수시책100선v1_20261218.pdf">긴급구조종합훈련 100선</button><button class="q pv" data-f="files/AI소방감사특수시책100선v1_20261218.pdf">소방감사 100선</button><button class="q pv" data-f="files/AI소방정책기획특수시책100선v1_20261218.pdf">정책·기획 100선</button><button class="q pv" data-f="files/AI소방교육훈련소방학교특수시책100선v1_20261218.pdf">교육훈련·소방학교 100선</button><button class="q pv" data-f="files/AI위험물안전특수시책100선v1_20261218.pdf">위험물 100선</button><button class="q pv" data-f="files/AI화재조사특수시책100선v1_20261218.pdf">화재조사 100선</button><button class="q pv" data-f="files/AI소방항공드론첨단장비특수시책100선v1_20261218.pdf">항공·드론·첨단장비 100선</button><button class="q pv" data-f="files/AI소방산업연구개발특수시책100선v1_20261218.pdf">소방산업·R&D 100선</button></div><iframe id="pdfv" title="PDF 보기" style="display:none;width:100%;height:70vh;border:1px solid var(--ln);border-radius:8px;margin-top:10px;background:#fff"></iframe><h3 class="lh">내려받기</h3><ul><li><a href="files/AI특수시책한장보고서모음v1_20261217.pdf" download style="color:var(--acc)"><b>AI특수시책한장보고서모음v1_20261217.pdf (140건, 145쪽)</b></a></li><li><a href="files/AI119상황관리특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI119상황관리특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI구급특수시책100선v2_20261217.pdf" download style="color:var(--ink)">AI구급특수시책100선v2_20261217.pdf</a></li><li><a href="files/AI구조특수시책100선v3_20261217.pdf" download style="color:var(--ink)">AI구조특수시책100선v3_20261217.pdf</a></li><li><a href="files/AI소방특수시책통합상위50선보고v1_20261217.hwpx" download style="color:var(--ink)">AI소방특수시책통합상위50선보고v1_20261217.hwpx</a></li><li><a href="files/AI소방행정특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI소방행정특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI소방홍보특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI소방홍보특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI특수시책_00_통합상위10_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_00_통합상위10_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_01_구조_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_01_구조_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_02_구급_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_02_구급_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_03_화재진압_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_03_화재진압_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_04_화재예방_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_04_화재예방_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_05_소방홍보_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_05_소방홍보_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_06_소방행정_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_06_소방행정_v1_20261217.mp3</a></li><li><a href="files/AI특수시책_07_119상황관리_v1_20261217.mp3" download style="color:var(--ink)">AI특수시책_07_119상황관리_v1_20261217.mp3</a></li><li><a href="files/AI화재예방특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI화재예방특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI화재진압특수시책100선v1_20261217.pdf" download style="color:var(--ink)">AI화재진압특수시책100선v1_20261217.pdf</a></li><li><a href="files/AI긴급구조종합훈련특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI긴급구조종합훈련특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방감사특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방감사특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방정책기획특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방정책기획특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방교육훈련소방학교특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방교육훈련소방학교특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI위험물안전특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI위험물안전특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI화재조사특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI화재조사특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방항공드론첨단장비특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방항공드론첨단장비특수시책100선v1_20261218.pdf</a></li><li><a href="files/AI소방산업연구개발특수시책100선v1_20261218.pdf" download style="color:var(--ink)">AI소방산업연구개발특수시책100선v1_20261218.pdf</a></li><li><a href="files/소방지식그래프v4_20261218.ttl" download style="color:var(--ink)">소방지식그래프v4_20261218.ttl</a></li><li><a href="files/소방지식그래프v4_20261218.zip" download style="color:var(--ink)">소방지식그래프v4_20261218.zip</a></li><li><a href="graph.json" download style="color:var(--ink)">graph.json</a></li></ul><p class="m">hwpx는 한글, zip은 풀어서 옵시디언 볼트에 넣으면 돼.</p><button class="btn" id="libx">닫기</button></dialog>
 <script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
 <script>
 {
-const C={"특수시책":"#4fc1c6","업무파트":"#f7e463","대분류":"#ffb020","법령":"#b7a6ff","기관":"#ffffff","시책영역":"#e8452c","시책분야":"#6b7bd8","선행기관":"#ff7aa8","전남광주특성":"#7ee081","AI기술":"#ff9b54","단위업무":"#9be7ff"};
-const SIZE={"대분류":30,"시책영역":30,"업무파트":22,"기관":18,"전남광주특성":20,"AI기술":20,"선행기관":12,"법령":12,"시책분야":12,"특수시책":8,"단위업무":10};
+const C={"특수시책":"#4fc1c6","업무파트":"#f7e463","대분류":"#ffb020","법령":"#b7a6ff","기관":"#ffffff","시책영역":"#e8452c","시책분야":"#6b7bd8","선행기관":"#ff7aa8","전남광주특성":"#7ee081","AI기술":"#ff9b54","단위업무":"#9be7ff","시책발굴대상":"#ff9f1c"};
+const SIZE={"대분류":30,"시책영역":30,"업무파트":22,"기관":18,"전남광주특성":20,"AI기술":20,"선행기관":12,"법령":12,"시책분야":12,"특수시책":8,"단위업무":10,"시책발굴대상":28};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const $=i=>document.getElementById(i);
-let G,N={},OUT={},IN={},net,nodes,edges,shown=new Set(Object.keys(C)),kinds=new Set(["구조","구급","화재진압","예방","홍보","행정","상황관리"]),focus=null;
+let G,N={},OUT={},IN={},net,nodes,edges,shown=new Set(Object.keys(C)),kinds=new Set(["구조","구급","화재진압","예방","홍보","행정","상황관리","긴급구조훈련","감사","정책기획","교육훈련","위험물","화재조사","항공드론","소방산업"]),focus=null;
 $("leg").innerHTML=Object.entries(C).map(([k,v])=>`<span style="color:${v}">●</span> ${k}`).join(" · ");
-const ALLT=Object.keys(C),ALLK=["구조","구급","화재진압","예방","홍보","행정","상황관리"];
+const ALLT=Object.keys(C),ALLK=["구조","구급","화재진압","예방","홍보","행정","상황관리","긴급구조훈련","감사","정책기획","교육훈련","위험물","화재조사","항공드론","소방산업"];
 const chip=(set,all,box,attr,dot)=>{const solo=set.size===1;$(box).innerHTML=`<button class="chip${set.size===all.length?" on":""}" data-${attr}="*">전체</button>`+all.map(k=>`<button class="chip${solo&&set.has(k)?" on":""}" data-${attr}="${esc(k)}" aria-pressed="${solo&&set.has(k)}">${dot?`<i style="background:${C[k]}"></i>`:""}${esc(k)}</button>`).join("")};
 const drawChips=()=>{chip(shown,ALLT,"types","t",1);chip(kinds,ALLK,"kinds","k",0)};drawChips();
 const QS=[
@@ -109,7 +109,7 @@ const QS=[
  ["서울이 이미 비슷한 걸 하는 시책은?",()=>nbr("R:서울")],
  ["전국에 아직 없는(미발견) 시책 상위 20",()=>G.nodes.filter(n=>n.cst==="미발견").sort((a,b)=>b.creat-a.creat||b.total-a.total).slice(0,20).map(n=>n.id)],
  ["통합 상위 50선 (7개 분야 한 기준)",()=>G.nodes.filter(n=>n.type==="특수시책"&&n.r2<=50).sort((a,b)=>a.r2-b.r2).map(n=>n.id)],
- ["AI 시책이 없는 단위업무(빈칸) 보기",()=>G.nodes.filter(n=>n.type==="단위업무"&&n.npol===0).map(n=>n.id)],
+ ["시책 발굴 대상(시책 없는 단위업무) 보기",()=>["Z:시책발굴대상",...G.nodes.filter(n=>n.type==="단위업무"&&n.npol===0).map(n=>n.id)]],
  ["드론과 지역 특성이 겹치는 시책",()=>G.nodes.filter(n=>n.type==="특수시책"&&(OUT[n.id]||[]).some(e=>e.t==="T:드론")&&(OUT[n.id]||[]).some(e=>e.rel==="지역특성")).map(n=>n.id)],
  ["해외 사례를 참고한 시책",()=>G.nodes.filter(n=>n.type==="특수시책"&&(OUT[n.id]||[]).some(e=>N[e.t].scope==="해외")).map(n=>n.id)],
  ["고령·취약 계층 시책 상위 15",()=>nbr("F:고령·취약").map(i=>N[i]).sort((a,b)=>b.total-a.total).slice(0,15).map(n=>n.id)]];
@@ -126,7 +126,7 @@ function build(){
  nodes.add([...ids].map(i=>{const n=N[i],big=n.type!=="특수시책";return{id:i,label:big||ids.size<120?n.label:undefined,title:n.label,
   color:{background:C[n.type],border:C[n.type],highlight:{background:"#fff",border:C[n.type]}},
   size:n.type==="특수시책"?6+(n.total-50)/5:SIZE[n.type],shape:"dot",font:{color:"#eef1ff",size:big?14:11,strokeWidth:3,strokeColor:"#0b1433"}}}));
- edges.add(G.edges.filter(e=>ids.has(e.s)&&ids.has(e.t)).map((e,k)=>({id:k,from:e.s,to:e.t,title:e.rel,color:{color:"rgba(169,179,224,.22)",highlight:"#f7e463"},width:.6})));
+ edges.add(G.edges.filter(e=>ids.has(e.s)&&ids.has(e.t)).map((e,k)=>e.rel==="시책없음"?({id:k,from:e.s,to:e.t,title:"시책 없음(발굴 대상)",dashes:[6,5],color:{color:"rgba(255,159,28,.85)",highlight:"#ffcf70"},width:1.6}):({id:k,from:e.s,to:e.t,title:e.rel,color:{color:"rgba(169,179,224,.22)",highlight:"#f7e463"},width:.6})));
  $("cnt").textContent=`지금 보이는 점 ${ids.size}개 · 선 ${edges.length}개`;
  net.setOptions({physics:{enabled:true}});net.stabilize(160);
 }
@@ -140,10 +140,11 @@ function show(id){
  const list=(m,arrow)=>Object.entries(m).map(([r,xs])=>`<p class="m">${arrow} ${esc(r)} ${xs.length}</p><ul>${xs.sort((a,b)=>(N[b].total||0)-(N[a].total||0)).slice(0,40).map(x=>`<li>${lk(x)}</li>`).join("")}${xs.length>40?`<li>외 ${xs.length-40}건</li>`:""}</ul>`).join("");
  let h=`<span class="t" style="background:${C[n.type]}">${esc(n.type)}</span><h3>${esc(n.label)}</h3>`;
  if(n.desc)h+=`<p>${esc(n.desc)}</p>`;
- if(n.type==="특수시책")h+=`<p class="m">${esc(n.kind)} 100선 ${n.rank}위 · ${esc(n.cat)}</p><div class="sc">총점<span><i style="width:${n.total}%"></i></span><b>${n.total}</b></div><div class="sc">창의<span><i style="width:${n.creat*4}%"></i></span><b>${n.creat}/25</b></div><p class="m">7개 분야 통합 순위 <b style="color:var(--acc)">${n.r2}위</b> (보정 총점 ${n.t2})</p><p><b>국내 현황: ${esc(n.cst)}</b><br>${esc(n.cev)}</p><p class="m">참고: ${esc(n.ref)}</p>`;
+ if(n.type==="특수시책")h+=`<p class="m">${esc(n.kind)} 100선 ${n.rank}위 · ${esc(n.cat)}</p><div class="sc">총점<span><i style="width:${n.total}%"></i></span><b>${n.total}</b></div><div class="sc">창의<span><i style="width:${n.creat*4}%"></i></span><b>${n.creat}/25</b></div>${n.r2?`<p class="m">7개 분야 통합 순위 <b style="color:var(--acc)">${n.r2}위</b> (보정 총점 ${n.t2})</p>`:`<p class="m">2026. 12. 18. 추가 분야(통합 순위 미산정)</p>`}${n.pdf?`<p><a class="repbtn" href="files/${encodeURI(n.pdf)}${n.pdfp?"#page="+n.pdfp:""}" target="_blank" rel="noopener">${esc(n.kind)} 100선 PDF${n.pdfp?` ${n.pdfp}쪽`:""}</a></p>`:""}<p><b>국내 현황: ${esc(n.cst)}</b><br>${esc(n.cev)}</p><p class="m">참고: ${esc(n.ref)}</p>`;
  if(n.rep){const r=n.rep,ul=a=>`<ul>${a.map(x=>`<li>${Array.isArray(x)?`<b>${esc(x[0])}</b> ${esc(x[1])}`:esc(x)}</li>`).join("")}</ul>`;
   h+=`<div class="rep"><p class="m">한 장 보고서</p>`+(n.repp?`<p><a class="repbtn" href="files/AI특수시책한장보고서모음v1_20261217.pdf#page=${n.repp}" target="_blank" rel="noopener">이 보고서 PDF로 보기 (${n.repp}쪽)</a><a class="repbtn" href="files/AI특수시책한장보고서모음v1_20261217.pdf" download>140건 모음 받기</a></p>`:"")+`<p><b>핵심</b> ${esc(r.summary)}</p>`+(r.bg?`<p class="m">추진 배경</p>`+ul(r.bg):"")+(r.cases?`<p class="m">국내외 사례</p>`+ul(r.cases):"")+(r.do?`<p class="m">추진 내용</p>`+ul(r.do):"")+(r.plan?`<p class="m">추진 일정</p>`+ul(r.plan):"")+(r.budget?`<p class="m">소요 예산</p><p>${esc(r.budget)}</p>`:"")+(r.eff?`<p class="m">기대 효과</p>`+ul(r.eff):"")+(r.ask?`<p class="m">건의 사항</p><p>${esc(r.ask)}</p>`:"")+`</div>`}
- if(n.type==="단위업무")h+=`<p class="m">${esc(n.code)} · ${esc(n.part)} · 수행 ${esc(n.who)}</p><p><b>근거</b> ${esc(n.law)}</p><p><b>시기</b> ${esc(n.when)}</p><p><b>관련 AI 시책</b> ${n.npol}건${n.npol===0?' <span style="color:#ff7aa8">(빈칸)</span>':''}</p><div class="rep"><p class="m">현재 문제점</p><p>${esc(n.prob)}</p><p class="m">AI 적용안</p><p>${esc(n.ai)}</p></div>`;
+ if(n.type==="단위업무")h+=`<p class="m">${esc(n.code)} · ${esc(n.part)} · 수행 ${esc(n.who)}</p><p><b>근거</b> ${esc(n.law)}</p><p><b>시기</b> ${esc(n.when)}</p><p><b>관련 AI 시책</b> ${n.npol}건${n.npol===0?' <a class="gap" data-id="Z:시책발굴대상">시책 발굴 대상 →</a>':''}</p><div class="rep"><p class="m">현재 문제점</p><p>${esc(n.prob)}</p><p class="m">AI 적용안</p><p>${esc(n.ai)}</p></div>`;
+ if(n.type==="시책발굴대상"){const us=(IN[id]||[]).filter(e=>e.rel==="시책없음").map(e=>N[e.s]);h+=`<div class="rep gapbox"><p class="m">아직 AI 특수시책이 하나도 연결되지 않은 단위업무 ${us.length}개. 주황 점선으로 이어져 있어. 다음 100선은 여기서 먼저 발굴해.</p><ul>${us.map(u=>`<li><a data-id="${esc(u.id)}">${esc(u.code)} ${esc(u.label)}</a> <span class="m">${esc(u.part)}</span><br><span class="m">발굴 아이디어: ${esc(u.ai)}</span></li>`).join("")}</ul></div>`}
  if(n.tasks)h+=`<p class="m">세부업무</p><ul>${n.tasks.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
  h+=list(o,"→")+list(ii,"←");
  $("det").innerHTML=h;$("det").scrollTop=0;if(matchMedia("(max-width:900px)").matches)$("det").scrollIntoView({behavior:"smooth",block:"start"});
@@ -200,7 +201,7 @@ function meteorStep(x,W,H,t,d){if(Math.random()<(lowQ?.05:.035)&&meteors.length<
 function orbitStep(x,W,H,t,d,dt,front){const o=orbitSat;if(!o)return;if(!front)o.a+=dt*.00022;const R=Math.min(W,H)*.42,ex=Math.cos(o.a)*R*1.15,ez=Math.sin(o.a),ey=ez*R*.28;
  if((ez>0)!==front)return;const s=(.75+.25*ez)*d;x.save();x.globalAlpha=front?1:.55;x.translate(W/2+ex,H/2+ey);x.rotate(-.25+Math.cos(o.a)*.2);x.scale(s,s);drawSat(x,t);x.restore()}
 /* 지나가는 비행체 */
-const KINDS=["heli","pump","amb","rescue","cmd","inv","life","rough","drone","heli","amb","ship","rocket"];
+const KINDS=["heli","pump","amb","rescue","cmd","inv","life","rough","drone","ubreak","foam","heli","amb","ship","rocket"];
 function flyStep(x,W,H,t,d,dt){if(t>nextConvoy&&!lowQ){nextConvoy=t+26000+Math.random()*12000;const dir=Math.random()<.5?1:-1,y0=H*(.25+Math.random()*.5),sp=.035*d*(W/(1200*d)+.5);["cmd","pump","amb"].forEach((k,i)=>flyers.push({k,dir,x:(dir>0?-120*d:W+120*d)-dir*i*150*d,y0,amp:6*d,ph:0,sp,sc:1.2*d,tilt:0,convoy:i===0}))}
  if(t>nextFly&&flyers.length<(lowQ?2:5)){nextFly=t+2200+Math.random()*3500;const dir=Math.random()<.5?1:-1,y0=H*(.12+Math.random()*.76);
   flyers.push({k:KINDS[Math.floor(Math.random()*KINDS.length)],dir,x:dir>0?-120*d:W+120*d,y0,amp:(10+Math.random()*30)*d,ph:Math.random()*6,sp:(.025+Math.random()*.035)*d*(W/(1200*d)+.5),sc:(1+Math.random()*.6)*d,tilt:(Math.random()-.5)*.25})}
@@ -208,17 +209,19 @@ function flyStep(x,W,H,t,d,dt){if(t>nextConvoy&&!lowQ){nextConvoy=t+26000+Math.r
  for(const f of flyers){if(!f.hold)f.x+=f.dir*f.sp*dt;const y=f.y0+Math.sin(f.x/(140*d)+f.ph)*f.amp;f.cy=y;
   if(f.convoy&&blink(t,700)){x.save();x.fillStyle="#ffd84a";x.font=`800 ${15*d}px sans-serif`;x.textAlign="center";x.fillText("출동!",f.x,y-34*f.sc);x.restore()}
   if(f.hold){x.save();x.strokeStyle="rgba(247,228,99,.9)";x.lineWidth=2*d;x.setLineDash([5*d,4*d]);x.beginPath();x.ellipse(f.x,y,52*f.sc,32*f.sc,0,0,6.283);x.stroke();x.restore()}x.save();x.translate(f.x,y);x.rotate(f.tilt+Math.cos(f.x/(140*d)+f.ph)*.08*f.dir);x.scale(f.sc*f.dir,f.sc);
-  ({ship:drawShip,sat:drawSat,heli:drawHeli,drone:drawDrone,truck:drawTruck,rocket:drawRocket,pump:drawPump,amb:drawAmb,rescue:drawRescue,cmd:drawCmd,inv:drawInv,life:drawLife,rough:drawRough})[f.k](x,t,f.dir);x.restore()}}
+  ({ship:drawShip,sat:drawSat,heli:drawHeli,drone:drawDrone,truck:drawTruck,rocket:drawRocket,pump:drawPump,amb:drawAmb,rescue:drawRescue,cmd:drawCmd,inv:drawInv,life:drawLife,rough:drawRough,ubreak:drawUbreak,foam:drawFoam})[f.k](x,t,f.dir);x.restore()}}
 /* 소방 차량 비행단: 마우스를 올리거나(폰은 누르면) 제원 말풍선, 누르면 관련 시책 찾기 */
 const VEH={
  heli:{n:"소방헬기",t:"예: 수리온 소방형",s:["최대 14명 탑승","물탱크 2,000L (최근 도입분 2,500L 이상)","구조용 호이스트·응급의료장비·야간 계기비행","인명구조·응급환자 이송·산불 진화"],k:"헬기",src:"언론 보도(중앙119 취항 2023, 강원소방 계약 2024)"},
- rough:{n:"험지펌프차",t:"산불 대응 특화 소방차",s:["경사 45도 험한 산길 주행","수심 1.2m까지 물 건너기","달리면서 물 뿌리기 가능","2020년 강원에 처음 도입"],k:"산불",src:"소방청 발표(2023. 1.)"},
- pump:{n:"소방펌프차",t:"화재진압의 주력",s:["물탱크와 소방펌프를 싣고 출동","소방호스·관창·공기호흡기·사다리 탑재","화재진압·급수 지원"],k:"화재진압",src:"소방장비관리법 시행령 별표1(기동장비·화재진압장비)"},
- amb:{n:"구급차",t:"119 구급대",s:["기도확보·호흡유지·심장박동 회복 기구","들것 등 환자운반기구, 구급의약품","현장 응급처치 후 병원 이송"],k:"구급",src:"소방장비관리법 시행령 별표1(구급장비)"},
- rescue:{n:"구조공작차",t:"119 구조대",s:["유압 절단기·중량물 들어올리는 장비·윈치","매몰자 탐지기·조명기구","교통사고·붕괴·수난 구조"],k:"구조",src:"소방장비관리법 시행령 별표1(구조장비)"},
- cmd:{n:"지휘차",t:"현장 지휘소",s:["무선통신·영상 송수신 장비","현장지휘소 운영장비(지휘 텐트·발전기 등)","현장 지휘·관계기관 연락 조정"],k:"상황",src:"소방장비관리법 시행령 별표1(정보통신·보조장비)"},
- inv:{n:"화재조사차",t:"화재 원인을 밝혀요",s:["발굴용·기록용 장비","감식·감정 장비","화재 원인과 피해 조사"],k:"화재조사",src:"소방장비관리법 시행령 별표1(측정장비)"},
+ rough:{n:"험지펌프차",t:"산불 대응 특화 소방차",s:["경사 45도 험한 산길 주행","수심 1.2m까지 물 건너기, 달리면서 방수","같은 계열 산불전문진화차는 주행 중 90m까지 방수","2020년 강원에 처음 도입"],k:"산불",src:"소방청 발표(2022. 2., 2023. 1.)"},
+ pump:{n:"소방펌프차",t:"화재진압의 주력",s:["소방펌프 규격방수압력 0.85MPa, 고압방수 1.4MPa (KFI 인정기준)","소방청 소방펌프 표준규격 2018년 1월 첫 고시","물탱크·펌프·소방호스·관창·공기호흡기·사다리 탑재"],k:"화재진압",src:"한국화재소방학회 논문(2012·2021), 소방장비관리법 시행령 별표1"},
+ amb:{n:"구급차",t:"119 특수구급차",s:["운전석 칸막이와 간이침대 사이 70cm 이상 응급처치 공간","자동식 산소소생기·충전식 흡인기·산소포화도 측정기","소방형: 산소통·녹화장치·소방전용 주들것·무전기 수납함"],k:"구급",src:"응급의료법 제46조, 경북소방 보도(2016), 제작사 소방형 사양"},
+ rescue:{n:"구조공작차",t:"119 구조대",s:["유압 절단·중량물 장비, 윈치","매몰자 탐지기·적외선 야간 투시경·영상송수신장비","교통사고·붕괴·수난 구조"],k:"구조",src:"소방장비관리법 시행령 별표1(구조장비)"},
+ cmd:{n:"지휘차",t:"현장 지휘소",s:["무선통신·영상 송수신, 현장지휘소 운영장비","저궤도 위성(스타링크) 통신 지휘차 시범 운영 — 경북 2026. 10.","기지국이 끊겨도 현장 지휘·영상 전송"],k:"상황",src:"서울신문 보도(2026. 10.), 소방장비관리법 시행령 별표1"},
+ inv:{n:"화재조사차",t:"첨단 화재조사 분석차량",s:["실체현미경 세트(전기화재 흔적 확인)","유류채취분석기(GC-MS), 비파괴검사기(X-ray)","열화상·초고속 카메라 세트"],k:"화재조사",src:"서울시 소방재난본부 도입 보도(2017)"},
  life:{n:"생활안전차",t:"생활 속 119",s:["벌집 제거·동물 포획 장비","잠긴 문 개방 장비","생활 속 위험 신고 처리"],k:"생활안전",src:"일반적 장비 구성"},
+ ubreak:{n:"무인파괴방수차",t:"첨단 진압장비",s:["원격 조정, 최대 20m 높이·반경 10m 방수·파괴","4mm 철판·160mm 콘크리트 블록 관통","샌드위치패널 공장·물류창고 화재 대응"],k:"무인",src:"대구소방 배치 보도(2025. 7.)"},
+ foam:{n:"대용량포방사시스템",t:"초대형 방수장비",s:["1분당 최대 45,000L 방사","최대 110m 원거리 방수","대형 유류탱크 화재 대응"],k:"유류",src:"소방청 중앙119구조본부 발표(뉴시스 2026. 4.)"},
  drone:{n:"소방드론",t:"하늘의 눈",s:["열화상 카메라로 불길·사람 찾기","실종자 수색","현장 영상을 실시간으로 관제실에 전송"],k:"드론",src:"일반적 운용 예"},
  ship:{n:"우주선",t:"정체불명",s:["소방과는 관계없는 손님이에요","소방 지식그래프를 구경하러 왔대요"],k:"",src:""},
  rocket:{n:"119 로켓",t:"상상 속 출동",s:["우주에서도 119는 출동해요"],k:"",src:""}};
@@ -244,6 +247,12 @@ function drawLife(x,t,dir){flame(x,t,-30,4,20,4);body(x,"#f08a24",58,20,4);winF(
 function drawRough(x,t,dir){flame(x,t,-38,0,24,5);body(x,"#c8292b",68,24,4);winF(x,20,-10,11,8);x.fillStyle="#333";x.fillRect(-34,10,68,3);
  wheels(x,17,[-22,20],9);x.strokeStyle="#ffb020";x.lineWidth=2;x.beginPath();x.moveTo(-34,-14);x.lineTo(-44,-22);x.stroke();
  if(blink(t,300)){x.fillStyle="rgba(140,200,255,.6)";for(let i=0;i<5;i++){x.beginPath();x.arc(-48-i*5,-24-i*2,1.6,0,6.283);x.fill()}}lights(x,t,8,-17);txt(x,"험지",-8,-3,dir,9)}
+function drawUbreak(x,t,dir){flame(x,t,-36,4,22,5);body(x,"#2b2f3a",64,18,4);x.fillStyle="#d62f2f";x.fillRect(-32,1,64,4);for(let i=-26;i<=26;i+=8){x.fillStyle="#111";x.beginPath();x.arc(i,11,4,0,6.283);x.fill()}
+ x.strokeStyle="#e8e8e8";x.lineWidth=3;x.beginPath();x.moveTo(-10,-9);x.lineTo(6,-30);x.lineTo(26,-26);x.stroke();x.fillStyle="#f6c430";x.beginPath();x.moveTo(26,-29);x.lineTo(34,-26);x.lineTo(26,-23);x.fill();
+ if(blink(t,500)){x.fillStyle="rgba(150,210,255,.7)";for(let i=0;i<5;i++){x.beginPath();x.arc(38+i*5,-26+i*2,1.6,0,6.283);x.fill()}}lights(x,t,-6,-13);txt(x,"무인",-14,-2,dir,8)}
+function drawFoam(x,t,dir){flame(x,t,-42,4,26,6);body(x,"#d62f2f",80,24,3);winF(x,26,-9,11,8);x.fillStyle="#f2f2f2";x.fillRect(-40,3,80,3);wheels(x,13,[-30,-16,26],5);
+ x.strokeStyle="#ddd";x.lineWidth=3;x.beginPath();x.moveTo(0,-12);x.lineTo(8,-22);x.stroke();x.strokeStyle="rgba(230,245,255,.75)";x.lineWidth=2;x.beginPath();x.moveTo(8,-22);x.quadraticCurveTo(40,-48,70,-14);x.stroke();
+ lights(x,t,20,-16);txt(x,"대용량포",-14,-2,dir,8)}
 let tipF=null,tipHoverEl=false,tipHide=0,nextConvoy=9000;
 function vehHit(px,py){for(let i=flyers.length-1;i>=0;i--){const f=flyers[i];if(f.cy==null)continue;if(Math.abs(px-f.x)<50*f.sc&&Math.abs(py-f.cy)<30*f.sc)return f}return null}
 function showTip(f,cxp,cyp){const v=VEH[f.k];if(!v)return;const el=$("vtip");if(tipF!==f){if(tipF)tipF.hold=false;tipF=f;
@@ -409,11 +418,191 @@ fetch("graph.json").then(r=>r.json()).then(g=>{
  addEventListener("pointerdown",e=>{if($("vtip").contains(e.target))return;const f=vehHit(e.clientX,e.clientY);if(f){showTip(f,e.clientX,e.clientY);if(e.pointerType!=="mouse")ptr.on=false}else if(tipF&&e.pointerType!=="mouse")hideTip()},true);document.addEventListener("pointerout",e=>{if(!e.relatedTarget)ptr.on=false});countUp();
  $("net").addEventListener("pointerdown",e=>{if(e.target.id!=="spin"&&e.target.id!=="tree"){userTouched=true;stopSpin()}},true);$("net").addEventListener("wheel",stopSpin,{passive:true});
  $("spin").addEventListener("click",()=>spin?stopSpin():startSpin());$("tree").addEventListener("click",cycleShape);
-window.__kg=()=>({shape,wT,wS,tipF,VEH,nodes,net,spin,hov,ptr,flyers,lowQ,frameE,treeOn,treeMix,edgesHid});
+window.__show=id=>show(id);window.__kg=()=>({edges,shape,wT,wS,tipF,VEH,nodes,net,spin,hov,ptr,flyers,lowQ,frameE,treeOn,treeMix,edgesHid});
  skyInit();addEventListener("resize",skyInit);requestAnimationFrame(loop);
  net.on("click",p=>{if(p.nodes[0])show(p.nodes[0])});
  build();
 }).catch(()=>{($("wait")||$("net")).textContent="그래프 데이터를 불러오지 못했어. 새로고침해 줘."});
+
+
+/* Fire-KG 추가 기능: 자유 질문, 발표 모드, 지역 지도, 공유 카드, 찜·메모, 앱 설치 */
+(()=>{
+const css=`
+.fx-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fx-bar button{padding:4px 12px;border-radius:99px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;font-size:13px;cursor:pointer}
+.fx-bar button:hover,.fx-bar button:focus-visible{background:var(--acc);color:#0b1433}
+#fq-f{display:flex;gap:6px;margin:6px 0 4px}#fq{flex:1;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:inherit;font:inherit}
+#fq-f button{padding:6px 12px;border-radius:8px;border:0;background:var(--acc);color:#0b1433;font-weight:700;cursor:pointer}
+.fq-why{font-size:12px;opacity:.85;margin:4px 0}.fq-why b{color:var(--acc)}
+#ans a[data-id]{cursor:pointer;color:inherit;text-decoration:underline dotted}
+#tour{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;background:rgba(8,15,42,.93);border:1px solid var(--acc);border-radius:14px;padding:12px 14px;color:#eef1ff;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#tour .tt{font-weight:800;color:var(--acc);font-size:15px}#tour .tx{margin:4px 0 8px;font-size:14px;line-height:1.5}
+#tour .tb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#tour .tb button{padding:4px 11px;border-radius:8px;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:#eef1ff;cursor:pointer}
+#tour .pg{flex:1;height:4px;background:rgba(255,255,255,.15);border-radius:4px;min-width:60px}#tour .pg i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.fx-dlg{max-width:min(760px,94vw);width:94vw;border:1px solid var(--ln);border-radius:14px;background:#0d1838;color:#eef1ff;padding:16px}
+.fx-dlg::backdrop{background:rgba(0,0,0,.6)}.fx-dlg h2{margin:0 0 6px;font-size:18px;color:var(--acc)}
+.fx-dlg .x{float:right;padding:4px 12px;border-radius:8px;border:1px solid var(--ln);background:transparent;color:#eef1ff;cursor:pointer}
+#mapsvg{width:100%;height:auto;display:block;background:radial-gradient(ellipse at 50% 40%,#132457,#0a1230);border-radius:12px}
+#mapsvg g.rg{cursor:pointer}#mapsvg g.rg:hover circle,#mapsvg g.rg:focus circle{stroke:#fff;stroke-width:2.5}
+.fx-act{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.fx-act button{padding:5px 11px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;cursor:pointer;font-size:13px}
+.fx-act button.on{background:var(--acc);color:#0b1433}
+#memo{width:100%;min-height:60px;margin-top:4px;border-radius:8px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:inherit;font:inherit;padding:6px}
+#cardimg{width:100%;max-width:420px;display:block;margin:8px auto;border-radius:10px}
+.lk-list li{margin-bottom:6px}`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ready=f=>{const t=setInterval(()=>{if(typeof G!=="undefined"&&G&&G.nodes&&typeof net!=="undefined"&&net){clearInterval(t);f()}},200)};
+
+/* ---------- 머리 도구줄 ---------- */
+const hp=document.querySelector("header p");
+const bar=document.createElement("div");bar.className="fx-bar";
+bar.innerHTML=`<button id="fx-tour" type="button">발표 모드</button><button id="fx-map" type="button">지역 지도</button><button id="fx-likes" type="button">찜 목록 <span id="fx-lc"></span></button><button id="fx-inst" type="button" hidden>폰에 앱 설치</button>`;
+hp.after(bar);
+
+/* ---------- 자유 질문 ---------- */
+const KW={구조:["구조"],구급:["구급","응급","심정지"],화재진압:["화재진압","진압"],예방:["예방"],홍보:["홍보"],행정:["행정"],상황관리:["상황관리","상황실","119신고","신고접수"],
+ 긴급구조훈련:["긴급구조","종합훈련"],감사:["감사"],정책기획:["정책","기획"],교육훈련:["교육훈련","교육","소방학교","훈련"],위험물:["위험물","화학"],화재조사:["화재조사","원인조사","감식"],항공드론:["항공","헬기","첨단장비"],소방산업:["소방산업","산업","R&D","연구개발"]};
+const FW={"섬·도서":["섬","도서"],"농어촌":["농촌","농어촌","농가","농업"],"고령·취약":["고령","노인","어르신","취약"],"축사":["축사"],"산림·산불":["산불","산림"],"비닐하우스":["비닐하우스"],"외국인·다문화":["외국인","다문화"],"연안·갯벌·수난":["갯벌","연안","바다","수난","하천"],"전기차·ESS·태양광":["전기차","ESS","태양광","배터리"],"산단·공장":["산단","공장","창고"],"관광·숙박":["관광","축제","펜션"]};
+const TW={"드론":["드론"],"음성·전화":["음성","전화"],"영상·사진 판독":["영상","CCTV","사진"],"예측·위험도":["예측","위험도"],"생성AI·문서":["문서","보고서","챗봇","생성"],"센서·IoT":["센서","IoT","웨어러블"],"지도·동선":["지도","동선","경로","배치"],"로봇":["로봇"],"XR·시뮬레이션":["VR","가상","시뮬레이션"],"데이터 분석·연계":["데이터","대시보드"]};
+const STOP=new Set("시책 시책은 시책을 중 중에 관련 있는 없는 것 거 뭐 뭐야 보여줘 알려줘 찾아줘 좋은 상위 개 건 AI 의 를 은 는 이 가 과 와 및 그리고 전남광주 우리 지역 전국 전국에 어디 어디에도 하는 하고".split(" "));
+function ask(q){
+ const why=[];let S=G.nodes.filter(n=>n.type==="특수시책");const has=w=>q.includes(w);
+ const ks=Object.entries(KW).filter(([k,ws])=>ws.some(has)).map(([k])=>k);
+ const fs=Object.entries(FW).filter(([k,ws])=>ws.some(has)).map(([k])=>k);
+ const ts=Object.entries(TW).filter(([k,ws])=>ws.some(w=>q.toUpperCase().includes(w.toUpperCase()))).map(([k])=>k);
+ const rs=G.nodes.filter(n=>n.type==="선행기관"&&n.label.length>=2&&has(n.label)).map(n=>n.id);
+ let cs=null;if(/미발견|없는|새로운|처음|창의/.test(q))cs="미발견";else if(/이미|기시행|하고 있는|시행 중/.test(q))cs="기시행";else if(/국가|정부 추진/.test(q))cs="국가추진";
+ const lk=(id,rel)=>new Set((IN[id]||[]).filter(e=>e.rel===rel).map(e=>e.s));
+ if(ks.length){S=S.filter(n=>ks.includes(n.kind));why.push("분야 "+ks.join("·"))}
+ for(const f of fs){const s=lk("F:"+f,"지역특성");S=S.filter(n=>s.has(n.id));why.push("지역특성 "+f)}
+ for(const t of ts){const s=lk("T:"+t,"AI기술");S=S.filter(n=>s.has(n.id));why.push("AI기술 "+t)}
+ if(rs.length){const s=new Set(rs.flatMap(r=>(IN[r]||[]).map(e=>e.s)));S=S.filter(n=>s.has(n.id));why.push("선행기관 "+rs.map(r=>N[r].label).join("·"))}
+ if(cs){const S2=S.filter(n=>n.cst===cs);if(S2.length){S=S2;why.push("국내현황 "+cs)}else why.push(`국내현황 ${cs} 조건은 0건이라 빼고 보여줌`)}
+ const used=[...Object.values(KW).flat(),...Object.values(FW).flat(),...Object.values(TW).flat(),...rs.map(r=>N[r].label)];
+ const free=q.replace(/[?!.,]/g," ").split(/\s+/).map(w=>w.replace(/(은|는|이|가|을|를|에|의|로|으로|에서|과|와)$/,"")).filter(w=>w.length>=2&&!STOP.has(w)&&!used.some(u=>w.includes(u)||u.includes(w))&&!/^\d+/.test(w)&&!/미발견|없는|새로운|이미|국가/.test(w));
+ if(free.length){const m=S.filter(n=>free.some(w=>(n.label+" "+(n.desc||"")).includes(w)));if(m.length||!why.length){S=m;why.push("낱말 "+free.join("·"))}}
+ const mN=q.match(/(?:상위|top)\s*(\d+)|(\d+)\s*(?:개|건|선)/i);const top=mN?+(mN[1]||mN[2]):0;
+ S.sort((a,b)=>b.total-a.total||b.creat-a.creat);if(top)S=S.slice(0,top);
+ return{ids:S.map(n=>n.id),why:why.length?why:["전체 시책"]};
+}
+const side=$("qs");const f=document.createElement("form");f.id="fq-f";f.setAttribute("role","search");
+f.innerHTML=`<input id="fq" type="text" placeholder="자유 질문: 섬 지역 드론 시책, 구급 상위 5" aria-label="자유 질문"><button type="submit">묻기</button>`;
+side.parentNode.insertBefore(f,side);
+f.addEventListener("submit",e=>{e.preventDefault();const q=$("fq").value.trim();if(!q)return;const r=ask(q);
+ document.querySelectorAll(".q").forEach(x=>x.classList.remove("on"));focus=r.ids.length?r.ids.slice(0,150):null;build();
+ $("ans").innerHTML=`<p class="fq-why">이렇게 이해했어: ${r.why.map(w=>`<b>${esc(w)}</b>`).join(" · ")}</p><b>${r.ids.length}건</b>${r.ids.length?"":" (조건을 줄여서 다시 물어봐)"}<ul>${r.ids.slice(0,12).map(i=>`<li><a data-id="${esc(i)}">${esc(N[i].kind)} · ${esc(N[i].label)} (${N[i].total})</a></li>`).join("")}${r.ids.length>12?`<li>외 ${r.ids.length-12}건</li>`:""}</ul>`;
+ if(r.ids[0])show(r.ids[0])});
+$("ans").addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(a)show(a.dataset.id)});
+window.__ask=ask;
+
+/* ---------- 발표 모드 ---------- */
+let T=null;
+const say=t=>{try{if(!T||!T.voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=1.05;speechSynthesis.speak(u)}catch(e){}};
+function steps(){
+ const P=G.nodes.filter(n=>n.type==="특수시책");const ks=[...new Set(P.map(n=>n.kind))];
+ const S=[{t:"소방 지식그래프",x:`소방 업무와 AI 특수시책 ${P.length.toLocaleString()}건, 단위업무 169개가 하나의 지도로 이어져 있습니다.`,f:null}];
+ for(const k of ks){const top=P.filter(n=>n.kind===k).sort((a,b)=>a.rank-b.rank).slice(0,10);
+  S.push({t:`${k} 100선`,x:`${k} 분야 1위는 ${top[0].label}, ${top[0].total}점입니다. 2위 ${top[1].label}, 3위 ${top[2].label}.`,f:top.map(n=>n.id),s:top[0].id})}
+ const nf=P.filter(n=>n.cst==="미발견").sort((a,b)=>b.creat-a.creat||b.total-a.total).slice(0,20);
+ S.push({t:"전국 어디에도 없는 시책",x:`기사 대조 결과 국내에서 찾지 못한 시책이 ${P.filter(n=>n.cst==="미발견").length}건입니다. 창의 점수 1위는 ${nf[0].label}입니다.`,f:nf.map(n=>n.id),s:nf[0].id});
+ const z=G.nodes.filter(n=>n.type==="단위업무"&&n.npol===0);
+ S.push({t:"시책 발굴 대상",x:`아직 시책이 없는 단위업무가 ${z.length}개 남아 있습니다. 주황 점선으로 이어진 이 업무들이 다음 발굴 대상입니다.`,f:["Z:시책발굴대상",...z.map(n=>n.id)],s:"Z:시책발굴대상"});
+ S.push({t:"끝",x:"전체 그래프로 돌아갑니다. 점을 눌러 직접 살펴보세요.",f:null});return S}
+function tourGo(i){if(!T)return;T.i=Math.max(0,Math.min(i,T.S.length-1));const s=T.S[T.i];
+ focus=s.f;build();if(s.s)setTimeout(()=>{if(T)show(s.s)},500);
+ $("tour").querySelector(".tt").textContent=`${T.i+1}/${T.S.length} ${s.t}`;$("tour").querySelector(".tx").textContent=s.x;
+ $("tour").querySelector(".pg i").style.width=((T.i+1)/T.S.length*100)+"%";say(s.x);
+ clearTimeout(T.tm);if(T.play&&T.i<T.S.length-1)T.tm=setTimeout(()=>tourGo(T.i+1),T.voice?Math.max(8000,s.x.length*170):8000);else if(T.i===T.S.length-1)T.tm=setTimeout(tourEnd,5000)}
+function tourStart(){if(T)return tourEnd();T={S:steps(),i:0,play:true,voice:true};
+ const d=document.createElement("div");d.id="tour";d.setAttribute("role","region");d.setAttribute("aria-label","발표 모드");d.setAttribute("aria-live","polite");
+ d.innerHTML=`<div class="tt"></div><div class="tx"></div><div class="tb"><button data-a="p">이전</button><button data-a="pl">일시정지</button><button data-a="n">다음</button><button data-a="v">음성 끄기</button><span class="pg"><i></i></span><button data-a="x">끝내기</button></div>`;
+ $("net").appendChild(d);d.addEventListener("click",e=>{const a=e.target.closest("button")?.dataset.a;if(!a)return;
+  if(a==="p")tourGo(T.i-1);if(a==="n")tourGo(T.i+1);if(a==="x")tourEnd();
+  if(a==="pl"){T.play=!T.play;e.target.textContent=T.play?"일시정지":"계속";if(T.play)tourGo(T.i);else clearTimeout(T.tm)}
+  if(a==="v"){T.voice=!T.voice;e.target.textContent=T.voice?"음성 끄기":"음성 켜기";if(!T.voice)try{speechSynthesis.cancel()}catch(_){}}});
+ $("fx-tour").textContent="발표 끝내기";tourGo(0)}
+function tourEnd(){if(!T)return;clearTimeout(T.tm);try{speechSynthesis.cancel()}catch(e){}T=null;$("tour")?.remove();$("fx-tour").textContent="발표 모드";focus=null;build()}
+$("fx-tour").addEventListener("click",tourStart);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&T)tourEnd()});
+window.__tour=()=>T;
+
+/* ---------- 지역 지도(개략도) ---------- */
+const RG=[["광주",126.85,35.16,["고령·취약","전기차·ESS·태양광"]],["목포",126.39,34.81,["산단·공장","연안·갯벌·수난","섬·도서"]],["여수",127.66,34.76,["산단·공장","섬·도서","관광·숙박","외국인·다문화"]],["순천",127.49,34.95,["연안·갯벌·수난","관광·숙박"]],
+ ["나주",126.71,35.02,["전기차·ESS·태양광","비닐하우스","농어촌"]],["광양",127.70,34.94,["산단·공장","외국인·다문화"]],["담양",126.99,35.32,["관광·숙박","비닐하우스","산림·산불"]],["곡성",127.29,35.28,["산림·산불","고령·취약"]],
+ ["구례",127.46,35.20,["산림·산불","관광·숙박"]],["고흥",127.28,34.61,["섬·도서","연안·갯벌·수난","고령·취약"]],["보성",127.08,34.77,["연안·갯벌·수난","관광·숙박","농어촌"]],["화순",126.99,35.06,["산림·산불","축사","고령·취약"]],
+ ["장흥",126.91,34.68,["축사","농어촌"]],["강진",126.77,34.64,["농어촌","축사"]],["해남",126.60,34.57,["농어촌","전기차·ESS·태양광","고령·취약"]],["영암",126.70,34.80,["산단·공장","외국인·다문화","축사"]],
+ ["무안",126.48,34.99,["연안·갯벌·수난","비닐하우스"]],["함평",126.52,35.07,["축사","농어촌"]],["영광",126.51,35.28,["전기차·ESS·태양광","연안·갯벌·수난"]],["장성",126.78,35.30,["산림·산불","농어촌"]],
+ ["완도",126.75,34.31,["섬·도서","연안·갯벌·수난"]],["진도",126.26,34.49,["섬·도서","연안·갯벌·수난"]],["신안",126.10,34.83,["섬·도서","전기차·ESS·태양광","고령·취약"]]];
+function polOf(fs){const s=new Set();for(const f of fs)for(const e of IN["F:"+f]||[])if(e.rel==="지역특성")s.add(e.s);return[...s]}
+function mapOpen(){let d=$("fx-mapd");if(!d){d=document.createElement("dialog");d.id="fx-mapd";d.className="fx-dlg";document.body.appendChild(d)}
+ const W=720,H=560,x=lo=>40+(lo-126.0)/(127.85-126.0)*(W-80),y=la=>40+(35.42-la)/(35.42-34.22)*(H-80);
+ const mx=Math.max(...RG.map(r=>polOf(r[3]).length));
+ const g=RG.map(([n,lo,la,fs])=>{const c=polOf(fs).length,r=9+16*Math.sqrt(c/mx);return`<g class="rg" tabindex="0" role="button" aria-label="${n} 관련 시책 ${c}건" data-r="${n}"><circle cx="${x(lo).toFixed(0)}" cy="${y(la).toFixed(0)}" r="${r.toFixed(1)}" fill="rgba(79,193,198,.35)" stroke="#4fc1c6" stroke-width="1.5"/><text x="${x(lo).toFixed(0)}" y="${(y(la)-r-4).toFixed(0)}" text-anchor="middle" fill="#eef1ff" font-size="13" font-weight="700">${n}</text><text x="${x(lo).toFixed(0)}" y="${(y(la)+4).toFixed(0)}" text-anchor="middle" fill="#f7e463" font-size="11">${c}</text></g>`}).join("");
+ d.innerHTML=`<button class="x" type="button">닫기</button><h2>전남광주 지역 지도</h2><p class="m">시군을 누르면 그 지역 특성(섬·산단·축사·산불 등)에 맞는 시책만 그래프에 남아. 원 크기와 숫자는 관련 시책 수. 위치는 개략도(실제 경계 아님).</p><svg id="mapsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="전남광주 시군 개략도">${g}</svg><p id="mapinfo" class="m"></p>`;
+ d.querySelector(".x").onclick=()=>d.close();
+ const pick=n=>{const r=RG.find(a=>a[0]===n);const ids=polOf(r[3]).sort((a,b)=>N[b].total-N[a].total);d.close();focus=ids.slice(0,150);build();
+  $("ans").innerHTML=`<p class="fq-why"><b>${esc(n)}</b> 지역 특성: ${r[3].map(esc).join(" · ")}</p><b>${ids.length}건</b><ul>${ids.slice(0,12).map(i=>`<li><a data-id="${esc(i)}">${esc(N[i].kind)} · ${esc(N[i].label)} (${N[i].total})</a></li>`).join("")}</ul>`;if(ids[0])show(ids[0])};
+ d.querySelectorAll("g.rg").forEach(el=>{el.addEventListener("click",()=>pick(el.dataset.r));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(el.dataset.r)}});
+  el.addEventListener("mouseenter",()=>{const r=RG.find(a=>a[0]===el.dataset.r);$("mapinfo").textContent=`${r[0]}: ${r[3].join(" · ")}`})});
+ d.showModal()}
+$("fx-map").addEventListener("click",mapOpen);window.__map=mapOpen;
+
+/* ---------- 찜·메모·공유 카드(상세 패널) ---------- */
+const likes=()=>store.get("kg_likes",[]);const memos=()=>store.get("kg_memos",{});
+const lc=()=>{const n=likes().length;$("fx-lc").textContent=n?`(${n})`:""};lc();
+function wrap(x,t,maxW){const out=[];let line="";for(const ch of t){if(x.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
+function card(n){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#0b1433");g.addColorStop(1,"#1a1047");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ for(let i=0;i<120;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.6})`;x.fillRect(Math.random()*1080,Math.random()*1350,2,2)}
+ const F='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+ x.fillStyle="#e8452c";x.fillRect(80,90,12,60);x.fillStyle="#f7e463";x.font=`700 34px ${F}`;x.fillText(`${n.kind} 100선 ${n.rank}위`,110,135);
+ x.fillStyle="#fff";x.font=`800 64px ${F}`;let yy=250;for(const l of wrap(x,n.label,920).slice(0,3)){x.fillText(l,80,yy);yy+=82}
+ x.fillStyle="#c9d3f5";x.font=`400 36px ${F}`;yy+=20;const sm=(n.rep&&n.rep.summary)||n.desc||"";for(const l of wrap(x,sm,920).slice(0,6)){x.fillText(l,80,yy);yy+=52}
+ yy=Math.max(yy+40,820);const bar=(lab,v,mx,col)=>{x.fillStyle="#9fb0e6";x.font=`600 32px ${F}`;x.fillText(lab,80,yy);x.fillStyle="rgba(255,255,255,.12)";x.fillRect(250,yy-28,600,34);x.fillStyle=col;x.fillRect(250,yy-28,600*v/mx,34);x.fillStyle="#fff";x.font=`800 34px ${F}`;x.fillText(`${v}/${mx}`,880,yy);yy+=70};
+ bar("총점",n.total,100,"#4fc1c6");bar("창의",n.creat,25,"#ff9b54");
+ x.fillStyle="#7ee081";x.font=`700 32px ${F}`;x.fillText(`국내 현황: ${n.cst}`,80,yy+10);
+ x.fillStyle="#9fb0e6";x.font=`400 26px ${F}`;for(const l of wrap(x,n.cev||"",920).slice(0,2)){yy+=50;x.fillText(l,80,yy+10)}
+ x.fillStyle="#f7e463";x.font=`700 30px ${F}`;x.fillText("전남광주통합소방본부 · AI 특수시책",80,1260);x.fillStyle="#9fb0e6";x.font=`400 26px ${F}`;x.fillText("fire-kg.vercel.app",80,1300);
+ return c}
+function cardOpen(id){const n=N[id];const c=card(n);let d=$("fx-card");if(!d){d=document.createElement("dialog");d.id="fx-card";d.className="fx-dlg";document.body.appendChild(d)}
+ const url=c.toDataURL("image/png");const fn=`시책카드_${n.kind}_${n.rank}위.png`;
+ d.innerHTML=`<button class="x" type="button">닫기</button><h2>공유 카드</h2><img id="cardimg" src="${url}" alt="${esc(n.label)} 공유 카드"><div class="fx-act"><a class="repbtn" href="${url}" download="${esc(fn)}">이미지 받기</a><button type="button" id="cardsh">공유하기</button></div><p class="m">휴대폰에서는 이미지를 길게 눌러 저장해도 돼.</p>`;
+ d.querySelector(".x").onclick=()=>d.close();
+ d.querySelector("#cardsh").onclick=async()=>{try{const b=await new Promise(r=>c.toBlob(r,"image/png"));const file=new File([b],fn,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:n.label,text:`${n.kind} 100선 ${n.rank}위 ${n.label}`});
+  else if(navigator.share)await navigator.share({title:n.label,text:`${n.kind} 100선 ${n.rank}위 ${n.label} (${n.total}점)`,url:location.href.split("#")[0]});
+  else{await navigator.clipboard.writeText(`${n.kind} 100선 ${n.rank}위 ${n.label} (${n.total}점) ${location.href.split("#")[0]}`);d.querySelector("#cardsh").textContent="문구 복사됨"}}catch(e){}};
+ d.showModal()}
+window.__card=id=>{cardOpen(id);return!!$("cardimg")};
+const det=$("det");
+new MutationObserver(()=>{const h=det.querySelector("h3");if(!h||det.querySelector(".fx-act"))return;
+ const id=(()=>{const sel=net.getSelectedNodes();return sel[0]})();const n=N[id];if(!n||n.type!=="특수시책"||n.label!==h.textContent)return;
+ const on=likes().includes(id);const box=document.createElement("div");box.className="fx-act";
+ box.innerHTML=`<button type="button" data-a="like" class="${on?"on":""}" aria-pressed="${on}">${on?"찜 해제":"찜하기"}</button><button type="button" data-a="card">공유 카드</button><button type="button" data-a="memo">메모</button>`;
+ h.after(box);
+ box.addEventListener("click",e=>{const a=e.target.closest("button")?.dataset.a;if(a==="like"){let L=likes();L=L.includes(id)?L.filter(x=>x!==id):[...L,id];store.set("kg_likes",L);lc();const b=e.target;const o=L.includes(id);b.classList.toggle("on",o);b.setAttribute("aria-pressed",o);b.textContent=o?"찜 해제":"찜하기"}
+  if(a==="card")cardOpen(id);
+  if(a==="memo"&&!$("memo")){const t=document.createElement("textarea");t.id="memo";t.placeholder="이 시책에 대한 의견을 적어 둬(이 기기에만 저장)";t.value=memos()[id]||"";box.after(t);t.focus();t.addEventListener("input",()=>{const M=memos();if(t.value.trim())M[id]=t.value;else delete M[id];store.set("kg_memos",M)})}})
+}).observe(det,{childList:true});
+function likesOpen(){let d=$("fx-lk");if(!d){d=document.createElement("dialog");d.id="fx-lk";d.className="fx-dlg";document.body.appendChild(d)}
+ const L=likes().filter(i=>N[i]),M=memos();const txt=L.map(i=>`- ${N[i].kind} ${N[i].rank}위 ${N[i].label} (${N[i].total}점)${M[i]?" / 메모: "+M[i]:""}`).join("\n");
+ d.innerHTML=`<button class="x" type="button">닫기</button><h2>찜 목록 (${L.length})</h2><p class="m">이 기기 브라우저에만 저장돼. 회의 자료로 쓰려면 아래 '목록 복사'를 눌러 붙여 넣어.</p>${L.length?`<ul class="lk-list">${L.map(i=>`<li><a data-id="${esc(i)}" style="cursor:pointer;text-decoration:underline">${esc(N[i].kind)} · ${esc(N[i].label)} (${N[i].total})</a>${M[i]?`<br><span class="m">메모: ${esc(M[i])}</span>`:""}</li>`).join("")}</ul>`:"<p>아직 찜한 시책이 없어. 시책 상세에서 '찜하기'를 눌러 봐.</p>"}<div class="fx-act"><button type="button" id="lkcp">목록 복사</button><button type="button" id="lkfc">찜한 것만 그래프에</button></div>`;
+ d.querySelector(".x").onclick=()=>d.close();
+ d.querySelector("#lkcp").onclick=async e=>{try{await navigator.clipboard.writeText(txt||"(찜 없음)");e.target.textContent="복사됨"}catch(_){e.target.textContent="복사 실패"}};
+ d.querySelector("#lkfc").onclick=()=>{d.close();if(L.length){focus=L;build();show(L[0])}};
+ d.addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(a){d.close();focus=[a.dataset.id];build();show(a.dataset.id)}});d.showModal()}
+$("fx-likes").addEventListener("click",likesOpen);
+
+/* ---------- 앱 설치(PWA) ---------- */
+const host=location.hostname;const pwa=(host.endsWith("vercel.app")||host==="localhost"||host==="127.0.0.1")&&window.top===window.self;
+if(pwa&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});
+ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;$("fx-inst").hidden=false});
+ $("fx-inst").addEventListener("click",async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(_){}ev=null;$("fx-inst").hidden=true});
+ if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone){$("fx-inst").hidden=false;$("fx-inst").onclick=()=>alert("사파리 공유 버튼 → '홈 화면에 추가'를 누르면 앱처럼 쓸 수 있어.")}}
+ready(()=>{});
+})();
+/* /Fire-KG 추가 기능 */
 }
 </script>
 </body></html>
