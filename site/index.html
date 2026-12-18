@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>수학노트 - 학원 수학 문제은행</title>
+  <meta name="description" content="문제지 만들기, 자동 채점, 오답 클리닉, 학부모 보고서까지. 한글(HWP)로 바로 편집되는 수학 문제은행.">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">수학<b>노트</b></a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="#features">기능</a>
+        <a href="#diff">차별점</a>
+        <a href="#pricing">요금제</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <div class="row">
+        <a class="btn sm" href="student.html">학생 로그인</a>
+        <a class="btn sm primary" href="app.html">선생님 데모</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container grid g2" style="align-items:center">
+        <div>
+          <h1>문제지부터 클리닉, 학부모 보고까지 한 곳에서</h1>
+          <p class="lead">단원과 난이도만 고르면 문제지가 나오고, 학생이 풀면 바로 채점됩니다. 틀린 문제는 쌍둥이 문항으로 다시 풀게 하고, 한 달 기록은 보고서로 보냅니다.</p>
+          <div class="row">
+            <a class="btn lg primary" href="app.html">데모 바로 써보기</a>
+            <a class="btn lg" href="#pricing">요금 보기</a>
+          </div>
+          <p class="small muted" style="margin-top:14px">회원가입 없이 데모 학원 데이터로 모든 기능을 써볼 수 있습니다.</p>
+        </div>
+        <div class="card" aria-live="polite">
+          <div class="row between">
+            <strong>쌍둥이 문항 미리보기</strong>
+            <span class="tag ok" id="demo-tag">중2 · 연립방정식</span>
+          </div>
+          <div class="sample-q q-text" id="demo-q"></div>
+          <div class="q-sol hidden" id="demo-sol"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn sm" id="demo-twin">쌍둥이 문항 만들기</button>
+            <button class="btn sm" id="demo-type">다른 유형</button>
+            <button class="btn sm ghost" id="demo-show">정답 보기</button>
+          </div>
+          <p class="small muted" style="margin:10px 0 0">쌍둥이 문항은 같은 유형에 숫자만 바꿉니다. 누를 때마다 새 문항이 만들어집니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2>수업 준비에서 보고까지</h2>
+        <p class="sub">선생님이 매주 반복하는 일을 순서대로 묶었습니다.</p>
+        <div class="grid g3">
+          <div class="card feature">
+            <div class="kicker">문제지</div>
+            <h3>3단계로 문제지 만들기</h3>
+            <p class="muted">단원, 난이도, 문항 수를 고르면 끝. 마음에 안 드는 문항은 한 번에 바꿉니다.</p>
+          </div>
+          <div class="card feature">
+            <div class="kicker">내보내기</div>
+            <h3>한글(HWP)로 바로 편집</h3>
+            <p class="muted">수식까지 한글 수식 개체로 들어가서, 학원 양식에 맞게 그대로 고쳐 쓸 수 있습니다. PDF 인쇄도 됩니다.</p>
+          </div>
+          <div class="card feature">
+            <div class="kicker">채점</div>
+            <h3>앱 채점과 OMR 입력</h3>
+            <p class="muted">학생이 앱으로 풀면 자동 채점. 종이 시험은 OMR 화면에서 답만 찍으면 됩니다.</p>
+          </div>
+          <div class="card feature">
+            <div class="kicker">클리닉</div>
+            <h3>오답 클리닉 원클릭</h3>
+            <p class="muted">틀린 문항마다 숫자만 바뀐 쌍둥이 문항으로 클리닉 문제지를 바로 만듭니다.</p>
+          </div>
+          <div class="card feature">
+            <div class="kicker">분석</div>
+            <h3>취약 유형 맞춤 처방</h3>
+            <p class="muted">누적 오답률이 높은 유형부터 순서대로 골라 맞춤 문제지를 추천합니다.</p>
+          </div>
+          <div class="card feature">
+            <div class="kicker">보고</div>
+            <h3>월간 학부모 보고서</h3>
+            <p class="muted">학습량, 정답률, 단원별 성취, 강사 코멘트를 한 장으로 정리해 보냅니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diff">
+      <div class="container">
+        <h2>무엇이 다른가요</h2>
+        <p class="sub">학원 선생님들이 기존 문제은행에서 가장 불편해한 부분부터 고쳤습니다.</p>
+        <div class="card table-wrap">
+          <table class="list compare">
+            <thead><tr><th>항목</th><th>일반적인 문제은행</th><th>수학노트</th></tr></thead>
+            <tbody>
+              <tr><td>한글 편집</td><td>PDF 또는 이미지 위주</td><td>HWP(HWPX) 내보내기, 수식 편집 가능</td></tr>
+              <tr><td>요금</td><td>프로모션 위주, 학생 수 종량 과금</td><td>정가 공개, 원생 구간 정액, 약정 없음</td></tr>
+              <tr><td>무료체험</td><td>7일</td><td>14일</td></tr>
+              <tr><td>쌍둥이 문항</td><td>문항 DB 안에서 유사 문항 검색</td><td>유형 템플릿으로 숫자만 바꾼 문항을 무제한 생성</td></tr>
+              <tr><td>로그인</td><td>기능별 별도 주소</td><td>선생님, 학생, 학부모 한 주소</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <h2>요금제</h2>
+        <p class="sub">모든 요금은 부가세 포함 월 요금입니다. 약정이 없고, 연간 결제 시 2개월 무료입니다.</p>
+        <div class="grid g3">
+          <div class="card price">
+            <strong>스타터</strong>
+            <span class="muted small">1인 교습소 · 원생 20명까지</span>
+            <div class="amount">99,000원</div>
+            <ul>
+              <li>문제지 만들기, PDF 인쇄</li>
+              <li>앱 자동 채점</li>
+              <li>오답 클리닉</li>
+            </ul>
+            <a class="btn" href="app.html">14일 무료체험</a>
+          </div>
+          <div class="card price featured">
+            <strong>스탠다드</strong>
+            <span class="muted small">소형 학원 · 원생 60명까지</span>
+            <div class="amount">179,000원</div>
+            <ul>
+              <li>스타터 전체</li>
+              <li>HWP 내보내기</li>
+              <li>OMR 채점, 월간 보고서</li>
+              <li>학부모 열람</li>
+            </ul>
+            <a class="btn primary" href="app.html">14일 무료체험</a>
+          </div>
+          <div class="card price">
+            <strong>프로</strong>
+            <span class="muted small">중대형 학원 · 원생 150명까지</span>
+            <div class="amount">290,000원</div>
+            <ul>
+              <li>스탠다드 전체</li>
+              <li>취약 유형 맞춤 처방</li>
+              <li>풀이 필기 첨삭</li>
+              <li>강사 계정 무제한</li>
+            </ul>
+            <a class="btn" href="app.html">14일 무료체험</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container">
+        <h2>자주 묻는 질문</h2>
+        <details><summary>HWP 파일은 어떤 한글 버전에서 열리나요?</summary><p class="muted">HWPX 형식으로 내보냅니다. 한글 2014 이후 버전과 한컴독스에서 열 수 있도록 만들었습니다.</p></details>
+        <details><summary>원생이 요금제 구간을 넘으면 어떻게 되나요?</summary><p class="muted">추가 요금이 자동으로 붙지 않습니다. 다음 결제일부터 위 구간으로 안내합니다.</p></details>
+        <details><summary>교과서와 시중교재 문제도 있나요?</summary><p class="muted">교재 원문은 저작권 때문에 싣지 않습니다. 대신 교재 단원과 같은 유형의 쌍둥이 문항을 제공합니다.</p></details>
+        <details><summary>지금 보이는 데모는 실제 서비스인가요?</summary><p class="muted">프로토타입입니다. 데모 데이터는 이 브라우저에만 저장되고 서버로 전송되지 않습니다.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container row between">
+      <span>수학노트 프로토타입 · 데모 데이터는 이 브라우저에만 저장됩니다.</span>
+      <span><a href="app.html">선생님</a> · <a href="student.html">학생</a></span>
+    </div>
+  </footer>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/bank.js"></script>
+  <script>
+    (function () {
+      var SN = window.SN;
+      var ids = ["m2-system", "m1-lineq", "m3-quad", "m3-sqrt", "m2-slope", "m1-consec"];
+      var tid = ids[0];
+      var seed = 777;
+      var q = document.getElementById("demo-q");
+      var sol = document.getElementById("demo-sol");
+      var tag = document.getElementById("demo-tag");
+      var show = document.getElementById("demo-show");
+      function render() {
+        var p = SN.bank.make(tid, seed);
+        q.innerHTML = SN.renderMath(p.q) + (p.choices ? '<div class="q-choices">' + p.choices.map(function (c, k) { return "<span>" + SN.CIRCLED[k] + " " + SN.renderMath(c) + "</span>"; }).join("") + "</div>" : "");
+        sol.innerHTML = "정답: " + SN.esc(p.choices ? SN.CIRCLED[p.answer - 1] : p.answer) + "<br>" + SN.renderMath(p.sol);
+        tag.textContent = p.grade + " · " + p.unit;
+      }
+      document.getElementById("demo-twin").addEventListener("click", function () {
+        seed = SN.newSeed();
+        sol.classList.add("hidden");
+        show.textContent = "정답 보기";
+        render();
+      });
+      document.getElementById("demo-type").addEventListener("click", function () {
+        tid = ids[(ids.indexOf(tid) + 1) % ids.length];
+        seed = SN.newSeed();
+        sol.classList.add("hidden");
+        show.textContent = "정답 보기";
+        render();
+      });
+      show.addEventListener("click", function () {
+        var hidden = sol.classList.toggle("hidden");
+        show.textContent = hidden ? "정답 보기" : "정답 숨기기";
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
