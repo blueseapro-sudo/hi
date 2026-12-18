@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>수학노트 - 선생님</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="mobile-top">
+    <button class="btn sm" id="menu-btn" aria-label="메뉴 열기">메뉴</button>
+    <span class="logo">수학<b>노트</b></span>
+    <a class="btn sm" href="student.html">학생</a>
+  </div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="logo" href="index.html">수학<b>노트</b></a>
+      <nav aria-label="선생님 메뉴">
+        <a href="#/dashboard" data-route="dashboard">대시보드</a>
+        <div class="group">문제지</div>
+        <a href="#/create" data-route="create">새 문제지 만들기</a>
+        <a href="#/worksheets" data-route="worksheets">내 문제지함</a>
+        <div class="group">과제와 채점</div>
+        <a href="#/assignments" data-route="assignments">과제 현황</a>
+        <div class="group">관리</div>
+        <a href="#/clinic" data-route="clinic">클리닉</a>
+        <a href="#/students" data-route="students">반과 학생</a>
+        <a href="#/reports" data-route="reports">학습 보고서</a>
+        <a href="#/settings" data-route="settings">설정</a>
+      </nav>
+      <p class="small muted" style="padding:16px 12px 0">프로토타입. 데이터는 이 브라우저에만 저장됩니다.</p>
+    </aside>
+    <main class="main" id="view" tabindex="-1"></main>
+  </div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/bank.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/hwpx-template.js"></script>
+  <script src="assets/js/hwpx.js"></script>
+  <script src="assets/js/sheet.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
