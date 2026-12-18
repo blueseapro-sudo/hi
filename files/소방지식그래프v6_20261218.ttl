@@ -1,5 +1,5 @@
-# 소방 지식그래프(Fire-KG) v5 — 2026-12-18
-# 대상: 특수시책 1,500건(15개 분야) + 소방업무분류체계 20파트(소방학교 포함) + 단위업무 169개 + 시책 발굴 대상 + 첨단기술 6분야·기업·소방 접목 상위20
+# 소방 지식그래프(Fire-KG) v6 — 2026-12-18
+# 대상: 특수시책 1,500건(15개 분야) + 소방업무분류체계 20파트(소방학교 포함) + 단위업무 169개 + 시책 발굴 대상 + 첨단기술 11분야(머스크 생태계·인이어·외골격·UAM·디지털트윈 포함)·기업·소방 접목 상위20
 @prefix fk: <http://example.org/fire-kg#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -14714,7 +14714,7 @@ fk:n483a736174 a fk:EmergingTech ;
     fk:description "재난 감시·통신 백업·위치 정보를 하늘에서 주는 기술"@ko .
 fk:n423aec8aa4ed8e98ec9db4ec8aa45820ec8aa4ed8380eba781ed81ac a fk:Company ;
     rdfs:label "스페이스X 스타링크"@ko ;
-    fk:description "xAI를 합병(2026.2)해 우주 데이터센터를 내걸었고, 스타십으로 스타링크 V3 위성 첫 배치(2026.7)"@ko .
+    fk:description "xAI를 합병(2026.2)해 우주 데이터센터를 내걸었고, 스타십 14차 비행으로 스타링크 V3 위성 첫 배치(2026.9)"@ko .
 fk:n423aed959ced9994ec8b9cec8aa4ed859c a fk:Company ;
     rdfs:label "한화시스템"@ko ;
     fk:description "국방과학연구소와 초소형 SAR 군집위성 40기 개발 계약 3,685억 원(2026.12, ~2031.11)"@ko .
@@ -15216,6 +15216,420 @@ fk:n583a676c6173733a3139 a fk:TechApplication ;
 fk:n583a676c6173733a3230 a fk:TechApplication ;
     rdfs:label "신고자 영상 실시간 시청"@ko ;
     fk:description "신고자 영상 출동 중 시청"@ko .
+fk:n483a6d75736b a fk:EmergingTech ;
+    rdfs:label "일론 머스크 생태계"@ko ;
+    fk:description "스페이스X·스타링크·테슬라·xAI·뉴럴링크·보링컴퍼니 — 한 사람이 이끄는 기업들이 소방 현장에 주는 기회와 숙제"@ko .
+fk:n423aec8aa4ed8380eba781ed81ac28ec8aa4ed8e98ec9db4ec8aa45829 a fk:Company ;
+    rdfs:label "스타링크(스페이스X)"@ko ;
+    fk:description "한국 서비스 개시(2025.12.4), 휴대폰 직접 연결 Starlink Mobile 발표(2026.3) — LA 산불 때 40만여 명 연결·긴급경보 150건 위성 전송"@ko .
+fk:n423aeab2bdebb681ec868cebb0a9ebb3b8ebb680 a fk:Company ;
+    rdfs:label "경북소방본부"@ko ;
+    fk:description "소방 지휘차에 스타링크 위성 통신 도입 — 기지국이 불타도 지휘 통신 유지(2026.10)"@ko .
+fk:n423a534bed8594eba781ed81acc2b7ec8aa4ed8380eba781ed81acecbd94 a fk:Company ;
+    rdfs:label "SK텔링크·스타링크코리아"@ko ;
+    fk:description "한전과 전력망 비상 위성망(2026.6), 고속도로 재난대응 위성망으로 확대(2026.7)"@ko .
+fk:n423aed858cec8aaceb9dbcecbd94eba6acec95842846534429 a fk:Company ;
+    rdfs:label "테슬라코리아(FSD)"@ko ;
+    fk:description "감독형 FSD 국내 출시(2025.11), 출시 한 달 만에 누적 100만 km, 미국산 모델3·Y로 확대(2026.7)"@ko .
+fk:n423aec8aa4ed8e98ec9db4ec8aa45828ec8aa4ed8380ec8bad29 a fk:Company ;
+    rdfs:label "스페이스X(스타십)"@ko ;
+    fk:description "V3 첫 비행(2026.5), 첫 궤도 도달·V3 위성 배치(2026.9.28), 11월 13일 비행은 부스터 회수 실패"@ko .
+fk:n423a784149c2b75828eab7b8eba19d29 a fk:Company ;
+    rdfs:label "xAI·X(그록)"@ko ;
+    fk:description "스페이스X가 xAI 인수(2026.2, 합산 1.25조 달러), 그록 4.20 다중 에이전트 출시(2026.2), 그록 5는 학습 중이나 출시 일정 여러 차례 연기"@ko .
+fk:n423aed858cec8aaceb9dbc20ec82acec9db4ebb284ecbaa1 a fk:Company ;
+    rdfs:label "테슬라 사이버캡"@ko ;
+    fk:description "기가텍사스 생산 시작(2026 1분기), 오스틴·댈러스 운행 중, 12월 마이애미 확대 — 장기 목표 10초에 1대 생산"@ko .
+fk:n423aed858cec8aaceb9dbc20ec9790eb8488eca78028eba994eab080ed8c a fk:Company ;
+    rdfs:label "테슬라 에너지(메가팩·파워월)"@ko ;
+    fk:description "소방대용 비상대응 가이드 공개 — 메가팩 화재는 안전거리에서 감시하며 스스로 다 타게 두는 전술(엘크혼 화재 사례)"@ko .
+fk:n423aed858cec8aaceb9dbc20ec82acec9db4ebb284ed8ab8eb9fadc2b7ec a fk:Company ;
+    rdfs:label "테슬라 사이버트럭·세미"@ko ;
+    fk:description "사이버트럭은 충돌 뒤 문이 밖에서 안 열릴 수 있어 구조 진입 필요(구조 시트 명시), 세미는 연 5만 대 규모 대량생산 시작(2026.9)"@ko .
+fk:n423aeb89b4eb9fb4eba781ed81ac a fk:Company ;
+    rdfs:label "뉴럴링크"@ko ;
+    fk:description "마비 환자 21명 임상(2026 초), 시각 회복 블라인드사이트는 승인 대기라 밝혔지만 11월 기준 임상 등록 없음"@ko .
+fk:n423aebb3b4eba781ecbbb4ed8dbceb8b88 a fk:Company ;
+    rdfs:label "보링컴퍼니"@ko ;
+    fk:description "라스베이거스 루프 68마일·104개 역 승인, 소방 훈련 중 소방관 화학 화상 사건으로 주의회 안전 청문(2026.2)"@ko .
+fk:n583a6d75736b3a3031 a fk:TechApplication ;
+    rdfs:label "메가팩 ESS 화재 대응 가이드 표준화"@ko ;
+    fk:description "메가팩 제조사 가이드 기반으로 '안전거리 두고 스스로 타게 두기' 전술 교육"@ko .
+fk:n583a6d75736b3a3032 a fk:TechApplication ;
+    rdfs:label "스타링크 산불 현장 지휘 통신"@ko ;
+    fk:description "기지국이 타 버린 산불 현장에서 지휘차 위성 인터넷으로 영상·무전 연계"@ko .
+fk:n583a6d75736b3a3033 a fk:TechApplication ;
+    rdfs:label "해상 구조정 위성 영상 송출"@ko ;
+    fk:description "구조정·소방정에서 실시간 영상을 상황실로 송출"@ko .
+fk:n583a6d75736b3a3034 a fk:TechApplication ;
+    rdfs:label "섬 지역 119센터 스타링크 이중화"@ko ;
+    fk:description "해저케이블·기지국 장애 때 위성으로 출동지령 수신 유지"@ko .
+fk:n583a6d75736b3a3035 a fk:TechApplication ;
+    rdfs:label "테슬라 구조 시트 현장 조회"@ko ;
+    fk:description "차종 인식 후 테슬라 구조 시트(절단 금지·전원 차단 위치)를 태블릿에 표시"@ko .
+fk:n583a6d75736b3a3036 a fk:TechApplication ;
+    rdfs:label "배터리 화재 열화상 드론 감시"@ko ;
+    fk:description "장시간 연소하는 ESS를 드론 열화상으로 원거리 감시"@ko .
+fk:n583a6d75736b3a3037 a fk:TechApplication ;
+    rdfs:label "재난 현장 이동 지휘소 키트"@ko ;
+    fk:description "배낭형 위성 단말·발전기·노트북 세트를 소방서별 비치"@ko .
+fk:n583a6d75736b3a3038 a fk:TechApplication ;
+    rdfs:label "전기차 화재 열폭주 진압 전술"@ko ;
+    fk:description "배터리 열폭주 시 장시간 냉각·질식포·수조 전술 표준화"@ko .
+fk:n583a6d75736b3a3039 a fk:TechApplication ;
+    rdfs:label "태양광 ESS 단지 사전 대응 계획"@ko ;
+    fk:description "전남 태양광 ESS 단지마다 사전 화재대응계획(프리 파이어 플랜) 수립"@ko .
+fk:n583a6d75736b3a3130 a fk:TechApplication ;
+    rdfs:label "숨은 문 손잡이 수동 개방 카드"@ko ;
+    fk:description "모델별 수동 문 개방 위치를 그림 카드로 구조대 비치"@ko .
+fk:n583a6d75736b3a3131 a fk:TechApplication ;
+    rdfs:label "지하주차장 전기차 화재 예방 점검"@ko ;
+    fk:description "충전 구역 스프링클러·질식포·격리 구역 점검표 운영"@ko .
+fk:n583a6d75736b3a3132 a fk:TechApplication ;
+    rdfs:label "사이버트럭 구조 진입 교육"@ko ;
+    fk:description "스테인리스 외판·접합유리 차량 진입 기술을 실차로 교육"@ko .
+fk:n583a6d75736b3a3133 a fk:TechApplication ;
+    rdfs:label "ESS 화재 연기 확산 예측"@ko ;
+    fk:description "배터리 화재 유독가스 확산을 기상과 함께 예측해 대피 범위 산정"@ko .
+fk:n583a6d75736b3a3134 a fk:TechApplication ;
+    rdfs:label "산악 구조대 위성 위치 공유"@ko ;
+    fk:description "산악 구조대원 위치를 위성으로 상황실 지도에 표시"@ko .
+fk:n583a6d75736b3a3135 a fk:TechApplication ;
+    rdfs:label "전기차 충전소 화재 대응 지도"@ko ;
+    fk:description "슈퍼차저·충전소 위치를 출동 지도에 표시하고 전원 차단 연락처 연결"@ko .
+fk:n583a6d75736b3a3136 a fk:TechApplication ;
+    rdfs:label "전기차 침수 차량 감전 주의 안내"@ko ;
+    fk:description "침수 전기차 견인·구조 시 고전압 차단 절차 안내"@ko .
+fk:n583a6d75736b3a3137 a fk:TechApplication ;
+    rdfs:label "태풍 정전 지역 임시 대피소 와이파이"@ko ;
+    fk:description "대피소에 위성 단말을 깔아 이재민 연락·안내 지원"@ko .
+fk:n583a6d75736b3a3138 a fk:TechApplication ;
+    rdfs:label "FSD 차량 사고 시 무인 주행 차단"@ko ;
+    fk:description "감독형 FSD 차량 사고 현장에서 주행 기능 정지 절차 확보"@ko .
+fk:n583a6d75736b3a3139 a fk:TechApplication ;
+    rdfs:label "산업단지 대형 화재 현장 회선"@ko ;
+    fk:description "여수·광양 산단 대형 화재 시 현장 회선 급증을 위성으로 흡수"@ko .
+fk:n583a6d75736b3a3230 a fk:TechApplication ;
+    rdfs:label "스타링크 모바일 문자 119 신고"@ko ;
+    fk:description "기지국 없는 곳에서 일반 휴대폰 위성 문자로 119 신고"@ko .
+fk:n483a656172 a fk:EmergingTech ;
+    rdfs:label "인이어·히어러블"@ko ;
+    fk:description "귀에 꽂는 AI — 실시간 통역, 심박·체온 센서, 소음 차단, 청력 관리"@ko .
+fk:n423aec82bcec84b1eca084ec9e9020eab0a4eb9fadec8b9c20ebb284eca6 a fk:Company ;
+    rdfs:label "삼성전자 갤럭시 버즈"@ko ;
+    fk:description "버즈3 프로부터 실시간 통역(인터프리터), 버즈4 프로·버즈3 프로에 청력 검사·보청 기능을 2027년 초 한국부터 업데이트 예정"@ko .
+fk:n423aec868cebb0a9ecb2adc2b7eab3bceab8b0eca095ed86b5ebb680 a fk:Company ;
+    rdfs:label "소방청·과기정통부"@ko ;
+    fk:description "대형 재난 현장 통신 폭주 때 소방대원 통화를 우선 연결하는 서비스 시행(2026.6)"@ko .
+fk:n423aec95a0ed948c20ec9790ec96b4ed8c9f20ed9484eba19c2033 a fk:Company ;
+    rdfs:label "애플 에어팟 프로 3"@ko ;
+    fk:description "실시간 번역(Live Translation), 심박 센서·IP57 방수, 보청기 모드 탑재"@ko .
+fk:n423aeab5aceab88020ed94bdec858020ebb284eca68820ed9484eba19c20 a fk:Company ;
+    rdfs:label "구글 픽셀 버즈 프로 2"@ko ;
+    fk:description "구글 번역 연동 대화 통역, 텐서 A1 칩으로 소음 차단 강화"@ko .
+fk:n423aed8380ec9e84ecbc80ed8b8020573420ed9484eba19c a fk:Company ;
+    rdfs:label "타임케틀 W4 프로"@ko ;
+    fk:description "40개 언어·93개 억양 양방향 실시간 통역"@ko .
+fk:n423aed8084ecbbb4 a fk:Company ;
+    rdfs:label "퀄컴"@ko ;
+    fk:description "이어버드를 개인 AI 비서로 만드는 칩 전략, 다음 단계는 건강 웨어러블"@ko .
+fk:n423aec9584ec9db4ed948ceb9dbcec9db4ed858d a fk:Company ;
+    rdfs:label "아이플라이텍"@ko ;
+    fk:description "대화 흐름을 끊지 않는 통역 중심 이어버드"@ko .
+fk:n583a6561723a3031 a fk:TechApplication ;
+    rdfs:label "이주노동자 현장 통역 이어폰"@ko ;
+    fk:description "농어촌 이주노동자 사고 현장에서 이어폰 통역"@ko .
+fk:n583a6561723a3032 a fk:TechApplication ;
+    rdfs:label "외국인 신고 인이어 실시간 통역"@ko ;
+    fk:description "구급대원이 인이어로 외국인 환자 말을 바로 통역해 들음"@ko .
+fk:n583a6561723a3033 a fk:TechApplication ;
+    rdfs:label "골전도 무전 헤드셋 소음 현장"@ko ;
+    fk:description "사이렌·펌프 소음 속에서도 무전을 골전도로 또렷하게"@ko .
+fk:n583a6561723a3034 a fk:TechApplication ;
+    rdfs:label "심정지 신고자 CPR 리듬 안내"@ko ;
+    fk:description "이어폰으로 CPR 박자를 들려줘 가슴압박 지원"@ko .
+fk:n583a6561723a3035 a fk:TechApplication ;
+    rdfs:label "119 신고 대기 중 행동 요령 안내"@ko ;
+    fk:description "신고자에게 도착 전까지 귀로 행동 요령 안내"@ko .
+fk:n583a6561723a3036 a fk:TechApplication ;
+    rdfs:label "구급대원 원격 의료지도 인이어"@ko ;
+    fk:description "의사 지도를 이어폰으로 들으며 처치"@ko .
+fk:n583a6561723a3037 a fk:TechApplication ;
+    rdfs:label "보청 모드 고령 신고자 상담"@ko ;
+    fk:description "구급대원이 고령 환자에게 보청 모드 이어폰을 씌워 문진"@ko .
+fk:n583a6561723a3038 a fk:TechApplication ;
+    rdfs:label "상황실 접수요원 소음 차단 인이어"@ko ;
+    fk:description "상황실 소음 차단으로 신고 음성을 또렷하게"@ko .
+fk:n583a6561723a3039 a fk:TechApplication ;
+    rdfs:label "인이어 심박 감시 대원 과열 경보"@ko ;
+    fk:description "이어 센서 심박으로 대원 열 스트레스를 감시해 경보"@ko .
+fk:n583a6561723a3130 a fk:TechApplication ;
+    rdfs:label "섬 주민 원격 진료 통역 연계"@ko ;
+    fk:description "섬 지역 외국인 원격 진료 시 통역"@ko .
+fk:n583a6561723a3131 a fk:TechApplication ;
+    rdfs:label "수어·청각장애 신고 연계"@ko ;
+    fk:description "청각장애 신고자와 문자·음성 변환 연결"@ko .
+fk:n583a6561723a3132 a fk:TechApplication ;
+    rdfs:label "해상 선박 화재 외국인 선원 통역"@ko ;
+    fk:description "외국인 선원 대상 선박 화재 대응 통역"@ko .
+fk:n583a6561723a3133 a fk:TechApplication ;
+    rdfs:label "인이어 AI 비서 프로토콜 안내"@ko ;
+    fk:description "구급 처치 단계를 귀로 안내받아 손은 처치에 집중"@ko .
+fk:n583a6561723a3134 a fk:TechApplication ;
+    rdfs:label "인이어 재난문자 음성 읽기"@ko ;
+    fk:description "재난문자를 이어폰으로 읽어줘 시각장애인 대피 지원"@ko .
+fk:n583a6561723a3135 a fk:TechApplication ;
+    rdfs:label "청력 검사 기능으로 대원 소음성 난청 관리"@ko ;
+    fk:description "이어폰 청력 검사로 대원 난청 조기 발견"@ko .
+fk:n583a6561723a3136 a fk:TechApplication ;
+    rdfs:label "낙상 감지 이어폰 고령자 응급호출"@ko ;
+    fk:description "이어폰 가속도 센서로 낙상 감지 후 119 자동 신고"@ko .
+fk:n583a6561723a3137 a fk:TechApplication ;
+    rdfs:label "산불 진화대 공기질 음성 경보"@ko ;
+    fk:description "연기 농도 센서와 연동해 귀로 대피 경보"@ko .
+fk:n583a6561723a3138 a fk:TechApplication ;
+    rdfs:label "인이어 체온 측정 탈진 예방"@ko ;
+    fk:description "귀 체온으로 장시간 진화 대원 탈진 위험 알림"@ko .
+fk:n583a6561723a3139 a fk:TechApplication ;
+    rdfs:label "화재 경보음 개인 알림 인이어"@ko ;
+    fk:description "청각 약자 가정에 화재 경보를 이어폰 진동·음성으로 전달"@ko .
+fk:n583a6561723a3230 a fk:TechApplication ;
+    rdfs:label "관광지 외국인 안전 안내 통역"@ko ;
+    fk:description "관광객 대상 대피 안내를 실시간 다국어로 전달"@ko .
+fk:n483a65786f a fk:EmergingTech ;
+    rdfs:label "웨어러블 로봇·외골격"@ko ;
+    fk:description "입는 로봇 — 허리·다리·어깨 근력을 보조해 무거운 장비와 긴 산길의 부담을 줄임"@ko .
+fk:n423aec9790ed9484ec958ced8bb0eba19cebb3b4ed8bb1ec8aa4 a fk:Company ;
+    rdfs:label "에프알티로보틱스"@ko ;
+    fk:description "산림청·소방청에 공급해 산불 진화·구조·구급에서 상시 운용, 2026년 허리·어깨형 신제품 StepUp Neo 출시"@ko .
+fk:n423aec82b0eba6bcecb2ad a fk:Company ;
+    rdfs:label "산림청"@ko ;
+    fk:description "착용 시 허리·허벅지 근력 최대 39.7% 향상·근피로 43.8% 감소, 조달청 혁신제품 시범으로 206대(7.9억 원) 현장 실증"@ko .
+fk:n423aec82b0ebb68820ec99b8eab3a8eab2a920ec97b0eab5ac28eab5adec a fk:Company ;
+    rdfs:label "산불 외골격 연구(국제학회)"@ko ;
+    fk:description "산불 소방관 보행 모의 실험에서 산소 소비 -5.6%, 심박 -2.5%로 뚜렷한 감소는 확인되지 않음 — 도입 전 현장 실증 필요"@ko .
+fk:n583a65786f3a3031 a fk:TechApplication ;
+    rdfs:label "착용로봇 GPS 대원 위치 추적"@ko ;
+    fk:description "착용로봇 GPS로 진화대 위치 실시간 파악"@ko .
+fk:n583a65786f3a3032 a fk:TechApplication ;
+    rdfs:label "산불 진화대 허리·허벅지 착용로봇"@ko ;
+    fk:description "가파른 산길에서 호스·장비를 나르는 대원의 근력 보조"@ko .
+fk:n583a65786f3a3033 a fk:TechApplication ;
+    rdfs:label "외골격 소방 활용 로드맵 수립"@ko ;
+    fk:description "단계별 도입 로드맵"@ko .
+fk:n583a65786f3a3034 a fk:TechApplication ;
+    rdfs:label "착용로봇 산불 시즌 집중 배치"@ko ;
+    fk:description "봄·가을 산불 시즌 거점 집중 배치"@ko .
+fk:n583a65786f3a3035 a fk:TechApplication ;
+    rdfs:label "산림청 소방 공동 운용 협약"@ko ;
+    fk:description "산림청 착용로봇 공동 운용"@ko .
+fk:n583a65786f3a3036 a fk:TechApplication ;
+    rdfs:label "산불 잔불 정리 장시간 보조"@ko ;
+    fk:description "잔불 정리 장시간 작업 피로 경감"@ko .
+fk:n583a65786f3a3037 a fk:TechApplication ;
+    rdfs:label "구급대원 들것 운반 허리 보조"@ko ;
+    fk:description "계단 환자 운반 시 허리 부상 예방"@ko .
+fk:n583a65786f3a3038 a fk:TechApplication ;
+    rdfs:label "외골격 착용 대원 낙상 감지"@ko ;
+    fk:description "외골격 센서로 낙상·쓰러짐 감지 후 경보"@ko .
+fk:n583a65786f3a3039 a fk:TechApplication ;
+    rdfs:label "착용로봇 렌털 공유 체계"@ko ;
+    fk:description "소방서 간 착용로봇 공유·대여"@ko .
+fk:n583a65786f3a3130 a fk:TechApplication ;
+    rdfs:label "혁신제품 시범 구매 연계"@ko ;
+    fk:description "조달청 혁신제품 시범 사용으로 예산 절감"@ko .
+fk:n583a65786f3a3131 a fk:TechApplication ;
+    rdfs:label "착용로봇 표준 규격 마련"@ko ;
+    fk:description "소방용 착용로봇 구매 규격"@ko .
+fk:n583a65786f3a3132 a fk:TechApplication ;
+    rdfs:label "전동 인양 보조 갯벌·수직구 구조"@ko ;
+    fk:description "전동 인양으로 맨홀·수직구 구조"@ko .
+fk:n583a65786f3a3133 a fk:TechApplication ;
+    rdfs:label "착용로봇 근골격 질환 감소 효과 분석"@ko ;
+    fk:description "대원 근골격계 질환 통계와 연계 분석"@ko .
+fk:n583a65786f3a3134 a fk:TechApplication ;
+    rdfs:label "착용로봇 사용 교육 과정"@ko ;
+    fk:description "소방학교 착용로봇 사용·정비 교육"@ko .
+fk:n583a65786f3a3135 a fk:TechApplication ;
+    rdfs:label "의용소방대 고령 대원 산불 보조"@ko ;
+    fk:description "고령 의용소방대원 산불 진화 체력 보조"@ko .
+fk:n583a65786f3a3136 a fk:TechApplication ;
+    rdfs:label "착용로봇 국산화 소방 실증"@ko ;
+    fk:description "국산 착용로봇 소방 현장 실증 사업"@ko .
+fk:n583a65786f3a3137 a fk:TechApplication ;
+    rdfs:label "산불 대응 특화 경량 모델 요구"@ko ;
+    fk:description "산불 전용 경량 모델 개발 요구 제시"@ko .
+fk:n583a65786f3a3138 a fk:TechApplication ;
+    rdfs:label "외골격 결합 공기호흡기 하중 분산"@ko ;
+    fk:description "공기호흡기 무게를 골반으로 분산"@ko .
+fk:n583a65786f3a3139 a fk:TechApplication ;
+    rdfs:label "착용로봇 현장 시연회"@ko ;
+    fk:description "도입 전 대원 대상 시연회"@ko .
+fk:n583a65786f3a3230 a fk:TechApplication ;
+    rdfs:label "허리 보조벨트 저가형 시범"@ko ;
+    fk:description "저가 수동형 허리 보조벨트 시범"@ko .
+fk:n483a75616d a fk:EmergingTech ;
+    rdfs:label "UAM·eVTOL(도심항공)"@ko ;
+    fk:description "전기로 수직 이착륙하는 에어택시 — 섬 응급 수송의 새 수단이자 새로운 사고 유형"@ko .
+fk:n423aeab5aded86a0eab590ed86b5ebb680204b2d55414d a fk:Company ;
+    rdfs:label "국토교통부 K-UAM"@ko ;
+    fk:description "2028 초기 상용화 목표, 제주 쇼케이스(2026.7.29)에서 관광·도서 교통·응급 수송 모델 시연, 2027 안전운용 실증"@ko .
+fk:n423aeab3a0ed9da5204b2d55414d20ec8ba4eca69deca780 a fk:Company ;
+    rdfs:label "고흥 K-UAM 실증지"@ko ;
+    fk:description "2023년 1단계 실증이 전남 고흥 개활지에서 진행"@ko .
+fk:n423aeb8c80ed959ced95adeab3b5 a fk:Company ;
+    rdfs:label "대한항공"@ko ;
+    fk:description "미국 아처와 군용 AAM 협력(2026.8), K-UAM 원팀 참여"@ko .
+fk:n423aed9884eb8c80ecb0a8c2b7eab8b0ec9584 a fk:Company ;
+    rdfs:label "현대차·기아"@ko ;
+    fk:description "항공 등급 전기 파워트레인 상용화 협력"@ko .
+fk:n423aec82bcebb3b4ebaaa8ed84b0ec8aa4 a fk:Company ;
+    rdfs:label "삼보모터스"@ko ;
+    fk:description "실물 크기 모형을 제주 쇼케이스에 전시(2026.7)"@ko .
+fk:n423aeca1b0ebb98420ec9790ebb984ec9790ec9db4ec8598 a fk:Company ;
+    rdfs:label "조비 에비에이션"@ko ;
+    fk:description "FAA 형식인증 비행시험 진행, 2024.12 한국 K-UAM 시범 비행"@ko .
+fk:n423aec9584ecb29820ec9790ebb984ec9790ec9db4ec8598 a fk:Company ;
+    rdfs:label "아처 에비에이션"@ko ;
+    fk:description "FAA 인증·초기 운항 준비 가속, 대한항공과 군용 버전 공동 개발"@ko .
+fk:n423aebb3bceba19cecbda5ed84b0 a fk:Company ;
+    rdfs:label "볼로콥터"@ko ;
+    fk:description "제주 쇼케이스에서 유인 비행 시연(2026.7.29)"@ko .
+fk:n423aec8aa4ecb9b4ec9db4eb939ceb9dbcec9db4ebb88c a fk:Company ;
+    rdfs:label "스카이드라이브"@ko ;
+    fk:description "고양시와 에어택시 운항 협력, 2026 드론·UAM 박람회 전시"@ko .
+fk:n583a75616d3a3031 a fk:TechApplication ;
+    rdfs:label "UAM 추락 사고 대응 매뉴얼"@ko ;
+    fk:description "도심 eVTOL 추락 시 배터리 화재·구조 절차"@ko .
+fk:n583a75616d3a3032 a fk:TechApplication ;
+    rdfs:label "UAM 상용화 소방 대응 로드맵"@ko ;
+    fk:description "2028 상용화 대비 소방 로드맵"@ko .
+fk:n583a75616d3a3033 a fk:TechApplication ;
+    rdfs:label "UAM 시대 소방항공대 역할 재정립"@ko ;
+    fk:description "헬기·드론·UAM 역할 분담"@ko .
+fk:n583a75616d3a3034 a fk:TechApplication ;
+    rdfs:label "UAM 응급 수송 비용 효과 분석"@ko ;
+    fk:description "헬기 대비 비용 효과 분석"@ko .
+fk:n583a75616d3a3035 a fk:TechApplication ;
+    rdfs:label "eVTOL 고전압 차단 절차 교육"@ko ;
+    fk:description "기체 고전압 차단 위치 교육"@ko .
+fk:n583a75616d3a3036 a fk:TechApplication ;
+    rdfs:label "UAM 교통관리와 소방 헬기 공역 조정"@ko ;
+    fk:description "소방 헬기·드론과 UAM 공역 충돌 방지"@ko .
+fk:n583a75616d3a3037 a fk:TechApplication ;
+    rdfs:label "UAM 버티포트 화재 안전 기준"@ko ;
+    fk:description "수직 이착륙장 배터리·충전 화재 안전 기준 마련"@ko .
+fk:n583a75616d3a3038 a fk:TechApplication ;
+    rdfs:label "UAM 승객 비상 착륙 구조 훈련"@ko ;
+    fk:description "해상·산악 비상 착륙 구조 훈련"@ko .
+fk:n583a75616d3a3039 a fk:TechApplication ;
+    rdfs:label "UAM 시범 비행 안전 지원 표준"@ko ;
+    fk:description "시범 비행 안전 지원 표준 절차"@ko .
+fk:n583a75616d3a3130 a fk:TechApplication ;
+    rdfs:label "UAM 운항 사업자 안전 협약"@ko ;
+    fk:description "운항사와 사고 대응 협약"@ko .
+fk:n583a75616d3a3131 a fk:TechApplication ;
+    rdfs:label "고흥 UAM 실증지 소방 협력"@ko ;
+    fk:description "고흥 K-UAM 실증 비행장 안전 지원 체계"@ko .
+fk:n583a75616d3a3132 a fk:TechApplication ;
+    rdfs:label "버티포트 소방 사전 계획 수립"@ko ;
+    fk:description "버티포트별 소방 사전 대응 계획"@ko .
+fk:n583a75616d3a3133 a fk:TechApplication ;
+    rdfs:label "UAM 공역 비상 통제 권한"@ko ;
+    fk:description "재난 시 소방 공역 우선 사용 권한"@ko .
+fk:n583a75616d3a3134 a fk:TechApplication ;
+    rdfs:label "UAM 비상 착륙장 지정 지원"@ko ;
+    fk:description "비상 착륙 가능 부지 목록"@ko .
+fk:n583a75616d3a3135 a fk:TechApplication ;
+    rdfs:label "UAM 소음·추락 위험 지역 지도"@ko ;
+    fk:description "노선별 위험 지역 지도 작성"@ko .
+fk:n583a75616d3a3136 a fk:TechApplication ;
+    rdfs:label "UAM 상용화 전남 거점 제안"@ko ;
+    fk:description "전남 섬 응급 수송 거점 시범 제안"@ko .
+fk:n583a75616d3a3137 a fk:TechApplication ;
+    rdfs:label "도서 지역 버티포트 소방 거점 겸용"@ko ;
+    fk:description "섬 버티포트를 소방 헬기 착륙장 겸용"@ko .
+fk:n583a75616d3a3138 a fk:TechApplication ;
+    rdfs:label "버티포트 건축 허가 동의 기준"@ko ;
+    fk:description "건축 허가 동의 시 버티포트 기준"@ko .
+fk:n583a75616d3a3139 a fk:TechApplication ;
+    rdfs:label "버티포트 옥상 소방 설비 점검"@ko ;
+    fk:description "옥상 버티포트 소화설비 점검 기준"@ko .
+fk:n583a75616d3a3230 a fk:TechApplication ;
+    rdfs:label "버티포트 피난 동선 설계 검토"@ko ;
+    fk:description "승객 피난 동선 사전 검토"@ko .
+fk:n483a7477696e a fk:EmergingTech ;
+    rdfs:label "디지털 트윈"@ko ;
+    fk:description "현실 건물·도시·현장을 그대로 복사한 가상 공간 — 미리 불 내보고, 미리 훈련하고, 미리 길을 찾음"@ko .
+fk:n423a45545249 a fk:Company ;
+    rdfs:label "ETRI"@ko ;
+    fk:description "화재 디지털트윈 기반 화재전개 모니터링 도구와 실감 소방훈련 콘텐츠 개발"@ko .
+fk:n423aec849cec9ab8ec868cebb0a9ec9eaceb829cebb3b8ebb680 a fk:Company ;
+    rdfs:label "서울소방재난본부"@ko ;
+    fk:description "화재순찰로봇·4족 로봇 투입, 돔형 실화재 훈련장 구축(2026 신년계획)"@ko .
+fk:n423aeca780eba998ec8aa42046697265204469676974616c205477696e a fk:Company ;
+    rdfs:label "지멘스 Fire Digital Twin"@ko ;
+    fk:description "현장 작업 전 화재안전 시스템을 가상으로 검토·훈련, 2026 CSE 올해의 제품 금상"@ko .
+fk:n583a7477696e3a3031 a fk:TechApplication ;
+    rdfs:label "전남 주요 시설 트윈 우선순위"@ko ;
+    fk:description "전남 위험 시설 트윈 구축 우선순위"@ko .
+fk:n583a7477696e3a3032 a fk:TechApplication ;
+    rdfs:label "산불 확산 지형 디지털트윈"@ko ;
+    fk:description "지형·바람으로 산불 확산을 트윈에서 예측"@ko .
+fk:n583a7477696e3a3033 a fk:TechApplication ;
+    rdfs:label "요양병원 피난 시뮬레이션 트윈"@ko ;
+    fk:description "요양병원 야간 피난 시간 시뮬레이션"@ko .
+fk:n583a7477696e3a3034 a fk:TechApplication ;
+    rdfs:label "트윈 기반 산불 대피 마을 선정"@ko ;
+    fk:description "대피 우선 마을 선정"@ko .
+fk:n583a7477696e3a3035 a fk:TechApplication ;
+    rdfs:label "트윈으로 소방관 순직 사고 분석"@ko ;
+    fk:description "순직 사고를 트윈으로 재현해 교훈 공유"@ko .
+fk:n583a7477696e3a3036 a fk:TechApplication ;
+    rdfs:label "디지털트윈 소방 활용 로드맵"@ko ;
+    fk:description "단계별 트윈 도입 로드맵"@ko .
+fk:n583a7477696e3a3037 a fk:TechApplication ;
+    rdfs:label "ESS 단지 화재 트윈"@ko ;
+    fk:description "ESS 단지 화재 확산·대피 시뮬레이션"@ko .
+fk:n583a7477696e3a3038 a fk:TechApplication ;
+    rdfs:label "냉동창고 화재 트윈 위험 분석"@ko ;
+    fk:description "냉동창고 샌드위치패널 화재 재현"@ko .
+fk:n583a7477696e3a3039 a fk:TechApplication ;
+    rdfs:label "섬 지역 소방력 배치 트윈"@ko ;
+    fk:description "섬 출동 시간·선박 이동 시뮬레이션"@ko .
+fk:n583a7477696e3a3130 a fk:TechApplication ;
+    rdfs:label "트윈 기반 고립 마을 접근 경로"@ko ;
+    fk:description "산사태·폭설 고립 마을 접근 경로"@ko .
+fk:n583a7477696e3a3131 a fk:TechApplication ;
+    rdfs:label "트윈 기반 산불 진화선 설계"@ko ;
+    fk:description "진화선 위치 가상 설계"@ko .
+fk:n583a7477696e3a3132 a fk:TechApplication ;
+    rdfs:label "트윈 기반 피난 약자 지도"@ko ;
+    fk:description "피난 약자 거주 위치 트윈 표시"@ko .
+fk:n583a7477696e3a3133 a fk:TechApplication ;
+    rdfs:label "대형 행사 군중 안전 트윈"@ko ;
+    fk:description "축제 군중 밀집 시뮬레이션"@ko .
+fk:n583a7477696e3a3134 a fk:TechApplication ;
+    rdfs:label "위험물 누출 확산 트윈"@ko ;
+    fk:description "가스·유해물질 확산 재현으로 대피 범위 결정"@ko .
+fk:n583a7477696e3a3135 a fk:TechApplication ;
+    rdfs:label "전통시장 화재 확산 트윈"@ko ;
+    fk:description "전통시장 점포 밀집 화재 확산 재현"@ko .
+fk:n583a7477696e3a3136 a fk:TechApplication ;
+    rdfs:label "지하주차장 전기차 화재 트윈"@ko ;
+    fk:description "지하주차장 전기차 화재 연기·열 재현"@ko .
+fk:n583a7477696e3a3137 a fk:TechApplication ;
+    rdfs:label "VR 시뮬레이션 팀 전술훈련 확대"@ko ;
+    fk:description "가상 화재 현장 팀 전술 훈련"@ko .
+fk:n583a7477696e3a3138 a fk:TechApplication ;
+    rdfs:label "산단 위험물 시설 디지털트윈"@ko ;
+    fk:description "여수·광양 산단 탱크·배관을 트윈으로 위험 분석"@ko .
+fk:n583a7477696e3a3139 a fk:TechApplication ;
+    rdfs:label "트윈으로 구조 대상자 위치 추정"@ko ;
+    fk:description "건물 사용 패턴으로 요구조자 위치 추정"@ko .
+fk:n583a7477696e3a3230 a fk:TechApplication ;
+    rdfs:label "트윈 기반 화학사고 대피 훈련"@ko ;
+    fk:description "화학사고 대피 가상 훈련"@ko .
 fk:n503a503031 fk:belongsTo fk:n473a41 .
 fk:n503a503031 fk:basedOnLaw fk:n4c3aec868cebb0a9eab8b0ebb3b8ebb295 .
 fk:n503a503031 fk:basedOnLaw fk:n4c3aec868cebb0a9ecb2adeab3bc20eab7b820ec868cec868deab8b0eab4 .
@@ -22915,7 +23329,7 @@ fk:n583a646f673a3038 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
 fk:n583a646f673a3038 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
 fk:n583a646f673a3039 fk:inTechField fk:n483a646f67 .
 fk:n583a646f673a3039 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
-fk:n583a646f673a3039 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a646f673a3039 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
 fk:n583a646f673a3130 fk:inTechField fk:n483a646f67 .
 fk:n583a646f673a3130 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
 fk:n583a646f673a3130 fk:appliesToDomain fk:n4b3aed9994ec9eaceca1b0ec82ac .
@@ -23033,6 +23447,7 @@ fk:n583a68756d3a3131 fk:inTechField fk:n483a68756d .
 fk:n583a68756d3a3131 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
 fk:n583a68756d3a3132 fk:inTechField fk:n483a68756d .
 fk:n583a68756d3a3132 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a68756d3a3132 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
 fk:n583a68756d3a3133 fk:inTechField fk:n483a68756d .
 fk:n583a68756d3a3133 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
 fk:n583a68756d3a3134 fk:inTechField fk:n483a68756d .
@@ -23105,3 +23520,316 @@ fk:n583a676c6173733a3139 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
 fk:n583a676c6173733a3139 fk:appliesToDomain fk:n4b3aed9994ec9eaceca1b0ec82ac .
 fk:n583a676c6173733a3230 fk:inTechField fk:n483a676c617373 .
 fk:n583a676c6173733a3230 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n483a6d75736b fk:usesTechnique fk:n543aeb8db0ec9db4ed84b020ebb684ec849dc2b7ec97b0eab384 .
+fk:n483a6d75736b fk:usesTechnique fk:n543aeca780eb8f84c2b7eb8f99ec84a0 .
+fk:n483a6d75736b fk:usesTechnique fk:n543aec839dec84b14149c2b7ebacb8ec849c .
+fk:n483a6d75736b fk:usesTechnique fk:n543aeba19cebb487 .
+fk:n483a6d75736b fk:relatedPart fk:n503a503038 .
+fk:n483a6d75736b fk:relatedPart fk:n503a503039 .
+fk:n483a6d75736b fk:relatedPart fk:n503a503131 .
+fk:n483a6d75736b fk:relatedPart fk:n503a503133 .
+fk:n483a6d75736b fk:relatedPart fk:n503a503139 .
+fk:n423aec8aa4ed8380eba781ed81ac28ec8aa4ed8e98ec9db4ec8aa45829 fk:focusesOn fk:n483a6d75736b .
+fk:n423aeab2bdebb681ec868cebb0a9ebb3b8ebb680 fk:focusesOn fk:n483a6d75736b .
+fk:n423a534bed8594eba781ed81acc2b7ec8aa4ed8380eba781ed81acecbd94 fk:focusesOn fk:n483a6d75736b .
+fk:n423aed858cec8aaceb9dbcecbd94eba6acec95842846534429 fk:focusesOn fk:n483a6d75736b .
+fk:n423aec8aa4ed8e98ec9db4ec8aa45828ec8aa4ed8380ec8bad29 fk:focusesOn fk:n483a6d75736b .
+fk:n423a784149c2b75828eab7b8eba19d29 fk:focusesOn fk:n483a6d75736b .
+fk:n423aed858cec8aaceb9dbc20ec82acec9db4ebb284ecbaa1 fk:focusesOn fk:n483a6d75736b .
+fk:n423aed858cec8aaceb9dbc20ec9790eb8488eca78028eba994eab080ed8c fk:focusesOn fk:n483a6d75736b .
+fk:n423aed858cec8aaceb9dbc20ec82acec9db4ebb284ed8ab8eb9fadc2b7ec fk:focusesOn fk:n483a6d75736b .
+fk:n423aed858cec8aaceb9dbc20ec98b5ed8bb0eba8b8ec8aa4 fk:focusesOn fk:n483a6d75736b .
+fk:n423aeb89b4eb9fb4eba781ed81ac fk:focusesOn fk:n483a6d75736b .
+fk:n423aebb3b4eba781ecbbb4ed8dbceb8b88 fk:focusesOn fk:n483a6d75736b .
+fk:n583a6d75736b3a3031 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3031 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3031 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a6d75736b3a3032 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3032 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3032 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6d75736b3a3033 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3033 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a6d75736b3a3033 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6d75736b3a3034 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3034 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n583a6d75736b3a3035 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3035 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a6d75736b3a3035 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6d75736b3a3036 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3036 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3036 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a6d75736b3a3037 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3037 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6d75736b3a3037 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n583a6d75736b3a3038 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3038 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3038 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a6d75736b3a3039 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3039 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3039 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a6d75736b3a3130 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3130 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a6d75736b3a3130 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6d75736b3a3131 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3131 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3131 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a6d75736b3a3132 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3132 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a6d75736b3a3132 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .
+fk:n583a6d75736b3a3133 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3133 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3133 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a6d75736b3a3134 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3134 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a6d75736b3a3134 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6d75736b3a3135 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3135 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3135 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a6d75736b3a3136 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3136 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a6d75736b3a3136 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a6d75736b3a3137 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3137 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n583a6d75736b3a3137 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a6d75736b3a3138 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3138 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a6d75736b3a3139 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3139 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6d75736b3a3139 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n583a6d75736b3a3230 fk:inTechField fk:n483a6d75736b .
+fk:n583a6d75736b3a3230 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6d75736b3a3230 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n483a656172 fk:usesTechnique fk:n543aec9d8cec84b1c2b7eca084ed9994 .
+fk:n483a656172 fk:usesTechnique fk:n543aec84bcec849cc2b7496f54 .
+fk:n483a656172 fk:relatedPart fk:n503a503038 .
+fk:n483a656172 fk:relatedPart fk:n503a503132 .
+fk:n483a656172 fk:relatedPart fk:n503a503036 .
+fk:n423aec82bcec84b1eca084ec9e9020eab0a4eb9fadec8b9c20ebb284eca6 fk:focusesOn fk:n483a656172 .
+fk:n423aec868cebb0a9ecb2adc2b7eab3bceab8b0eca095ed86b5ebb680 fk:focusesOn fk:n483a656172 .
+fk:n423aec95a0ed948c20ec9790ec96b4ed8c9f20ed9484eba19c2033 fk:focusesOn fk:n483a656172 .
+fk:n423aeab5aceab88020ed94bdec858020ebb284eca68820ed9484eba19c20 fk:focusesOn fk:n483a656172 .
+fk:n423aed8380ec9e84ecbc80ed8b8020573420ed9484eba19c fk:focusesOn fk:n483a656172 .
+fk:n423aed8084ecbbb4 fk:focusesOn fk:n483a656172 .
+fk:n423aec9584ec9db4ed948ceb9dbcec9db4ed858d fk:focusesOn fk:n483a656172 .
+fk:n583a6561723a3031 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3031 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a6561723a3032 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3032 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a6561723a3032 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6561723a3033 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3033 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a6561723a3034 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3034 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a6561723a3034 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6561723a3035 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3035 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6561723a3036 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3036 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a6561723a3037 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3037 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a6561723a3037 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6561723a3038 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3038 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6561723a3039 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3039 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a6561723a3130 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3130 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a6561723a3131 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3131 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6561723a3132 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3132 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6561723a3133 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3133 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a6561723a3134 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3134 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a6561723a3135 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3135 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a6561723a3136 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3136 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a6561723a3136 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a6561723a3137 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3137 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6561723a3137 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a6561723a3138 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3138 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a6561723a3139 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3139 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a6561723a3230 fk:inTechField fk:n483a656172 .
+fk:n583a6561723a3230 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n483a65786f fk:usesTechnique fk:n543aeba19cebb487 .
+fk:n483a65786f fk:usesTechnique fk:n543aec84bcec849cc2b7496f54 .
+fk:n483a65786f fk:relatedPart fk:n503a503036 .
+fk:n483a65786f fk:relatedPart fk:n503a503039 .
+fk:n483a65786f fk:relatedPart fk:n503a503131 .
+fk:n423aec9790ed9484ec958ced8bb0eba19cebb3b4ed8bb1ec8aa4 fk:focusesOn fk:n483a65786f .
+fk:n423aec82b0eba6bcecb2ad fk:focusesOn fk:n483a65786f .
+fk:n423aec868cebb0a9ecb2ad fk:focusesOn fk:n483a65786f .
+fk:n423aec82b0ebb68820ec99b8eab3a8eab2a920ec97b0eab5ac28eab5adec fk:focusesOn fk:n483a65786f .
+fk:n583a65786f3a3031 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3031 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a65786f3a3032 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3032 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a65786f3a3032 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a65786f3a3033 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3033 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3034 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3034 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a65786f3a3034 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a65786f3a3035 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3035 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3036 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3036 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a65786f3a3036 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a65786f3a3037 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3037 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a65786f3a3037 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a65786f3a3038 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3038 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3039 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3039 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3130 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3130 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3131 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3131 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3132 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3132 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a65786f3a3133 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3133 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3134 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3134 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .
+fk:n583a65786f3a3134 fk:appliesToDomain fk:n4b3aed9689eca095 .
+fk:n583a65786f3a3135 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3135 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a65786f3a3135 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a65786f3a3136 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3136 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3137 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3137 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a65786f3a3137 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a65786f3a3138 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3138 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3139 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3139 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a65786f3a3230 fk:inTechField fk:n483a65786f .
+fk:n583a65786f3a3230 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n483a75616d fk:usesTechnique fk:n543aeb939ceba1a0 .
+fk:n483a75616d fk:usesTechnique fk:n543aeca780eb8f84c2b7eb8f99ec84a0 .
+fk:n483a75616d fk:relatedPart fk:n503a503136 .
+fk:n483a75616d fk:relatedPart fk:n503a503132 .
+fk:n483a75616d fk:relatedPart fk:n503a503133 .
+fk:n423aeab5aded86a0eab590ed86b5ebb680204b2d55414d fk:focusesOn fk:n483a75616d .
+fk:n423aeab3a0ed9da5204b2d55414d20ec8ba4eca69deca780 fk:focusesOn fk:n483a75616d .
+fk:n423aeb8c80ed959ced95adeab3b5 fk:focusesOn fk:n483a75616d .
+fk:n423aed9884eb8c80ecb0a8c2b7eab8b0ec9584 fk:focusesOn fk:n483a75616d .
+fk:n423aec82bcebb3b4ebaaa8ed84b0ec8aa4 fk:focusesOn fk:n483a75616d .
+fk:n423aeca1b0ebb98420ec9790ebb984ec9790ec9db4ec8598 fk:focusesOn fk:n483a75616d .
+fk:n423aec9584ecb29820ec9790ebb984ec9790ec9db4ec8598 fk:focusesOn fk:n483a75616d .
+fk:n423aebb3bceba19cecbda5ed84b0 fk:focusesOn fk:n483a75616d .
+fk:n423aec8aa4ecb9b4ec9db4eb939ceb9dbcec9db4ebb88c fk:focusesOn fk:n483a75616d .
+fk:n583a75616d3a3031 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3031 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a75616d3a3031 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a75616d3a3032 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3032 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a75616d3a3033 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3033 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n583a75616d3a3034 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3034 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a75616d3a3034 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n583a75616d3a3035 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3035 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a75616d3a3035 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .
+fk:n583a75616d3a3036 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3036 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n583a75616d3a3037 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3037 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a75616d3a3038 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3038 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a75616d3a3038 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .
+fk:n583a75616d3a3039 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3039 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a75616d3a3130 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3130 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a75616d3a3131 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3131 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a75616d3a3132 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3132 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a75616d3a3133 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3133 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a75616d3a3134 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3134 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a75616d3a3135 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3135 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a75616d3a3136 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3136 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a75616d3a3137 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3137 fk:appliesToDomain fk:n4b3aed95adeab3b5eb939ceba1a0 .
+fk:n583a75616d3a3138 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3138 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a75616d3a3139 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3139 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a75616d3a3139 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a75616d3a3230 fk:inTechField fk:n483a75616d .
+fk:n583a75616d3a3230 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n483a7477696e fk:usesTechnique fk:n543a5852c2b7ec8b9cebaeaceba088ec9db4ec8598 .
+fk:n483a7477696e fk:usesTechnique fk:n543aec9888ecb8a1c2b7ec9c84ed9798eb8f84 .
+fk:n483a7477696e fk:usesTechnique fk:n543aeb8db0ec9db4ed84b020ebb684ec849dc2b7ec97b0eab384 .
+fk:n483a7477696e fk:relatedPart fk:n503a503037 .
+fk:n483a7477696e fk:relatedPart fk:n503a503039 .
+fk:n483a7477696e fk:relatedPart fk:n503a503133 .
+fk:n483a7477696e fk:relatedPart fk:n503a503139 .
+fk:n423a45545249 fk:focusesOn fk:n483a7477696e .
+fk:n423aec868cebb0a9ecb2ad fk:focusesOn fk:n483a7477696e .
+fk:n423aec849cec9ab8ec868cebb0a9ec9eaceb829cebb3b8ebb680 fk:focusesOn fk:n483a7477696e .
+fk:n423aeca780eba998ec8aa42046697265204469676974616c205477696e fk:focusesOn fk:n483a7477696e .
+fk:n583a7477696e3a3031 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3031 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a7477696e3a3032 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3032 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a7477696e3a3032 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a7477696e3a3033 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3033 fk:appliesToDomain fk:n4b3aeab5aceab889 .
+fk:n583a7477696e3a3033 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .
+fk:n583a7477696e3a3034 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3034 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a7477696e3a3034 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a7477696e3a3035 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3035 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a7477696e3a3036 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3036 fk:appliesToDomain fk:n4b3aec868cebb0a9ec82b0ec9785 .
+fk:n583a7477696e3a3037 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3037 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a7477696e3a3037 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a7477696e3a3038 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3038 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a7477696e3a3038 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a7477696e3a3039 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3039 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .
+fk:n583a7477696e3a3130 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3130 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a7477696e3a3131 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3131 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a7477696e3a3131 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a7477696e3a3132 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3132 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a7477696e3a3133 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3133 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .
+fk:n583a7477696e3a3134 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3134 fk:appliesToDomain fk:n4b3aec9c84ed9798ebacbc .
+fk:n583a7477696e3a3134 fk:appliesToDomain fk:n4b3aeab8b4eab889eab5aceca1b0ed9b88eba0a8 .
+fk:n583a7477696e3a3135 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3135 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a7477696e3a3136 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3136 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a7477696e3a3136 fk:appliesToDomain fk:n4b3aec9888ebb0a9 .
+fk:n583a7477696e3a3137 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3137 fk:appliesToDomain fk:n4b3aed9994ec9eaceca784ec9595 .
+fk:n583a7477696e3a3137 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .
+fk:n583a7477696e3a3138 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3138 fk:appliesToDomain fk:n4b3aec9c84ed9798ebacbc .
+fk:n583a7477696e3a3139 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3139 fk:appliesToDomain fk:n4b3aeab5aceca1b0 .
+fk:n583a7477696e3a3139 fk:appliesToDomain fk:n4b3aec8381ed99a9eab480eba6ac .
+fk:n583a7477696e3a3230 fk:inTechField fk:n483a7477696e .
+fk:n583a7477696e3a3230 fk:appliesToDomain fk:n4b3aec9c84ed9798ebacbc .
+fk:n583a7477696e3a3230 fk:appliesToDomain fk:n4b3aeab590ec9ca1ed9b88eba0a8 .

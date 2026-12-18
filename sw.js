@@ -1,4 +1,4 @@
-const V="firekg-v5-20261218";
+const V="firekg-v6-20261218";
 const CORE=["./","./index.html","./graph.json","./manifest.webmanifest","./icon-192.png","./vendor/vis-network-10.1.7.min.js","./tech.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
