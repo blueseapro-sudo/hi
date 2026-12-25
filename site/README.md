@@ -16,11 +16,13 @@ status: 프로토타입
 
 ## 실행
 
-```bash
-cd site
-python3 -m http.server 8000
-# http://localhost:8000
-```
+| 환경 | 방법 |
+|---|---|
+| Windows | `site/start.bat` 더블클릭. 브라우저가 http://localhost:8000 으로 열린다 |
+| Mac, Linux | `./site/start.sh` |
+| 파이썬 없음 | `site/index.html` 더블클릭(서버 없이도 동작) |
+
+직접 실행할 때는 `site` 폴더에서 `python -m http.server 8000`.
 
 빌드 단계 없음. 정적 호스팅(Netlify, Vercel, GitHub Pages)에 `site` 폴더를 그대로 올리면 된다. `index.html`을 파일로 직접 열어도 동작한다.
 
